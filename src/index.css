@@ -73,6 +73,81 @@ body {
   font-size: 0.9em;
 }
 
+.settings {
+  margin: 0 0 2.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 0.5rem;
+}
+
+.settings h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.05rem;
+}
+
+.settings-dlc {
+  margin: 0 0 0.85rem;
+  padding: 0.65rem 0.8rem 0.8rem;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 0.4rem;
+}
+
+.settings-dlc legend {
+  padding: 0 0.35rem;
+  font-weight: 600;
+}
+
+.settings-dlc-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.settings-dlc-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.settings-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+}
+
+.settings-option > label {
+  font-weight: 600;
+}
+
+.settings-option select,
+.settings-option input[type='number'] {
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.55);
+  border-radius: 0.4rem;
+}
+
+.settings-option input[type='number'] {
+  width: 6rem;
+}
+
+.settings input:focus-visible,
+.settings select:focus-visible {
+  outline: 2px solid #8a1c1c;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .settings input:focus-visible,
+  .settings select:focus-visible {
+    outline-color: #ff9a9a;
+  }
+}
+
 .target-picker {
   margin-bottom: 2.5rem;
 }

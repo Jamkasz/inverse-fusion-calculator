@@ -644,7 +644,7 @@ An ingredient's natural skill count is `min(8, skills it learns at or below the 
 
 ## Phase 5 — Settings, explanations, sharing
 
-### - [ ] Task 17: Settings — DLC, treasure demons, depth, player level
+### - [x] Task 17: Settings — DLC, treasure demons, depth, player level
 
 **Visible result:** a settings panel; owned DLC personas appear in every list; treasure-demon fusions can be allowed; maximum depth can be changed; setting a player level restricts plans to fusions the player can perform.
 

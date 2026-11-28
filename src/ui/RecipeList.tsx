@@ -5,11 +5,16 @@ import type { Recipe } from '../engine/recipes'
 type RecipeListProps = {
   persona: Persona
   recipes: Recipe[]
+  allowRare?: boolean
 }
 
 const INITIAL_VISIBLE = 20
 
-export default function RecipeList({ persona, recipes }: RecipeListProps) {
+export default function RecipeList({
+  persona,
+  recipes,
+  allowRare = false,
+}: RecipeListProps) {
   const [showAll, setShowAll] = useState(false)
   const listId = useId()
 
@@ -70,10 +75,12 @@ export default function RecipeList({ persona, recipes }: RecipeListProps) {
         </>
       )}
 
-      <p className="recipe-list-note">
-        Fusions with exactly one treasure demon are not listed while they are
-        disabled in settings.
-      </p>
+      {allowRare ? null : (
+        <p className="recipe-list-note">
+          Fusions with exactly one treasure demon are not listed while they are
+          disabled in settings.
+        </p>
+      )}
     </section>
   )
 }
