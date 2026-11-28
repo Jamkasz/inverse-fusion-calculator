@@ -87,7 +87,7 @@ describe('PlanTree', () => {
     expect(fuseStep).toHaveTextContent('Fuse Kodama + Sudama + Anzu → Neko Shogun')
   })
 
-  it('shows no plan found within four fusions', () => {
+  it('explains that the build needs all DLC personas', () => {
     render(<App />)
     choosePersona('Arsène')
     changeSkill(1, 'Eiga')
@@ -95,9 +95,9 @@ describe('PlanTree', () => {
 
     fireEvent.click(solveButton())
 
-    expect(
-      screen.getByText('No plan found within 4 fusions'),
-    ).toBeInTheDocument()
+    expect(screen.getByTestId('plan-failure')).toHaveTextContent(
+      'Only possible with all DLC personas owned',
+    )
     expect(screen.queryByTestId('plan-tree')).not.toBeInTheDocument()
   })
 

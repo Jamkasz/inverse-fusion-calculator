@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import type { GameData } from '../data/types'
 import type { Build } from '../engine/build'
+import type { Failure } from '../engine/diagnostics'
 import type { Plan } from '../engine/solver'
 import { toSteps } from '../engine/plan'
 import PlanSteps from './PlanSteps'
@@ -29,11 +30,15 @@ export default function PlanList({
   data,
   build,
   busy = false,
+  failure,
+  maxDepth = 4,
 }: {
   plans: Plan[]
   data: GameData
   build: Build
   busy?: boolean
+  failure?: Failure
+  maxDepth?: number
 }) {
   const shown = plans.slice(0, MAX_TABS)
   const [selectedIndex, setSelectedIndex] = useState(0)
@@ -47,7 +52,13 @@ export default function PlanList({
     setSelectedIndex(0)
   }, [plans])
 
-  if (shown.length === 0) return null
+  if (shown.length === 0) {
+    return (
+      <p className="plan-failure" data-testid="plan-failure">
+        {failure?.message ?? `No plan found within ${maxDepth} fusions`}
+      </p>
+    )
+  }
 
   // Clamp in case a shorter plan list arrives before the reset effect runs.
   const activeIndex = Math.min(selectedIndex, shown.length - 1)

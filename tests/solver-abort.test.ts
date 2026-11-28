@@ -202,6 +202,31 @@ describe('useSolver', () => {
     expect(worker.terminate).toHaveBeenCalled()
   })
 
+  it('reports a diagnostic failure with an empty plan list as done', () => {
+    const build = hookBuild()
+    const { result } = renderHook(() => useSolver(build, DEFAULT_SETTINGS))
+
+    act(() => result.current.solve())
+    const worker = latestWorker()
+    const request = worker.latestRequest()
+
+    act(() =>
+      worker.emitMessage({
+        id: request.id,
+        plans: [],
+        failure: { code: 'X', message: 'No plan reason' },
+      }),
+    )
+
+    expect(result.current.status).toBe('done')
+    expect(result.current.plans).toEqual([])
+    expect(result.current.failure).toEqual({
+      code: 'X',
+      message: 'No plan reason',
+    })
+    expect(worker.terminate).toHaveBeenCalled()
+  })
+
   it('cancel terminates the worker and clears plans', () => {
     const build = hookBuild()
     const { result } = renderHook(() => useSolver(build, DEFAULT_SETTINGS))

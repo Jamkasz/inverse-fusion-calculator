@@ -658,7 +658,7 @@ An ingredient's natural skill count is `min(8, skills it learns at or below the 
 - with `allowRare: false` no plan contains a rare persona as an ingredient of a fusion with a non-rare one.
 - enabling a DLC group makes its personas selectable as target.
 
-### - [ ] Task 18: Explain why there is no plan
+### - [x] Task 18: Explain why there is no plan
 
 **Visible result:** when no plan exists the page says why and what would fix it ("Needs player level 54", "Only possible with treasure demon fusions enabled", "Agathion cannot pass Zio to this persona by any chain").
 

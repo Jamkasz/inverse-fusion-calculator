@@ -222,8 +222,8 @@ describe('Settings panel', () => {
     fireEvent.change(depth, { target: { value: '1' } })
     fireEvent.click(screen.getByRole('button', { name: 'Solve' }))
     expect(
-      screen.getByText('No plan found within 1 fusions'),
-    ).toBeInTheDocument()
+      screen.getByTestId('plan-failure'),
+    ).toHaveTextContent('Needs fusion depth 2')
 
     fireEvent.change(depth, { target: { value: '2' } })
     fireEvent.click(screen.getByRole('button', { name: 'Solve' }))

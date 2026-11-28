@@ -1,11 +1,13 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { loadGameData } from '../../src/data/load'
 import { DEFAULT_SETTINGS } from '../../src/settings'
 import type { Build } from '../../src/engine/build'
+import type { Failure } from '../../src/engine/diagnostics'
 import { solve } from '../../src/engine/solver'
+import App from '../../src/ui/App'
 import PlanList from '../../src/ui/PlanList'
-import { MANY_RECIPES } from '../helpers/fixtures'
+import { MANY_RECIPES, UNREACHABLE } from '../helpers/fixtures'
 
 const data = loadGameData({ ownedDlc: [] })
 
@@ -87,6 +89,61 @@ describe('PlanList', () => {
       'aria-labelledby',
       tabs[1].id,
     )
+  })
+
+  it('shows the diagnostic message when there are no plans', () => {
+    const build = manyRecipesBuild()
+    const failure: Failure = { code: 'X', message: 'No plan reason' }
+
+    render(
+      <PlanList
+        plans={[]}
+        data={data}
+        build={build}
+        failure={failure}
+        maxDepth={2}
+      />,
+    )
+
+    expect(screen.getByTestId('plan-failure')).toHaveTextContent('No plan reason')
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('plan-tree')).not.toBeInTheDocument()
+  })
+
+  it('falls back to the generic depth message when no failure is given', () => {
+    const build = manyRecipesBuild()
+
+    render(<PlanList plans={[]} data={data} build={build} maxDepth={3} />)
+
+    expect(screen.getByTestId('plan-failure')).toHaveTextContent(
+      'No plan found within 3 fusions',
+    )
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument()
+  })
+
+  it('shows the specific failure reason from the app when no plan exists', () => {
+    const fixture = UNREACHABLE!
+    render(<App />)
+
+    fireEvent.change(screen.getByLabelText('Persona'), {
+      target: { value: fixture.target },
+    })
+
+    const row = () => screen.getAllByTestId('skill-row')[0]
+    fireEvent.change(within(row()).getByLabelText('Skill 1'), {
+      target: { value: fixture.skill },
+    })
+    fireEvent.change(
+      within(row()).getByLabelText(`Source for ${fixture.skill}`),
+      { target: { value: `persona:${fixture.source}` } },
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'Solve' }))
+
+    expect(screen.getByTestId('plan-failure')).toHaveTextContent(
+      `${fixture.source} cannot pass ${fixture.skill} to ${fixture.target} by any chain`,
+    )
+    expect(screen.queryByTestId('plan-tree')).not.toBeInTheDocument()
   })
 
   it('moves the selection with Arrow, Home and End keys', () => {

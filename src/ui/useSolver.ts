@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { loadGameData } from '../data/load'
 import type { Build } from '../engine/build'
+import type { Failure } from '../engine/diagnostics'
+import { explainFailure } from '../engine/diagnostics'
 import type { Plan } from '../engine/solver'
 import { solve as runSolve } from '../engine/solver'
 import type { Settings } from '../settings'
@@ -9,11 +11,10 @@ const TIMEOUT_MS = 20_000
 
 type Status = 'idle' | 'running' | 'done' | 'error'
 
-type Failure = { code: string; message: string }
-
 type SolverResponse = {
   id: number
   plans?: Plan[]
+  failure?: Failure
   error?: Failure
 }
 
@@ -96,7 +97,16 @@ export function useSolver(
         const data = loadGameData(current.settings)
         const result = runSolve(data, current.settings, targetBuild)
         if (activeIdRef.current !== id) return
-        setPlans(result)
+        if (result.length === 0) {
+          const allData = loadGameData({ ownedDlc: data.dlcGroups.flat() })
+          setPlans([])
+          setFailure(
+            explainFailure(data, current.settings, targetBuild, allData),
+          )
+        } else {
+          setPlans(result)
+          setFailure(undefined)
+        }
         setStatus('done')
       } catch (error) {
         if (activeIdRef.current !== id) return
@@ -129,6 +139,7 @@ export function useSolver(
           return
         }
         setPlans(response.plans ?? [])
+        setFailure(response.failure)
         setStatus('done')
       }
 

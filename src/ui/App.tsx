@@ -126,7 +126,7 @@ export default function App() {
                 Cancel
               </button>
             ) : null}
-            {failure ? (
+            {status === 'error' && failure ? (
               <p
                 className="solve-error"
                 role="alert"
@@ -135,18 +135,16 @@ export default function App() {
                 {failure.message}
               </p>
             ) : null}
-            {plans.length > 0 && build !== null ? (
+            {build !== null &&
+            (plans.length > 0 || status === 'done') ? (
               <PlanList
                 plans={plans}
                 data={gameData}
                 build={build}
                 busy={status === 'running'}
+                failure={failure}
+                maxDepth={settings.maxDepth}
               />
-            ) : null}
-            {status === 'done' && plans.length === 0 ? (
-              <p className="solve-empty">
-                No plan found within {settings.maxDepth} fusions
-              </p>
             ) : null}
           </section>
           <RecipeList
