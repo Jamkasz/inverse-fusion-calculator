@@ -83,10 +83,11 @@ describe('solve with several inherited skills', () => {
     )
     const plans = solve(data, settings, source)
 
-    expect(plans).toHaveLength(1)
+    // Alternatives are ranked, so more than one plan may be returned.
+    expect(plans.length).toBeGreaterThan(0)
+    for (const candidate of plans) expectValid(candidate, source)
     const plan = plans[0]
     expect(plan.fusions).toBe(1)
-    expectValid(plan, source)
 
     const recipe = plan.root.recipe!
     expect(recipe.inherit).toHaveLength(2)
@@ -109,10 +110,10 @@ describe('solve with several inherited skills', () => {
     ])
     const plans = solve(data, settings, source)
 
-    expect(plans).toHaveLength(1)
+    expect(plans.length).toBeGreaterThan(0)
+    for (const candidate of plans) expectValid(candidate, source)
     const plan = plans[0]
     expect(plan.fusions).toBe(2)
-    expectValid(plan, source)
 
     const carrier = descendants(plan.root).find(
       (node) =>

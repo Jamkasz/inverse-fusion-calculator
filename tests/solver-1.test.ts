@@ -96,7 +96,10 @@ describe('solve with inherited skills', () => {
     const source = fixtureBuild(fixture)
     const plans = solve(data, settings, source)
 
-    expect(plans).toHaveLength(1)
+    // Alternatives are ranked, so there may be more than one plan; the best is
+    // still the one with the requested source below the root.
+    expect(plans.length).toBeGreaterThan(0)
+    for (const candidate of plans) expectValid(candidate, source)
     const plan = plans[0]
     expect(plan.fusions).toBe(1)
     expect(plan.root.recipe).not.toBeNull()
@@ -108,7 +111,6 @@ describe('solve with inherited skills', () => {
     expect(recipe.ingredients[recipe.inherit[0].from].persona).toBe(
       fixture.source,
     )
-    expectValid(plan, source)
   })
 
   it('solves a two-step persona source in two fusions', () => {
@@ -116,9 +118,9 @@ describe('solve with inherited skills', () => {
     const source = fixtureBuild(fixture)
     const plans = solve(data, settings, source)
 
-    expect(plans).toHaveLength(1)
+    expect(plans.length).toBeGreaterThan(0)
+    for (const candidate of plans) expectValid(candidate, source)
     expect(plans[0].fusions).toBe(2)
-    expectValid(plans[0], source)
   })
 
   it('returns no plan when maxDepth is too small', () => {

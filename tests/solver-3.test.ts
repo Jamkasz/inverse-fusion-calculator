@@ -202,12 +202,14 @@ describe('solve with an inherited trait', () => {
     ])
     const plans = solve(data, settings, source)
 
-    expect(plans).toHaveLength(1)
-    const plan = plans[0]
-    expectValid(plan, source)
-    for (const node of allNodes(plan)) {
-      expect(node.carriesTrait).toBeNull()
-      if (node.recipe !== null) expect(node.recipe.traitFrom).toBeNull()
+    // Alternatives are ranked, so more than one plan may be returned.
+    expect(plans.length).toBeGreaterThan(0)
+    for (const candidate of plans) {
+      expectValid(candidate, source)
+      for (const node of allNodes(candidate)) {
+        expect(node.carriesTrait).toBeNull()
+        if (node.recipe !== null) expect(node.recipe.traitFrom).toBeNull()
+      }
     }
   })
 

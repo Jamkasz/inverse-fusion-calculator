@@ -65,20 +65,48 @@ function compareNeeds(a: Need, b: Need): number {
 }
 
 /**
+ * A plan's alternatives differ only at the root. Two root candidates that use
+ * the same set of ingredients are the same alternative, so keep only the
+ * cheapest of them. A root leaf is keyed by its own persona.
+ */
+function rootIngredientKey(node: Node): string {
+  const names =
+    node.recipe === null
+      ? [node.persona]
+      : node.recipe.ingredients.map((ingredient) => ingredient.persona)
+  return [...names].sort().join('\u0000')
+}
+
+/**
  * Backward search for a build with any number of inherited skills and an
  * optional inherited trait, across two-ingredient and advanced
  * (multi-ingredient) recipes. Every inherited skill is assigned to one
  * ingredient at each fusion; a non-own trait is assigned to exactly one
  * ingredient that can pass it. The search enumerates those assignments, prunes
- * with reach distances and inheritance capacity, and memoizes. Returns at most
- * one plan: the fewest fusions, then the lowest approximate cost. Builds that
- * fail validation return an empty list.
+ * with reach distances and inheritance capacity, and memoizes the cheapest
+ * subtree for each node.
+ *
+ * The search is iteratively deepened. At the first depth that succeeds, every
+ * complete root candidate is enumerated; each child still uses its own single
+ * cheapest subtree. Candidates are deduplicated by their root ingredient set
+ * and returned best first (fewest fusions, then lowest approximate cost, then
+ * a deterministic root-ingredient tie-break). `opts.maxPlans` caps the result
+ * (default 5; clamped to a non-negative integer). `opts.signal` is accepted for
+ * the background-solving task but is not honoured yet. Builds that fail
+ * validation return an empty list.
  */
 export function solve(
   data: GameData,
   settings: Settings,
   build: Build,
+  opts?: { maxPlans?: number; signal?: AbortSignal },
 ): Plan[] {
+  const requested = opts?.maxPlans ?? 5
+  const maxPlans = Number.isFinite(requested)
+    ? Math.max(0, Math.floor(requested))
+    : 5
+  if (maxPlans === 0) return []
+
   const needs: Need[] = []
   for (const row of build.skills) {
     if (row.source.kind === 'persona' || row.source.kind === 'held') {
@@ -175,32 +203,27 @@ export function solve(
   }
 
   /**
-   * Cheapest node for `personaName`. `forbidden` is the set of personas already
-   * on the path (the root target is seeded into it), so no descendant may
-   * repeat an ancestor, including as a plain partner.
+   * Every complete candidate for `personaName` at this depth. `forbidden` is
+   * the set of personas already on the path (the root target is seeded into
+   * it), so no descendant may repeat an ancestor, including as a plain partner.
    *
    * Needs whose source is `personaName` are supplied natively, even when the
    * persona must also be fused to carry the remaining needs. Any other needs
    * are split between the ingredients of a recipe, one base-`n` assignment at a
    * time (n = the recipe's ingredient count). A non-own trait is assigned to
    * exactly one ingredient that can pass it; the trait travels down only the
-   * selected branch.
+   * selected branch. Each child contributes its own single cheapest subtree,
+   * so the candidates differ only in this node's recipe and assignment.
    */
-  function make(
+  function enumerateNodes(
     personaName: string,
     needs: Need[],
     traitNeed: TraitNeed | null,
     depth: number,
     forbidden: ReadonlySet<string>,
-  ): Result | null {
-    const key = memoKey(personaName, needs, traitNeed, depth, forbidden)
-    if (memo.has(key)) return memo.get(key) ?? null
-
+  ): Result[] {
     const persona = personaByName.get(personaName)
-    if (!persona) {
-      memo.set(key, null)
-      return null
-    }
+    if (!persona) return []
 
     const native: Need[] = []
     const rest: Need[] = []
@@ -222,46 +245,34 @@ export function solve(
     // Everything this persona needs is supplied natively and the trait is its
     // own, so it can be a leaf.
     if (rest.length === 0 && traitSatisfied) {
-      const result: Result = {
-        node: makeNode(personaName, { learns }),
-        fusions: 0,
-        cost: 0,
-      }
-      memo.set(key, result)
-      return result
+      return [
+        {
+          node: makeNode(personaName, { learns }),
+          fusions: 0,
+          cost: 0,
+        },
+      ]
     }
 
     // A held source is a fixed, owned leaf: the persona already has the skill
     // without learning it. A newly fused persona cannot already hold such a
     // skill, so if it must also carry or inherit anything this branch is
     // impossible.
-    if (native.some((need) => need.kind === 'held')) {
-      memo.set(key, null)
-      return null
-    }
+    if (native.some((need) => need.kind === 'held')) return []
 
-    if (depth === 0) {
-      memo.set(key, null)
-      return null
-    }
+    if (depth === 0) return []
 
     // Prune on every skill and on the trait that still has to travel here.
     for (const need of rest) {
       const distance = reachFor(need).get(personaName)
-      if (distance === undefined || distance > depth) {
-        memo.set(key, null)
-        return null
-      }
+      if (distance === undefined || distance > depth) return []
     }
     if (traitNeed !== null && traitNeed.source !== personaName) {
       const distance = traitReachFor(traitNeed.source).get(personaName)
-      if (distance === undefined || distance > depth) {
-        memo.set(key, null)
-        return null
-      }
+      if (distance === undefined || distance > depth) return []
     }
 
-    let best: Result | null = null
+    const results: Result[] = []
     // Extend the path before descending: the current persona may never appear
     // below this node, whether as an ingredient or the plain partner.
     const childForbidden = new Set(forbidden)
@@ -365,7 +376,7 @@ export function solve(
             cost += child.cost
           }
 
-          const result: Result = {
+          results.push({
             node: makeNode(personaName, {
               carries: rest.map((need) => need.skill),
               learns,
@@ -378,30 +389,78 @@ export function solve(
             }),
             fusions,
             cost,
-          }
-          if (best === null || isCheaper(result, best)) best = result
+          })
         }
       }
     }
 
+    return results
+  }
+
+  /** The single cheapest subtree for `personaName`, memoized. */
+  function make(
+    personaName: string,
+    needs: Need[],
+    traitNeed: TraitNeed | null,
+    depth: number,
+    forbidden: ReadonlySet<string>,
+  ): Result | null {
+    const key = memoKey(personaName, needs, traitNeed, depth, forbidden)
+    if (memo.has(key)) return memo.get(key) ?? null
+
+    let best: Result | null = null
+    for (const candidate of enumerateNodes(
+      personaName,
+      needs,
+      traitNeed,
+      depth,
+      forbidden,
+    )) {
+      if (best === null || isCheaper(candidate, best)) best = candidate
+    }
     memo.set(key, best)
     return best
   }
 
   for (let depth = 1; depth <= settings.maxDepth; depth += 1) {
     // Seed the path with the root target so it can never appear below itself.
-    const result = make(
+    // Unlike `make`, the root is enumerated so every alternative root recipe
+    // and assignment can become a separate plan.
+    const candidates = enumerateNodes(
       build.target,
       needs,
       traitNeed,
       depth,
       new Set([build.target]),
     )
-    if (result) {
-      return [
-        { root: result.node, fusions: result.fusions, cost: result.cost },
-      ]
+    if (candidates.length === 0) continue
+
+    // Keep the cheapest subtree per distinct root ingredient set.
+    const cheapestByRoot = new Map<string, Result>()
+    for (const candidate of candidates) {
+      const key = rootIngredientKey(candidate.node)
+      const current = cheapestByRoot.get(key)
+      if (current === undefined || isCheaper(candidate, current)) {
+        cheapestByRoot.set(key, candidate)
+      }
     }
+
+    return [...cheapestByRoot.entries()]
+      .sort(([keyA, resultA], [keyB, resultB]) => {
+        if (resultA.fusions !== resultB.fusions) {
+          return resultA.fusions - resultB.fusions
+        }
+        if (resultA.cost !== resultB.cost) {
+          return resultA.cost - resultB.cost
+        }
+        return keyA < keyB ? -1 : keyA > keyB ? 1 : 0
+      })
+      .slice(0, maxPlans)
+      .map(([, result]) => ({
+        root: result.node,
+        fusions: result.fusions,
+        cost: result.cost,
+      }))
   }
   return []
 }

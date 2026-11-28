@@ -618,7 +618,7 @@ An ingredient's natural skill count is `min(8, skills it learns at or below the 
 - `toSteps` on the `ADVANCED_ONE` plan gives one `fuse` step with 3 ingredients and `skillsNeeded` from `minTotalSkillsFor`.
 - `SIX_SKILLS` at `maxDepth: 4` returns a plan within the default timeout — guards pruning and memoization for advanced fusion.
 
-### - [ ] Task 15: Alternative plans, ranked
+### - [x] Task 15: Alternative plans, ranked
 
 **Visible result:** up to 5 plans as tabs, each labelled `N fusions · ~¥cost`, best first.
 

@@ -8,12 +8,10 @@ import { createFusion } from '../engine/fusion'
 import { buildRecipeIndex } from '../engine/recipes'
 import type { Plan } from '../engine/solver'
 import { solve } from '../engine/solver'
-import { toSteps } from '../engine/plan'
 import TargetPicker from './TargetPicker'
 import PersonaSummary from './PersonaSummary'
 import BuildForm from './BuildForm'
-import PlanSteps from './PlanSteps'
-import PlanTree from './PlanTree'
+import PlanList from './PlanList'
 import RecipeList from './RecipeList'
 import FusionCheck from './FusionCheck'
 
@@ -94,13 +92,7 @@ export default function App() {
               Solve
             </button>
             {plans !== null && plans.length > 0 && build !== null ? (
-              <>
-                <PlanSteps
-                  steps={toSteps(gameData, build, plans[0])}
-                  data={gameData}
-                />
-                <PlanTree plan={plans[0]} />
-              </>
+              <PlanList plans={plans} data={gameData} build={build} />
             ) : null}
             {plans !== null && plans.length === 0 ? (
               <p className="solve-empty">

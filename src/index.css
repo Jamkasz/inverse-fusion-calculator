@@ -750,3 +750,48 @@ body {
     color: #ff8a80;
   }
 }
+
+.plan-list {
+  margin-top: 1.25rem;
+}
+
+.plan-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+  padding-bottom: 0.4rem;
+}
+
+.plan-tab {
+  padding: 0.35rem 0.7rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: inherit;
+  background-color: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  border-radius: 0.4rem 0.4rem 0 0;
+  cursor: pointer;
+}
+
+.plan-tab:hover {
+  background-color: rgba(128, 128, 128, 0.12);
+}
+
+.plan-tab-selected,
+.plan-tab[aria-selected='true'] {
+  font-weight: 600;
+  background-color: rgba(128, 128, 128, 0.2);
+  border-color: rgba(128, 128, 128, 0.7);
+}
+
+.plan-tab:focus-visible {
+  outline: 2px solid #8a1c1c;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .plan-tab:focus-visible {
+    outline-color: #ff9a9a;
+  }
+}
