@@ -627,6 +627,29 @@ body {
   cursor: not-allowed;
 }
 
+.solve-status {
+  margin: 0.75rem 0 0;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.solve-cancel {
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: inherit;
+  background-color: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.55);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.solve-cancel:focus-visible {
+  outline: 2px solid #8a1c1c;
+  outline-offset: 2px;
+}
+
 .solve-error {
   margin: 0.75rem 0 0;
   font-weight: 600;
@@ -737,7 +760,8 @@ body {
 }
 
 @media (prefers-color-scheme: dark) {
-  .solve-button:focus-visible {
+  .solve-button:focus-visible,
+  .solve-cancel:focus-visible {
     outline-color: #ff9a9a;
   }
 
@@ -753,6 +777,10 @@ body {
 
 .plan-list {
   margin-top: 1.25rem;
+}
+
+.plan-list[aria-busy='true'] {
+  opacity: 0.6;
 }
 
 .plan-tabs {

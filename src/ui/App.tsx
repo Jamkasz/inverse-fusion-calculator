@@ -6,14 +6,13 @@ import type { Build } from '../engine/build'
 import { validateBuild } from '../engine/build'
 import { createFusion } from '../engine/fusion'
 import { buildRecipeIndex } from '../engine/recipes'
-import type { Plan } from '../engine/solver'
-import { solve } from '../engine/solver'
 import TargetPicker from './TargetPicker'
 import PersonaSummary from './PersonaSummary'
 import BuildForm from './BuildForm'
 import PlanList from './PlanList'
 import RecipeList from './RecipeList'
 import FusionCheck from './FusionCheck'
+import { useSolver } from './useSolver'
 
 export const PINNED_COMMIT = '802422dad1f5b9eee441e594e738aceaeb9e5a85'
 export const SHORT_COMMIT = PINNED_COMMIT.slice(0, 7)
@@ -26,7 +25,10 @@ const gameData = loadGameData(DEFAULT_SETTINGS)
 export default function App() {
   const [selectedPersona, setSelectedPersona] = useState<Persona | null>(null)
   const [build, setBuild] = useState<Build | null>(null)
-  const [plans, setPlans] = useState<Plan[] | null>(null)
+  const { status, plans, failure, solve, cancel } = useSolver(
+    build,
+    DEFAULT_SETTINGS,
+  )
 
   // Memoized on the module-level game data; Task 17 will add the editable
   // settings to the dependencies.
@@ -44,24 +46,18 @@ export default function App() {
   // Stable so BuildForm's onChange effect cannot loop on a fresh callback.
   const handleBuildChange = useCallback((next: Build) => {
     setBuild(next)
-    setPlans(null)
   }, [])
 
-  // Clear the old build and plan immediately on a target change, before the
-  // new BuildForm has a chance to report its build.
+  // Clear the old build immediately on a target change, before the new
+  // BuildForm has a chance to report its build. The solver hook resets its
+  // own state when the build changes.
   const handlePersonaSelect = useCallback((persona: Persona | null) => {
     setSelectedPersona(persona)
     setBuild(null)
-    setPlans(null)
   }, [])
 
   const validationErrors =
     build === null ? [] : validateBuild(gameData, recipeIndex, build)
-
-  function handleSolve() {
-    if (build === null || build.target !== selectedPersona?.name) return
-    setPlans(solve(gameData, DEFAULT_SETTINGS, build))
-  }
 
   return (
     <main className="app">
@@ -86,15 +82,47 @@ export default function App() {
             <button
               type="button"
               className="solve-button"
-              onClick={handleSolve}
-              disabled={build === null || validationErrors.length > 0}
+              onClick={solve}
+              disabled={
+                build === null ||
+                validationErrors.length > 0 ||
+                status === 'running'
+              }
             >
               Solve
             </button>
-            {plans !== null && plans.length > 0 && build !== null ? (
-              <PlanList plans={plans} data={gameData} build={build} />
+            {status === 'running' ? (
+              <p className="solve-status" data-testid="solve-status">
+                Solving…
+              </p>
             ) : null}
-            {plans !== null && plans.length === 0 ? (
+            {status === 'running' ? (
+              <button
+                type="button"
+                className="solve-cancel"
+                onClick={cancel}
+              >
+                Cancel
+              </button>
+            ) : null}
+            {failure ? (
+              <p
+                className="solve-error"
+                role="alert"
+                data-testid="solve-failure"
+              >
+                {failure.message}
+              </p>
+            ) : null}
+            {plans.length > 0 && build !== null ? (
+              <PlanList
+                plans={plans}
+                data={gameData}
+                build={build}
+                busy={status === 'running'}
+              />
+            ) : null}
+            {status === 'done' && plans.length === 0 ? (
               <p className="solve-empty">
                 No plan found within {DEFAULT_SETTINGS.maxDepth} fusions
               </p>

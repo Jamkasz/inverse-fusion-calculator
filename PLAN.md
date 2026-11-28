@@ -630,7 +630,7 @@ An ingredient's natural skill count is `min(8, skills it learns at or below the 
 
 **Tests** (all plans pass `replay`): `MANY_RECIPES` returns 5 plans, all with `fusions === 1`, in non-decreasing `cost`, no two with the same ingredient set at the root; a build with exactly one working recipe returns 1 plan; UI: tabs render with the expected labels and switching a tab swaps the steps and tree.
 
-### - [ ] Task 16: Background solving with cancel and timeout
+### - [x] Task 16: Background solving with cancel and timeout
 
 **Visible result:** the page stays responsive while solving; a "Solving…" state with a Cancel button; a 20-second timeout with a clear message.
 

@@ -28,10 +28,12 @@ export default function PlanList({
   plans,
   data,
   build,
+  busy = false,
 }: {
   plans: Plan[]
   data: GameData
   build: Build
+  busy?: boolean
 }) {
   const shown = plans.slice(0, MAX_TABS)
   const [selectedIndex, setSelectedIndex] = useState(0)
@@ -80,7 +82,7 @@ export default function PlanList({
   }
 
   return (
-    <div className="plan-list">
+    <div className="plan-list" aria-busy={busy}>
       <div className="plan-tabs" role="tablist" aria-label="Fusion plans">
         {shown.map((plan, index) => (
           <button

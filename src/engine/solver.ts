@@ -37,6 +37,19 @@ type TraitNeed = {
 
 type Result = { node: Node; fusions: number; cost: number }
 
+/**
+ * Throw an `AbortError` when the caller's signal has fired. The signal is read
+ * (and this is the only place it is read) on every recipe iteration of the
+ * search, so a long solve can be interrupted from the worker's owner.
+ */
+function throwIfAborted(signal: AbortSignal | undefined): void {
+  if (signal?.aborted) {
+    const error = new Error('Solving was cancelled')
+    error.name = 'AbortError'
+    throw error
+  }
+}
+
 /** Fewest fusions wins, then the lowest approximate cost. */
 function isCheaper(a: Result, b: Result): boolean {
   if (a.fusions !== b.fusions) return a.fusions < b.fusions
@@ -91,9 +104,10 @@ function rootIngredientKey(node: Node): string {
  * cheapest subtree. Candidates are deduplicated by their root ingredient set
  * and returned best first (fewest fusions, then lowest approximate cost, then
  * a deterministic root-ingredient tie-break). `opts.maxPlans` caps the result
- * (default 5; clamped to a non-negative integer). `opts.signal` is accepted for
- * the background-solving task but is not honoured yet. Builds that fail
- * validation return an empty list.
+ * (default 5; clamped to a non-negative integer). When `opts.signal` aborts,
+ * the search throws an `AbortError` (its `name` is `'AbortError'`); the signal
+ * is checked once per recipe iteration. Builds that fail validation return an
+ * empty list.
  */
 export function solve(
   data: GameData,
@@ -101,6 +115,9 @@ export function solve(
   build: Build,
   opts?: { maxPlans?: number; signal?: AbortSignal },
 ): Plan[] {
+  const signal = opts?.signal
+  throwIfAborted(signal)
+
   const requested = opts?.maxPlans ?? 5
   const maxPlans = Number.isFinite(requested)
     ? Math.max(0, Math.floor(requested))
@@ -221,6 +238,7 @@ export function solve(
     traitNeed: TraitNeed | null,
     depth: number,
     forbidden: ReadonlySet<string>,
+    abortSignal: AbortSignal | undefined,
   ): Result[] {
     const persona = personaByName.get(personaName)
     if (!persona) return []
@@ -279,6 +297,10 @@ export function solve(
     childForbidden.add(personaName)
 
     for (const recipe of recipes.get(personaName) ?? []) {
+      // One abort check per recipe iteration: the enclosing loops can run for
+      // a long time on a six-skill build.
+      throwIfAborted(abortSignal)
+
       const ingredients = recipe.ingredients
       const ingredientCount = ingredients.length
       if (ingredientCount === 0) continue
@@ -360,6 +382,7 @@ export function solve(
               traitFrom === ingredientIndex ? traitNeed : null,
               depth - 1,
               childForbidden,
+              abortSignal,
             )
             if (!child) {
               works = false
@@ -404,7 +427,10 @@ export function solve(
     traitNeed: TraitNeed | null,
     depth: number,
     forbidden: ReadonlySet<string>,
+    abortSignal: AbortSignal | undefined,
   ): Result | null {
+    throwIfAborted(abortSignal)
+
     const key = memoKey(personaName, needs, traitNeed, depth, forbidden)
     if (memo.has(key)) return memo.get(key) ?? null
 
@@ -415,6 +441,7 @@ export function solve(
       traitNeed,
       depth,
       forbidden,
+      abortSignal,
     )) {
       if (best === null || isCheaper(candidate, best)) best = candidate
     }
@@ -423,6 +450,8 @@ export function solve(
   }
 
   for (let depth = 1; depth <= settings.maxDepth; depth += 1) {
+    throwIfAborted(signal)
+
     // Seed the path with the root target so it can never appear below itself.
     // Unlike `make`, the root is enumerated so every alternative root recipe
     // and assignment can become a separate plan.
@@ -432,6 +461,7 @@ export function solve(
       traitNeed,
       depth,
       new Set([build.target]),
+      signal,
     )
     if (candidates.length === 0) continue
 
