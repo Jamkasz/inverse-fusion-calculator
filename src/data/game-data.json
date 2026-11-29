@@ -17,7 +17,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "ab",
+        "ab",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "ab"
+      ]
     },
     {
       "name": "Agathion",
@@ -35,7 +47,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "-",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Alice",
@@ -54,7 +78,19 @@
       "inherits": "Curse",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "rs",
+        "wk",
+        "rp"
+      ]
     },
     {
       "name": "Alilat",
@@ -74,7 +110,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rp",
+        "rp",
+        "wk",
+        "ab",
+        "-",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "wk"
+      ]
     },
     {
       "name": "Ame-no-Uzume",
@@ -92,7 +140,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "ab",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Ananta",
@@ -112,7 +172,19 @@
       "inherits": "Nuclear",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "ab",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Andras",
@@ -130,7 +202,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Angel",
@@ -148,7 +232,19 @@
       "inherits": "Bless",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "wk",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "wk"
+      ]
     },
     {
       "name": "Anubis",
@@ -166,7 +262,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "nu",
+        "nu"
+      ]
     },
     {
       "name": "Anzu",
@@ -184,7 +292,19 @@
       "inherits": "Wind",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "wk",
+        "-",
+        "-",
+        "rs",
+        "rp",
+        "-",
+        "wk",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Apsaras",
@@ -202,7 +322,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Ara Mitama",
@@ -221,7 +353,19 @@
       "inherits": "Nuclear",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Arahabaki",
@@ -239,7 +383,19 @@
       "inherits": "Ailment",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rp",
+        "rp",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "wk",
+        "rs",
+        "rs"
+      ]
     },
     {
       "name": "Archangel",
@@ -257,7 +413,19 @@
       "inherits": "Bless",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "wk"
+      ]
     },
     {
       "name": "Ardha",
@@ -276,7 +444,19 @@
       "inherits": "Almighty",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "nu",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Arsène",
@@ -293,7 +473,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "rs"
+      ]
     },
     {
       "name": "Asura",
@@ -312,7 +504,19 @@
       "inherits": "Nuclear",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "rp",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Atavaka",
@@ -331,7 +535,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "nu",
+        "rp",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs"
+      ]
     },
     {
       "name": "Atropos",
@@ -350,7 +566,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Attis",
@@ -369,7 +597,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "rp",
+        "-",
+        "-",
+        "-",
+        "wk"
+      ]
     },
     {
       "name": "Baal",
@@ -388,7 +628,19 @@
       "inherits": "Wind",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "ab",
+        "-",
+        "-",
+        "rs",
+        "-"
+      ]
     },
     {
       "name": "Baphomet",
@@ -407,7 +659,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Barong",
@@ -425,7 +689,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "-",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "nu",
+        "wk"
+      ]
     },
     {
       "name": "Beelzebub",
@@ -445,7 +721,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "ab",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "rp"
+      ]
     },
     {
       "name": "Belial",
@@ -464,7 +752,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "nu",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu"
+      ]
     },
     {
       "name": "Belphegor",
@@ -482,7 +782,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "rs",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "rp"
+      ]
     },
     {
       "name": "Berith",
@@ -499,7 +811,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "nu",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Bicorn",
@@ -516,7 +840,19 @@
       "inherits": "Wind",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs"
+      ]
     },
     {
       "name": "Bishamonten",
@@ -535,7 +871,19 @@
       "inherits": "Nuclear",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "ab",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "rs"
+      ]
     },
     {
       "name": "Black Frost",
@@ -554,7 +902,19 @@
       "inherits": "Almighty",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "rp",
+        "ab",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "-",
+        "rp"
+      ]
     },
     {
       "name": "Black Ooze",
@@ -573,7 +933,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "-",
+        "rs",
+        "wk",
+        "-",
+        "wk",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Black Rider",
@@ -592,7 +964,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "ab",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "rs"
+      ]
     },
     {
       "name": "Bugs",
@@ -611,7 +995,19 @@
       "inherits": "Almighty",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "wk",
+        "-",
+        "nu"
+      ]
     },
     {
       "name": "Byakhee",
@@ -630,7 +1026,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "nu",
+        "wk",
+        "-",
+        "nu",
+        "-",
+        "wk",
+        "-",
+        "nu"
+      ]
     },
     {
       "name": "Byakko",
@@ -650,7 +1058,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "ab",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "rs"
+      ]
     },
     {
       "name": "Cait Sith",
@@ -668,7 +1088,19 @@
       "inherits": "Ailment",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Cerberus",
@@ -686,7 +1118,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "ab",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Chernobog",
@@ -705,7 +1149,19 @@
       "inherits": "Ailment",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "wk",
+        "ab",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "ab"
+      ]
     },
     {
       "name": "Chi You",
@@ -724,7 +1180,19 @@
       "inherits": "Psy",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "wk",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Chimera",
@@ -743,7 +1211,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "ab",
+        "nu",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "wk"
+      ]
     },
     {
       "name": "Choronzon",
@@ -763,7 +1243,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "ab",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-"
+      ]
     },
     {
       "name": "Clotho",
@@ -782,7 +1274,19 @@
       "inherits": "Healing",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "nu",
+        "-",
+        "wk",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Crystal Skull",
@@ -805,7 +1309,19 @@
       "inherits": null,
       "special": false,
       "rare": true,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Cu Chulainn",
@@ -824,7 +1340,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "rp",
+        "-",
+        "-",
+        "nu",
+        "-"
+      ]
     },
     {
       "name": "Cybele",
@@ -843,7 +1371,19 @@
       "inherits": "Healing",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "rs",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "-"
+      ]
     },
     {
       "name": "Daisoujou",
@@ -862,7 +1402,19 @@
       "inherits": "Bless",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "wk"
+      ]
     },
     {
       "name": "Dakini",
@@ -881,7 +1433,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "nu",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Decarabia",
@@ -900,7 +1464,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "wk",
+        "-",
+        "rp",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "rs"
+      ]
     },
     {
       "name": "Dionysus",
@@ -919,7 +1495,19 @@
       "inherits": "Ailment",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "rp",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "nu"
+      ]
     },
     {
       "name": "Dominion",
@@ -938,7 +1526,19 @@
       "inherits": "Bless",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "rp",
+        "nu",
+        "rs"
+      ]
     },
     {
       "name": "Eligor",
@@ -956,7 +1556,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "rs",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs"
+      ]
     },
     {
       "name": "Emperor's Amulet",
@@ -979,7 +1591,19 @@
       "inherits": null,
       "special": false,
       "rare": true,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Fafnir",
@@ -998,7 +1622,19 @@
       "inherits": "Nuclear",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rp",
+        "rp",
+        "ab",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "ab",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Flauros",
@@ -1017,7 +1653,19 @@
       "inherits": "Ailment",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "nu",
+        "wk",
+        "-",
+        "rs",
+        "-",
+        "rs",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Forneus",
@@ -1036,7 +1684,19 @@
       "inherits": "Psy",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "ab",
+        "wk",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Fortuna",
@@ -1055,7 +1715,19 @@
       "inherits": "Wind",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "nu",
+        "-",
+        "wk",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Futsunushi",
@@ -1075,7 +1747,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Fuu-Ki",
@@ -1093,7 +1777,19 @@
       "inherits": "Wind",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "ab",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Gabriel",
@@ -1113,7 +1809,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "-",
+        "ab",
+        "-"
+      ]
     },
     {
       "name": "Ganesha",
@@ -1132,7 +1840,19 @@
       "inherits": "Ailment",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "ab",
+        "wk",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Garuda",
@@ -1151,7 +1871,19 @@
       "inherits": "Wind",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "rp",
+        "-"
+      ]
     },
     {
       "name": "Genbu",
@@ -1169,7 +1901,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "nu",
+        "wk",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Girimehkala",
@@ -1187,7 +1931,19 @@
       "inherits": "Ailment",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rp",
+        "rp",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Hanuman",
@@ -1205,7 +1961,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "rs",
+        "-"
+      ]
     },
     {
       "name": "Hariti",
@@ -1225,7 +1993,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "-",
+        "rs",
+        "-"
+      ]
     },
     {
       "name": "Hastur",
@@ -1244,7 +2024,19 @@
       "inherits": "Wind",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "ab",
+        "nu",
+        "-",
+        "-",
+        "nu"
+      ]
     },
     {
       "name": "Hecatoncheires",
@@ -1263,7 +2055,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Hell Biker",
@@ -1282,7 +2086,19 @@
       "inherits": "Fire",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "rp",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "-"
+      ]
     },
     {
       "name": "High Pixie",
@@ -1300,7 +2116,19 @@
       "inherits": "Healing",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "wk",
+        "-",
+        "-",
+        "rs",
+        "rs",
+        "-",
+        "wk",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Hope Diamond",
@@ -1323,7 +2151,19 @@
       "inherits": null,
       "special": false,
       "rare": true,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Horus",
@@ -1342,7 +2182,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "rp",
+        "-"
+      ]
     },
     {
       "name": "Hua Po",
@@ -1360,7 +2212,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "wk",
+        "rp",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Incubus",
@@ -1377,7 +2241,19 @@
       "inherits": "Ailment",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-"
+      ]
     },
     {
       "name": "Inugami",
@@ -1396,7 +2272,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "nu",
+        "nu",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "nu"
+      ]
     },
     {
       "name": "Ippon-Datara",
@@ -1414,7 +2302,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "rs",
+        "wk",
+        "-",
+        "rp",
+        "-",
+        "-",
+        "rs",
+        "rs"
+      ]
     },
     {
       "name": "Ishtar",
@@ -1433,7 +2333,19 @@
       "inherits": "Healing",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Isis",
@@ -1452,7 +2364,19 @@
       "inherits": "Healing",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "nu",
+        "-"
+      ]
     },
     {
       "name": "Jack Frost",
@@ -1470,7 +2394,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Jack-o'-Lantern",
@@ -1487,7 +2423,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "ab",
+        "wk",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Jatayu",
@@ -1506,7 +2454,19 @@
       "inherits": "Wind",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "rp",
+        "-",
+        "wk",
+        "rs",
+        "-"
+      ]
     },
     {
       "name": "Jikokuten",
@@ -1525,7 +2485,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "wk"
+      ]
     },
     {
       "name": "Kaiwan",
@@ -1544,7 +2516,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "wk",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Kali",
@@ -1563,7 +2547,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rp",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "rp",
+        "-",
+        "-",
+        "rs"
+      ]
     },
     {
       "name": "Kelpie",
@@ -1580,7 +2576,19 @@
       "inherits": "Wind",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Kikuri-Hime",
@@ -1598,7 +2606,19 @@
       "inherits": "Healing",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "rs",
+        "-"
+      ]
     },
     {
       "name": "Kin-Ki",
@@ -1617,7 +2637,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rp",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "King Frost",
@@ -1636,7 +2668,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "ab",
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "-"
+      ]
     },
     {
       "name": "Kodama",
@@ -1655,7 +2699,19 @@
       "inherits": "Ailment",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Koh-i-Noor",
@@ -1678,7 +2734,19 @@
       "inherits": null,
       "special": false,
       "rare": true,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Kohryu",
@@ -1697,7 +2765,19 @@
       "inherits": "Psy",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "rp",
+        "-",
+        "nu",
+        "wk",
+        "nu",
+        "-"
+      ]
     },
     {
       "name": "Koppa Tengu",
@@ -1715,7 +2795,19 @@
       "inherits": "Wind",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "-"
+      ]
     },
     {
       "name": "Koropokkuru",
@@ -1734,7 +2826,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Koumokuten",
@@ -1753,7 +2857,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-"
+      ]
     },
     {
       "name": "Kumbhanda",
@@ -1772,7 +2888,19 @@
       "inherits": "Ailment",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "rs"
+      ]
     },
     {
       "name": "Kurama Tengu",
@@ -1790,7 +2918,19 @@
       "inherits": "Wind",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "nu",
+        "-",
+        "rp",
+        "-",
+        "-",
+        "rs",
+        "rs"
+      ]
     },
     {
       "name": "Kushinada",
@@ -1810,7 +2950,19 @@
       "inherits": "Healing",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "rp",
+        "-"
+      ]
     },
     {
       "name": "Kushi Mitama",
@@ -1828,7 +2980,19 @@
       "inherits": "Healing",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Lachesis",
@@ -1847,7 +3011,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "nu",
+        "wk",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Lakshmi",
@@ -1866,7 +3042,19 @@
       "inherits": "Healing",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-"
+      ]
     },
     {
       "name": "Lamia",
@@ -1885,7 +3073,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "nu"
+      ]
     },
     {
       "name": "Leanan Sidhe",
@@ -1903,7 +3103,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "rs",
+        "rs",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Legion",
@@ -1922,7 +3134,19 @@
       "inherits": "Psy",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Lilim",
@@ -1941,7 +3165,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Lilith",
@@ -1960,7 +3196,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "rp",
+        "-",
+        "-",
+        "-",
+        "rp",
+        "-",
+        "nu"
+      ]
     },
     {
       "name": "Loa",
@@ -1979,7 +3227,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "rs",
+        "-",
+        "nu",
+        "-",
+        "wk",
+        "rs",
+        "wk",
+        "-"
+      ]
     },
     {
       "name": "Lucifer",
@@ -1999,7 +3259,19 @@
       "inherits": "Almighty",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "nu",
+        "nu",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "ab"
+      ]
     },
     {
       "name": "Macabre",
@@ -2018,7 +3290,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Mada",
@@ -2038,7 +3322,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "ab",
+        "wk",
+        "-",
+        "-",
+        "rs",
+        "nu",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Makami",
@@ -2057,7 +3353,19 @@
       "inherits": "Nuclear",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "nu",
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "-",
+        "rs",
+        "nu",
+        "-"
+      ]
     },
     {
       "name": "Mandrake",
@@ -2073,7 +3381,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Mara",
@@ -2092,7 +3412,19 @@
       "inherits": "Psy",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "nu",
+        "ab",
+        "-",
+        "-",
+        "-",
+        "rp",
+        "-",
+        "rs",
+        "nu"
+      ]
     },
     {
       "name": "Maria",
@@ -2111,7 +3443,19 @@
       "inherits": "Healing",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "-",
+        "rs",
+        "nu",
+        "-",
+        "-",
+        "ab",
+        "-"
+      ]
     },
     {
       "name": "Matador",
@@ -2129,7 +3473,19 @@
       "inherits": "Psy",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Melchizedek",
@@ -2148,7 +3504,19 @@
       "inherits": "Bless",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "-",
+        "ab",
+        "nu"
+      ]
     },
     {
       "name": "Metatron",
@@ -2168,7 +3536,19 @@
       "inherits": "Bless",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "rp",
+        "ab",
+        "ab",
+        "-",
+        "wk"
+      ]
     },
     {
       "name": "Michael",
@@ -2187,7 +3567,19 @@
       "inherits": "Almighty",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rp",
+        "nu"
+      ]
     },
     {
       "name": "Mishaguji",
@@ -2206,7 +3598,19 @@
       "inherits": "Ailment",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "-",
+        "ab"
+      ]
     },
     {
       "name": "Mitra",
@@ -2225,7 +3629,19 @@
       "inherits": "Bless",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "nu",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "-"
+      ]
     },
     {
       "name": "Mithras",
@@ -2244,7 +3660,19 @@
       "inherits": "Nuclear",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "ab",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Mokoi",
@@ -2262,7 +3690,19 @@
       "inherits": "Ailment",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Moloch",
@@ -2281,7 +3721,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "ab",
+        "wk",
+        "rs",
+        "rs",
+        "ab",
+        "-",
+        "-",
+        "nu"
+      ]
     },
     {
       "name": "Mot",
@@ -2299,7 +3751,19 @@
       "inherits": "Ailment",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "-",
+        "ab",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "rp"
+      ]
     },
     {
       "name": "Mother Harlot",
@@ -2318,7 +3782,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "rp",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Mothman",
@@ -2337,7 +3813,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "wk",
+        "-",
+        "-",
+        "nu",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Naga",
@@ -2356,7 +3844,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "-",
+        "nu",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Narcissus",
@@ -2375,7 +3875,19 @@
       "inherits": "Ailment",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "-",
+        "nu",
+        "rs",
+        "-",
+        "-",
+        "rs",
+        "-"
+      ]
     },
     {
       "name": "Nebiros",
@@ -2394,7 +3906,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "-",
+        "wk",
+        "rs"
+      ]
     },
     {
       "name": "Neko Shogun",
@@ -2413,7 +3937,19 @@
       "inherits": "Almighty",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "nu",
+        "rs"
+      ]
     },
     {
       "name": "Nekomata",
@@ -2432,7 +3968,19 @@
       "inherits": "Ailment",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Nigi Mitama",
@@ -2450,7 +3998,19 @@
       "inherits": "Healing",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "rs"
+      ]
     },
     {
       "name": "Norn",
@@ -2469,7 +4029,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "rp",
+        "ab",
+        "-",
+        "-",
+        "rs",
+        "-"
+      ]
     },
     {
       "name": "Nue",
@@ -2488,7 +4060,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu"
+      ]
     },
     {
       "name": "Obariyon",
@@ -2505,7 +4089,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Oberon",
@@ -2525,7 +4121,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "nu",
+        "wk",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Odin",
@@ -2544,7 +4152,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "ab",
+        "-",
+        "-",
+        "rp",
+        "rp"
+      ]
     },
     {
       "name": "Okuninushi",
@@ -2563,7 +4183,19 @@
       "inherits": "Psy",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "rp",
+        "wk",
+        "nu",
+        "wk",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Ongyo-Ki",
@@ -2582,7 +4214,19 @@
       "inherits": "Physical",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rp",
+        "rp"
+      ]
     },
     {
       "name": "Oni",
@@ -2600,7 +4244,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Onmoraki",
@@ -2618,7 +4274,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Orichalcum",
@@ -2641,7 +4309,19 @@
       "inherits": null,
       "special": false,
       "rare": true,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-"
+      ]
     },
     {
       "name": "Orlov",
@@ -2664,7 +4344,19 @@
       "inherits": null,
       "special": false,
       "rare": true,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk"
+      ]
     },
     {
       "name": "Orobas",
@@ -2682,7 +4374,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "rs"
+      ]
     },
     {
       "name": "Orthrus",
@@ -2700,7 +4404,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "ab",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Ose",
@@ -2718,7 +4434,19 @@
       "inherits": "Ailment",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "nu",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Pale Rider",
@@ -2737,7 +4465,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "rp"
+      ]
     },
     {
       "name": "Parvati",
@@ -2756,7 +4496,19 @@
       "inherits": "Psy",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "rp",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "rs",
+        "wk"
+      ]
     },
     {
       "name": "Pazuzu",
@@ -2775,7 +4527,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Phoenix",
@@ -2793,7 +4557,19 @@
       "inherits": "Nuclear",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "rs",
+        "wk",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Pisaca",
@@ -2812,7 +4588,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Pixie",
@@ -2829,7 +4617,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "wk",
+        "-",
+        "wk",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "wk"
+      ]
     },
     {
       "name": "Power",
@@ -2848,7 +4648,19 @@
       "inherits": "Bless",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "nu",
+        "wk"
+      ]
     },
     {
       "name": "Principality",
@@ -2867,7 +4679,19 @@
       "inherits": "Bless",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "wk"
+      ]
     },
     {
       "name": "Queen Mab",
@@ -2886,7 +4710,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "nu",
+        "-",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Queen's Necklace",
@@ -2909,7 +4745,19 @@
       "inherits": null,
       "special": false,
       "rare": true,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Quetzalcoatl",
@@ -2928,7 +4776,19 @@
       "inherits": "Wind",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Raja Naga",
@@ -2947,7 +4807,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Rakshasa",
@@ -2966,7 +4838,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "nu",
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "wk",
+        "rs"
+      ]
     },
     {
       "name": "Rangda",
@@ -2984,7 +4868,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rp",
+        "rp",
+        "nu",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Raphael",
@@ -3003,7 +4899,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "ab",
+        "-",
+        "-",
+        "nu",
+        "-",
+        "nu",
+        "-"
+      ]
     },
     {
       "name": "Red Rider",
@@ -3022,7 +4930,19 @@
       "inherits": "Psy",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Regent",
@@ -3045,7 +4965,19 @@
       "inherits": null,
       "special": false,
       "rare": true,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Saki Mitama",
@@ -3063,7 +4995,19 @@
       "inherits": "Healing",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Sandalphon",
@@ -3082,7 +5026,19 @@
       "inherits": "Bless",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rp",
+        "nu"
+      ]
     },
     {
       "name": "Sandman",
@@ -3101,7 +5057,19 @@
       "inherits": "Wind",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "-",
+        "wk",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Sarasvati",
@@ -3120,7 +5088,19 @@
       "inherits": "Healing",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "nu",
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Satan",
@@ -3140,7 +5120,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "rp",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rp"
+      ]
     },
     {
       "name": "Satanael",
@@ -3160,7 +5152,19 @@
       "inherits": "Almighty",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "nu",
+        "ab"
+      ]
     },
     {
       "name": "Scathach",
@@ -3179,7 +5183,19 @@
       "inherits": "Wind",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "nu",
+        "rp",
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu"
+      ]
     },
     {
       "name": "Seiryu",
@@ -3198,7 +5214,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Setanta",
@@ -3216,7 +5244,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Seth",
@@ -3234,7 +5274,19 @@
       "inherits": "Fire",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "rp",
+        "-",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "wk",
+        "rs"
+      ]
     },
     {
       "name": "Shiisaa",
@@ -3252,7 +5304,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "nu",
+        "wk"
+      ]
     },
     {
       "name": "Shiki-Ouji",
@@ -3271,7 +5335,19 @@
       "inherits": "Psy",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "nu",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu",
+        "nu"
+      ]
     },
     {
       "name": "Shiva",
@@ -3290,7 +5366,19 @@
       "inherits": "Psy",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "nu",
+        "rp",
+        "-",
+        "ab",
+        "wk",
+        "nu",
+        "nu"
+      ]
     },
     {
       "name": "Siegfried",
@@ -3309,7 +5397,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "nu",
+        "rs",
+        "-",
+        "rs",
+        "nu",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Silky",
@@ -3326,7 +5426,19 @@
       "inherits": "Healing",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Skadi",
@@ -3345,7 +5457,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "rp",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu"
+      ]
     },
     {
       "name": "Slime",
@@ -3362,7 +5486,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Sraosha",
@@ -3381,7 +5517,19 @@
       "inherits": "Bless",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "ab",
+        "-",
+        "-",
+        "-",
+        "rp",
+        "wk"
+      ]
     },
     {
       "name": "Stone of Scone",
@@ -3404,7 +5552,19 @@
       "inherits": null,
       "special": false,
       "rare": true,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Succubus",
@@ -3422,7 +5582,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Sudama",
@@ -3441,7 +5613,19 @@
       "inherits": "Psy",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "rp",
+        "-",
+        "wk",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Sui-Ki",
@@ -3460,7 +5644,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "ab",
+        "rs",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Surt",
@@ -3479,7 +5675,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "ab",
+        "wk",
+        "nu",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Suzaku",
@@ -3498,7 +5706,19 @@
       "inherits": "Nuclear",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "ab",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Take-Minakata",
@@ -3517,7 +5737,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "rs"
+      ]
     },
     {
       "name": "Tam Lin",
@@ -3536,7 +5768,19 @@
       "inherits": "Almighty",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "ab",
+        "wk"
+      ]
     },
     {
       "name": "Thor",
@@ -3555,7 +5799,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "rs"
+      ]
     },
     {
       "name": "Thoth",
@@ -3574,7 +5830,19 @@
       "inherits": "Nuclear",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu",
+        "nu",
+        "rs"
+      ]
     },
     {
       "name": "Throne",
@@ -3593,7 +5861,19 @@
       "inherits": "Bless",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "nu",
+        "-",
+        "wk",
+        "rp",
+        "-"
+      ]
     },
     {
       "name": "Thunderbird",
@@ -3612,7 +5892,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "ab",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "wk"
+      ]
     },
     {
       "name": "Titania",
@@ -3630,7 +5922,19 @@
       "inherits": "Nuclear",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "rs",
+        "rs"
+      ]
     },
     {
       "name": "Trumpeter",
@@ -3649,7 +5953,19 @@
       "inherits": "Almighty",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "ab",
+        "rp",
+        "-",
+        "-",
+        "-",
+        "rp",
+        "nu"
+      ]
     },
     {
       "name": "Unicorn",
@@ -3668,7 +5984,19 @@
       "inherits": "Bless",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "nu",
+        "wk"
+      ]
     },
     {
       "name": "Uriel",
@@ -3687,7 +6015,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "-",
+        "ab",
+        "rp",
+        "-"
+      ]
     },
     {
       "name": "Valkyrie",
@@ -3705,7 +6045,19 @@
       "inherits": "Physical",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "rs",
+        "wk",
+        "rp",
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "-"
+      ]
     },
     {
       "name": "Vasuki",
@@ -3724,7 +6076,19 @@
       "inherits": "Ailment",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "nu",
+        "nu",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk"
+      ]
     },
     {
       "name": "Vishnu",
@@ -3744,7 +6108,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "ab",
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "nu"
+      ]
     },
     {
       "name": "Vohu Manah",
@@ -3763,7 +6139,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "ab",
+        "nu"
+      ]
     },
     {
       "name": "White Rider",
@@ -3783,7 +6171,19 @@
       "inherits": "Curse",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "nu",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "rp"
+      ]
     },
     {
       "name": "Yaksini",
@@ -3801,7 +6201,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "nu",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Yamata-no-Orochi",
@@ -3819,7 +6231,19 @@
       "inherits": "Ice",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "ab",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "rs"
+      ]
     },
     {
       "name": "Yatagarasu",
@@ -3838,7 +6262,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "nu",
+        "wk"
+      ]
     },
     {
       "name": "Yoshitsune",
@@ -3857,7 +6293,19 @@
       "inherits": "Physical",
       "special": true,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "nu",
+        "-",
+        "rs",
+        "-",
+        "rp",
+        "-",
+        "-",
+        "-",
+        "rp",
+        "-"
+      ]
     },
     {
       "name": "Yurlungur",
@@ -3876,7 +6324,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "-",
+        "wk",
+        "-",
+        "rs",
+        "-"
+      ]
     },
     {
       "name": "Zaou-Gongen",
@@ -3895,7 +6355,19 @@
       "inherits": "Fire",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "-",
+        "-",
+        "rp",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "nu"
+      ]
     },
     {
       "name": "Zouchouten",
@@ -3914,7 +6386,19 @@
       "inherits": "Electric",
       "special": false,
       "rare": false,
-      "dlc": false
+      "dlc": false,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Ariadne",
@@ -3933,7 +6417,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu",
+        "rs",
+        "-"
+      ]
     },
     {
       "name": "Ariadne Picaro",
@@ -3952,7 +6448,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu",
+        "rs",
+        "-"
+      ]
     },
     {
       "name": "Asterius",
@@ -3971,7 +6479,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "-",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "nu"
+      ]
     },
     {
       "name": "Asterius Picaro",
@@ -3990,7 +6510,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "-",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "nu"
+      ]
     },
     {
       "name": "Athena",
@@ -4010,7 +6542,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "rs",
+        "nu",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Athena Picaro",
@@ -4030,7 +6574,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "rs",
+        "nu",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Izanagi",
@@ -4049,7 +6605,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "nu"
+      ]
     },
     {
       "name": "Izanagi Picaro",
@@ -4068,7 +6636,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "nu"
+      ]
     },
     {
       "name": "Izanagi-no-Okami",
@@ -4088,7 +6668,19 @@
       "inherits": "Almighty",
       "special": true,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Izanagi-no-Okami Picaro",
@@ -4108,7 +6700,19 @@
       "inherits": "Almighty",
       "special": true,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "-",
+        "-"
+      ]
     },
     {
       "name": "Kaguya",
@@ -4127,7 +6731,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "rs",
+        "-",
+        "-",
+        "nu",
+        "nu"
+      ]
     },
     {
       "name": "Kaguya Picaro",
@@ -4146,7 +6762,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "nu",
+        "nu"
+      ]
     },
     {
       "name": "Magatsu-Izanagi",
@@ -4165,7 +6793,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu",
+        "nu"
+      ]
     },
     {
       "name": "Magatsu-Izanagi Picaro",
@@ -4184,7 +6824,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu",
+        "nu"
+      ]
     },
     {
       "name": "Messiah",
@@ -4204,7 +6856,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "-",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rp",
+        "wk"
+      ]
     },
     {
       "name": "Messiah Picaro",
@@ -4224,7 +6888,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "-",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rs",
+        "rp",
+        "wk"
+      ]
     },
     {
       "name": "Orpheus",
@@ -4243,7 +6919,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "wk"
+      ]
     },
     {
       "name": "Orpheus F",
@@ -4262,7 +6950,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "wk"
+      ]
     },
     {
       "name": "Orpheus F Picaro",
@@ -4281,7 +6981,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "wk"
+      ]
     },
     {
       "name": "Orpheus Picaro",
@@ -4300,7 +7012,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "-",
+        "-",
+        "-",
+        "rs",
+        "wk"
+      ]
     },
     {
       "name": "Raoul",
@@ -4320,7 +7044,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "nu"
+      ]
     },
     {
       "name": "Thanatos",
@@ -4339,7 +7075,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "rp"
+      ]
     },
     {
       "name": "Thanatos Picaro",
@@ -4358,7 +7106,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "rp"
+      ]
     },
     {
       "name": "Tsukiyomi",
@@ -4377,7 +7137,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "rp"
+      ]
     },
     {
       "name": "Tsukiyomi Picaro",
@@ -4396,7 +7168,19 @@
       "inherits": "Almighty",
       "special": false,
       "rare": false,
-      "dlc": true
+      "dlc": true,
+      "resists": [
+        "rs",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "wk",
+        "rs",
+        "rp"
+      ]
     }
   ],
   "skills": [

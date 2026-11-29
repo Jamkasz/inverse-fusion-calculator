@@ -1,9 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import rawGameData from '../src/data/game-data.json'
-import type { GameData, Persona, Skill } from '../src/data/types'
+import personaSource from '../vendor/reference/data/PersonaDataRoyal.js?raw'
+import type { Affinity, GameData, Persona, Skill } from '../src/data/types'
 import { formatCost, hasCard, loadGameData, personasByArcana } from '../src/data/load'
 
 const data = rawGameData as unknown as GameData
+
+const AFFINITY_CODES: Affinity[] = ['wk', '-', 'rs', 'nu', 'rp', 'ab']
+const AFFINITY_CODE_SET = new Set<string>(AFFINITY_CODES)
+
+/** Evaluates the vendored persona map in isolation (it has no dependencies). */
+function loadVendorPersonaMap(): Record<string, { elems: Affinity[] }> {
+  return new Function(`${personaSource}\nreturn personaMapRoyal`)() as Record<
+    string,
+    { elems: Affinity[] }
+  >
+}
 
 function persona(name: string): Persona {
   const found = data.personas.find((entry) => entry.name === name)
@@ -242,5 +254,59 @@ describe('game-data.json', () => {
         expect(list[index].level).toBeGreaterThanOrEqual(list[index - 1].level)
       }
     }
+  })
+})
+
+describe('persona affinities', () => {
+  it('gives every persona ten valid affinity codes', () => {
+    for (const entry of loadGameData({ ownedDlc: [] }).personas) {
+      expect(entry.resists, entry.name).toHaveLength(10)
+      expect(
+        entry.resists.every((code) => AFFINITY_CODE_SET.has(code)),
+        entry.name,
+      ).toBe(true)
+    }
+  })
+
+  it('gives every DLC persona ten valid affinity codes', () => {
+    const all = loadGameData({ ownedDlc: allDlcNames })
+    expect(all.personas).toHaveLength(232)
+    for (const entry of all.personas) {
+      expect(entry.resists, entry.name).toHaveLength(10)
+      for (const code of entry.resists) {
+        expect(AFFINITY_CODES, entry.name).toContain(code)
+      }
+    }
+  })
+
+  it('matches the vendored elems for the first, last and a known persona', () => {
+    const vendor = loadVendorPersonaMap()
+    const all = loadGameData({ ownedDlc: allDlcNames }).personas
+
+    expect(all[0].name).toBe('Abaddon')
+    expect(all[all.length - 1].name).toBe('Tsukiyomi Picaro')
+    expect(all.some((entry) => entry.name === 'Yoshitsune')).toBe(true)
+
+    for (const name of ['Abaddon', 'Tsukiyomi Picaro', 'Yoshitsune']) {
+      const found = all.find((entry) => entry.name === name)
+      expect(found, name).toBeDefined()
+      expect(found!.resists, name).toEqual(vendor[name].elems)
+    }
+  })
+
+  it('preserves resists through DLC filtering and cloning', () => {
+    const unfiltered = loadGameData({ ownedDlc: allDlcNames })
+    const filtered = loadGameData({ ownedDlc: [] })
+
+    const source = persona('Agathion').resists
+    const kept = unfiltered.personas.find((entry) => entry.name === 'Agathion')!
+    const removed = filtered.personas.find((entry) => entry.name === 'Agathion')!
+
+    expect(kept.resists).toEqual(source)
+    expect(removed.resists).toEqual(source)
+    expect(removed.resists).not.toBe(kept.resists)
+
+    removed.resists[0] = 'wk'
+    expect(kept.resists[0]).toBe(source[0])
   })
 })

@@ -80,6 +80,7 @@ describe('inheritCapacity', () => {
       special: false,
       rare: false,
       dlc: false,
+      resists: ['-', '-', '-', '-', '-', '-', '-', '-', '-', '-'],
     }
     const cloned: GameData = {
       ...data,

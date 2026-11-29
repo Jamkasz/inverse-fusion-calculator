@@ -87,6 +87,17 @@ function normaliseTalkField(talk) {
   throw new Error(`Unexpected talk field ${JSON.stringify(talk)}`)
 }
 
+const AFFINITY_CODES = new Set(['wk', '-', 'rs', 'nu', 'rp', 'ab'])
+
+function personaResists(name, elems) {
+  if (!Array.isArray(elems)) throw new Error(`persona ${name} has no elems array`)
+  if (elems.length !== 10) throw new Error(`persona ${name} has ${elems.length} resists; expected 10`)
+  for (const code of elems) {
+    if (!AFFINITY_CODES.has(code)) throw new Error(`persona ${name} has invalid elems code ${JSON.stringify(code)}`)
+  }
+  return elems.slice()
+}
+
 function buildCardSourceMaps(personaMapRoyal) {
   const chair = new Map()
   const chairAlarm = new Map()
@@ -141,6 +152,7 @@ function main() {
     special: useSpecialFlag ? persona.special === true : specialNames.has(name),
     rare: rarePersonaeSet.has(name),
     dlc: dlcPersonae.has(name),
+    resists: personaResists(name, persona.elems),
   }))
 
   const { chair, chairAlarm } = buildCardSourceMaps(data.personaMapRoyal)

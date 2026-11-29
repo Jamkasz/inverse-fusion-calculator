@@ -266,7 +266,7 @@ Rules for every task:
 
 ## Phase 8 — The persona card
 
-### - [ ] Task 25: See what the target resists
+### - [x] Task 25: See what the target resists
 
 **Visible result:** the persona card shows arcana, base level, inheritance type and a ten-cell chart (Phys, Gun, Fire, Ice, Elec, Wind, Psy, Nuke, Bless, Curse) with Weak, Resist, Null, Repel or Absorb in each non-neutral cell.
 

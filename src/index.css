@@ -346,8 +346,48 @@ body {
   opacity: 0.85;
 }
 
-.persona-arcana::after {
-  content: ' ·';
+.persona-separator {
+  opacity: 0.6;
+}
+
+.persona-inherits {
+  white-space: nowrap;
+}
+
+.resist-chart {
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.resist-chart-caption {
+  caption-side: top;
+  padding-bottom: 0.25rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+.resist-chart th,
+.resist-chart td {
+  padding: 0.15rem 0.4rem;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  text-align: center;
+}
+
+.resist-chart th {
+  font-weight: 600;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .skill-list {

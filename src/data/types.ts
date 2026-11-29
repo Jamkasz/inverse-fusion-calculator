@@ -1,3 +1,5 @@
+export type Affinity = 'wk' | '-' | 'rs' | 'nu' | 'rp' | 'ab'
+
 export type Persona = {
   name: string
   arcana: string
@@ -8,6 +10,8 @@ export type Persona = {
   special: boolean
   rare: boolean
   dlc: boolean
+  /** Ten affinities in reference order: physical→curse. */
+  resists: Affinity[]
 }
 
 export type CardSources = {
