@@ -222,4 +222,70 @@ describe('SkillLibrary', () => {
     expect(screen.queryByTestId('library')).not.toBeInTheDocument()
     expect(screen.getByLabelText('Skill 1')).toHaveValue('Dia')
   })
+
+  it('removes the blank row when "Add skill" is cancelled', () => {
+    render(<App />)
+    fireEvent.change(screen.getByLabelText('Persona'), {
+      target: { value: 'Agathion' },
+    })
+    expect(screen.getAllByTestId('skill-row')).toHaveLength(6)
+
+    const add = screen.getByRole('button', { name: 'Add skill' })
+    fireEvent.click(add)
+    expect(screen.getByTestId('library')).toHaveAttribute('open')
+    expect(screen.getAllByTestId('skill-row')).toHaveLength(7)
+
+    fireEvent.keyDown(screen.getByTestId('library'), { key: 'Escape' })
+
+    expect(screen.queryByTestId('library')).not.toBeInTheDocument()
+    expect(screen.getAllByTestId('skill-row')).toHaveLength(6)
+    expect(add).not.toBeDisabled()
+
+    // A later Add still works, and its pick fills the new row.
+    fireEvent.click(add)
+    expect(screen.getByTestId('library')).toHaveAttribute('open')
+    fireEvent.click(skillRow('Arms Master'))
+    expect(screen.queryByTestId('library')).not.toBeInTheDocument()
+    expect(screen.getByLabelText('Skill 7')).toHaveValue('Arms Master')
+  })
+
+  it('removes the blank row when "Add skill" is closed via the Close button', () => {
+    render(<App />)
+    fireEvent.change(screen.getByLabelText('Persona'), {
+      target: { value: 'Agathion' },
+    })
+    expect(screen.getAllByTestId('skill-row')).toHaveLength(6)
+
+    const add = screen.getByRole('button', { name: 'Add skill' })
+    fireEvent.click(add)
+    expect(screen.getByTestId('library')).toHaveAttribute('open')
+    expect(screen.getAllByTestId('skill-row')).toHaveLength(7)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+
+    expect(screen.queryByTestId('library')).not.toBeInTheDocument()
+    expect(screen.getAllByTestId('skill-row')).toHaveLength(6)
+    expect(add).not.toBeDisabled()
+  })
+
+  it('keeps "Add skill" usable after cancelling it', () => {
+    render(<App />)
+    fireEvent.change(screen.getByLabelText('Persona'), {
+      target: { value: 'Neko Shogun' },
+    })
+    expect(screen.getAllByTestId('skill-row')).toHaveLength(7)
+
+    const add = screen.getByRole('button', { name: 'Add skill' })
+    fireEvent.click(add)
+    expect(screen.getByTestId('library')).toHaveAttribute('open')
+
+    fireEvent.keyDown(screen.getByTestId('library'), { key: 'Escape' })
+
+    expect(screen.queryByTestId('library')).not.toBeInTheDocument()
+    expect(screen.getAllByTestId('skill-row')).toHaveLength(7)
+    expect(add).not.toBeDisabled()
+
+    fireEvent.click(add)
+    expect(screen.getByTestId('library')).toHaveAttribute('open')
+  })
 })

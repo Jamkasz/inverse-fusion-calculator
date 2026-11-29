@@ -97,6 +97,7 @@ export default function BuildForm({
     restored !== null ? restored.trait : null,
   )
   const [libraryRow, setLibraryRow] = useState<number | null>(null)
+  const libraryPicked = useRef(false)
 
   const allNative = useMemo(
     () => nativeSkills(persona, data),
@@ -158,6 +159,7 @@ export default function BuildForm({
 
   function handleAddRow() {
     if (rows.length >= MAX_SKILLS) return
+    libraryPicked.current = false
     const id = makeId()
     setRows((current) => {
       if (current.length >= MAX_SKILLS) return current
@@ -165,6 +167,15 @@ export default function BuildForm({
     })
     // Open the skill library straight away for the row just added.
     setLibraryRow(id)
+  }
+
+  function closeLibrary() {
+    const id = libraryRow
+    setLibraryRow(null)
+    if (id !== null && !libraryPicked.current) {
+      handleRemove(id)
+    }
+    libraryPicked.current = false
   }
 
   function handleAddExtra(skill: string) {
@@ -308,8 +319,11 @@ export default function BuildForm({
             .map((row) => row.skill)
             .filter(Boolean)}
           reachFor={reachFor}
-          onPick={(skill) => handleSkillChange(libraryRow, skill.name)}
-          onClose={() => setLibraryRow(null)}
+          onPick={(skill) => {
+            libraryPicked.current = true
+            handleSkillChange(libraryRow, skill.name)
+          }}
+          onClose={closeLibrary}
         />
       ) : null}
     </section>
