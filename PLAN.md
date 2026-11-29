@@ -674,7 +674,7 @@ An ingredient's natural skill count is `min(8, skills it learns at or below the 
 
 **Tests:** one per code (`UNREACHABLE` fixture for the first); UI renders the message for a fixture failure.
 
-### - [ ] Task 19: Shareable link
+### - [x] Task 19: Shareable link
 
 **Visible result:** the address bar always reflects the current build and settings; opening a copied link restores them and the plan.
 

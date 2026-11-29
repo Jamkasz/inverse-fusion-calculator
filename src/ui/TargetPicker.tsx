@@ -5,10 +5,16 @@ import type { Persona } from '../data/types'
 type TargetPickerProps = {
   personas: Persona[]
   onSelect: (persona: Persona | null) => void
+  /** Initial input text, for restoring a shared link. Used only on mount. */
+  initialValue?: string
 }
 
-export default function TargetPicker({ personas, onSelect }: TargetPickerProps) {
-  const [value, setValue] = useState('')
+export default function TargetPicker({
+  personas,
+  onSelect,
+  initialValue,
+}: TargetPickerProps) {
+  const [value, setValue] = useState(initialValue ?? '')
   const inputId = useId()
   const listId = useId()
 

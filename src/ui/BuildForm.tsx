@@ -25,6 +25,11 @@ type BuildFormProps = {
   data: GameData
   recipes: Map<string, Recipe[]>
   onChange: (build: Build) => void
+  /**
+   * A build to restore on mount (from a shared link). Used only when it targets
+   * this persona; later edits and target changes are unaffected.
+   */
+  initialBuild?: Build | null
 }
 
 /** The persona's own real skills (not treasure-demon extra trait names). */
@@ -57,6 +62,7 @@ export default function BuildForm({
   data,
   recipes,
   onChange,
+  initialBuild,
 }: BuildFormProps) {
   const datalistId = useId()
   const idCounter = useRef(0)
@@ -66,16 +72,30 @@ export default function BuildForm({
     return id
   }
 
-  const [rows, setRows] = useState<MovesetRow[]>(() =>
-    nativeSkills(persona, data)
+  const restored =
+    initialBuild != null && initialBuild.target === persona.name
+      ? initialBuild
+      : null
+
+  const [rows, setRows] = useState<MovesetRow[]>(() => {
+    if (restored !== null) {
+      return restored.skills.slice(0, MAX_SKILLS).map((entry) => ({
+        id: makeId(),
+        skill: entry.name,
+        source: entry.source,
+      }))
+    }
+    return nativeSkills(persona, data)
       .slice(0, MAX_SKILLS)
       .map((name) => ({
         id: makeId(),
         skill: name,
         source: { kind: 'innate' as const },
-      })),
+      }))
+  })
+  const [trait, setTrait] = useState<Build['trait']>(() =>
+    restored !== null ? restored.trait : null,
   )
-  const [trait, setTrait] = useState<Build['trait']>(null)
 
   const allNative = useMemo(
     () => nativeSkills(persona, data),

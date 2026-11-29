@@ -1,19 +1,32 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { loadGameData } from '../data/load'
 import type { Persona } from '../data/types'
 import type { Build } from '../engine/build'
 import { validateBuild } from '../engine/build'
 import { createFusion } from '../engine/fusion'
 import { buildRecipeIndex } from '../engine/recipes'
+import type { Settings } from '../settings'
 import TargetPicker from './TargetPicker'
 import PersonaSummary from './PersonaSummary'
 import BuildForm from './BuildForm'
 import PlanList from './PlanList'
 import RecipeList from './RecipeList'
 import FusionCheck from './FusionCheck'
-import Settings from './Settings'
+import SettingsPanel from './Settings'
 import { useSettings } from './useSettings'
 import { useSolver } from './useSolver'
+import { decodeState, encodeState } from './urlState'
+
+/** Reads the shared link once per page load; guarded for non-browser tests. */
+function readInitialUrlState(): { build: Build; settings: Settings } | null {
+  if (typeof window === 'undefined') return null
+  return decodeState(window.location.hash)
+}
+
+/** The current address without its hash, so the hash can be replaced. */
+function urlWithoutHash(): string {
+  return window.location.pathname + window.location.search
+}
 
 export const PINNED_COMMIT = '802422dad1f5b9eee441e594e738aceaeb9e5a85'
 export const SHORT_COMMIT = PINNED_COMMIT.slice(0, 7)
@@ -22,9 +35,11 @@ export const REFERENCE_SITE_URL =
 export const REFERENCE_COMMIT_URL = `https://github.com/chinhodado/persona5_calculator/commit/${PINNED_COMMIT}`
 
 export default function App() {
-  const { settings, updateSettings } = useSettings()
-  const [selectedPersona, setSelectedPersona] = useState<Persona | null>(null)
-  const [build, setBuild] = useState<Build | null>(null)
+  const [initialUrlState] = useState(readInitialUrlState)
+  // A shared link wins over localStorage on load.
+  const { settings, updateSettings } = useSettings(
+    initialUrlState?.settings ?? null,
+  )
 
   // Reload only when the set of owned DLC changes. A settings patch that keeps
   // the same ownedDlc array (depth, level, rare) must not rebuild the data.
@@ -32,6 +47,24 @@ export default function App() {
     () => loadGameData(settings),
     [settings.ownedDlc],
   )
+
+  // Restore the shared build only when its target exists in the filtered data.
+  const [selectedPersona, setSelectedPersona] = useState<Persona | null>(() => {
+    if (initialUrlState === null) return null
+    return (
+      gameData.personas.find(
+        (persona) => persona.name === initialUrlState.build.target,
+      ) ?? null
+    )
+  })
+  const [build, setBuild] = useState<Build | null>(() => {
+    if (initialUrlState === null) return null
+    return gameData.personas.some(
+      (persona) => persona.name === initialUrlState.build.target,
+    )
+      ? initialUrlState.build
+      : null
+  })
 
   const { status, plans, failure, solve, cancel } = useSolver(build, settings)
 
@@ -74,6 +107,56 @@ export default function App() {
   const validationErrors =
     build === null ? [] : validateBuild(gameData, recipeIndex, build)
 
+  // Pass the shared build to the form only while the current build is still the
+  // restored URL object, so later edits and target changes never re-restore it.
+  const initialBuildForForm =
+    initialUrlState !== null && build === initialUrlState.build
+      ? initialUrlState.build
+      : null
+
+  // BuildForm reports its restored build on mount, replacing the URL object
+  // with an equal one. Auto-solve exactly once on that build when it validates;
+  // if the restored build is invalid, later user edits do not auto-solve.
+  const autoSolvedRef = useRef(false)
+  const pendingRestore =
+    initialUrlState !== null &&
+    build !== null &&
+    build !== initialUrlState.build &&
+    build.target === initialUrlState.build.target
+
+  useEffect(() => {
+    if (autoSolvedRef.current) return
+    if (!pendingRestore) return
+    autoSolvedRef.current = true
+    if (validationErrors.length > 0) return
+    solve()
+  }, [pendingRestore, validationErrors, solve])
+
+  // The address bar always reflects the current build and settings. With no
+  // build/selection the hash is cleared.
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const base = urlWithoutHash()
+    if (build === null || selectedPersona === null) {
+      window.history.replaceState(null, '', base)
+      return
+    }
+    window.history.replaceState(
+      null,
+      '',
+      `${base}#${encodeState(build, settings)}`,
+    )
+  }, [build, settings, selectedPersona])
+
+  // Show the restored target name only when it exists in the filtered data.
+  const restoredTarget =
+    initialUrlState !== null &&
+    gameData.personas.some(
+      (persona) => persona.name === initialUrlState.build.target,
+    )
+      ? initialUrlState.build.target
+      : undefined
+
   return (
     <main className="app">
       <h1>Inverse Fusion Calculator</h1>
@@ -82,13 +165,17 @@ export default function App() {
         the skills and trait it should have.
       </p>
 
-      <Settings
+      <SettingsPanel
         settings={settings}
         dlcGroups={gameData.dlcGroups}
         onChange={updateSettings}
       />
 
-      <TargetPicker personas={gameData.personas} onSelect={handlePersonaSelect} />
+      <TargetPicker
+        personas={gameData.personas}
+        onSelect={handlePersonaSelect}
+        initialValue={restoredTarget}
+      />
       {selectedPersona ? (
         <>
           <PersonaSummary persona={selectedPersona} />
@@ -98,6 +185,7 @@ export default function App() {
             data={gameData}
             recipes={recipeIndex}
             onChange={handleBuildChange}
+            initialBuild={initialBuildForForm}
           />
           <section className="solve-panel">
             <button

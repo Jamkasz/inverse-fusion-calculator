@@ -105,12 +105,20 @@ function persistSettings(settings: Settings): void {
  * Editable settings persisted to localStorage. The initial value is read once;
  * every committed change is written back, and storage failures never break the
  * app. `updateSettings` merges a sanitized patch into the current settings.
+ *
+ * When `initialSettings` is given (for example from a shared link), it is used
+ * instead of the stored value and sanitized; the URL therefore wins over
+ * localStorage on load. Persistence may subsequently overwrite storage.
  */
-export function useSettings(): {
+export function useSettings(initialSettings?: Settings | null): {
   settings: Settings
   updateSettings: (patch: Partial<Settings>) => void
 } {
-  const [settings, setSettings] = useState<Settings>(readStoredSettings)
+  const [settings, setSettings] = useState<Settings>(() =>
+    initialSettings == null
+      ? readStoredSettings()
+      : sanitizeSettings(initialSettings),
+  )
 
   useEffect(() => {
     persistSettings(settings)

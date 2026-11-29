@@ -13,6 +13,45 @@ build time. See [`NOTICE`](./NOTICE) for attribution.
 
 **Pinned upstream commit:** `802422dad1f5b9eee441e594e738aceaeb9e5a85`
 
+## What it does
+
+- Pick any Persona 5 Royal target persona (DLC ones once enabled in settings).
+- Describe the build: up to 8 skills, each with a source (innate, skill card,
+  an inherited persona, or a persona you already own that holds it, e.g. via
+  Network Fusion), plus an optional inherited trait.
+- Read why there is no plan when a build is impossible, and get ranked,
+  step-by-step fusion plans (fewest fusions, then lowest approximate cost) when
+  one exists.
+- Configure owned DLC, treasure-demon fusions, maximum fusion depth and an
+  optional player level.
+- Share the whole build as a link.
+
+Everything runs in the browser; the solver runs in a Web Worker with a timeout,
+so a heavy search can be cancelled without freezing the page.
+
+## Shareable links
+
+The current build **and** settings are encoded in the URL hash, for example:
+
+```
+https://<github-username>.github.io/inverse-fusion-calculator/#<encoded-state>
+```
+
+The encoded payload is JSON (`{ "g": "p5r", "build": …, "settings": … }`)
+percent-encoded, so names with accents and punctuation such as `Arsène`,
+`Queen's Necklace` and `Orpheus F` round-trip safely. The `g` game key keeps
+today's links valid if another game is added later.
+
+Opening a copied link:
+
+- restores the target, moveset, sources, trait and settings, then
+- automatically solves once so the plan appears too.
+
+A link's settings win over anything saved in `localStorage` on load; afterwards
+normal persistence may overwrite the stored settings. Invalid, foreign or stale
+links are ignored (the app starts empty) rather than crashing; if a link names a
+persona that no longer exists, the app opens with no target selected.
+
 ## Development
 
 Requires Node 22.13 or newer (CI uses Node 22).
@@ -25,6 +64,8 @@ npm run build    # type-check, then build the static site into dist/
 npm run preview  # serve the production build locally
 npm run fetch    # re-download the pinned reference files into vendor/reference/
 npm run data     # re-fetch the reference files, then regenerate src/data/game-data.json
+npm run golden   # regenerate tests/golden/fusions.json from the reference algorithm
+npm run fixtures # regenerate tests/helpers/fixtures.ts solver examples
 ```
 
 ### Refreshing vendored data
@@ -40,6 +81,12 @@ npm run data
 
 `npm run data` fetches the reference files and then rebuilds the typed
 `src/data/game-data.json` from them.
+
+After a data refresh, regenerate the derived test artefacts too: `npm run golden`
+rebuilds the parity table in `tests/golden/fusions.json` from the reference
+algorithm, and `npm run fixtures` refreshes the named solver examples in
+`tests/helpers/fixtures.ts`. `npm run golden` is the definition of accuracy — if
+`tests/golden.test.ts` fails, fix `src/engine/fusion.ts`, never the golden file.
 
 The fetch step downloads all reference files and writes the commit hash to
 `vendor/reference/PINNED_SHA`. It exits non-zero if any download fails or is
