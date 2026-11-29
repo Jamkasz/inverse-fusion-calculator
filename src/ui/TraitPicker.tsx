@@ -1,10 +1,15 @@
-import { useId, useMemo } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import type { GameData, Persona } from '../data/types'
 import type { Build, BuildError } from '../engine/build'
 import type { Recipe } from '../engine/recipes'
-import { traitReach } from '../engine/reach'
-import { canPassTrait } from '../engine/rules'
+import Picker from './Picker'
+import TraitLibrary, {
+  distanceSuffix,
+  keepOwnLabel,
+  offeredTraits,
+  traitSources,
+} from './TraitLibrary'
 
 type TraitPickerProps = {
   persona: Persona
@@ -13,68 +18,6 @@ type TraitPickerProps = {
   value: Build['trait']
   onChange: (trait: Build['trait']) => void
   errors: BuildError[]
-}
-
-type TraitSource = {
-  name: string
-  index: number
-  distance: number | undefined
-}
-
-/** Every persona that owns `name` and may pass it on, except the target. */
-function passingOwners(
-  data: GameData,
-  target: string,
-  name: string,
-): Persona[] {
-  return data.personas.filter(
-    (persona) =>
-      persona.name !== target &&
-      persona.trait === name &&
-      canPassTrait(persona),
-  )
-}
-
-/**
- * Trait names a non-own choice can offer: those with at least one passing owner
- * other than the target. The target's own trait is excluded because Keep own
- * already covers it.
- */
-function nonOwnTraitNames(data: GameData, target: Persona): string[] {
-  const names = new Set<string>()
-  for (const persona of data.personas) {
-    if (persona.name === target.name) continue
-    if (!canPassTrait(persona)) continue
-    if (persona.trait === target.trait) continue
-    names.add(persona.trait)
-  }
-  return [...names].sort()
-}
-
-/** Passing owners annotated with their trait distance to the target. */
-function traitSources(
-  data: GameData,
-  recipes: Map<string, Recipe[]>,
-  target: Persona,
-  name: string,
-): TraitSource[] {
-  return passingOwners(data, target.name, name)
-    .map((persona, index) => ({
-      name: persona.name,
-      index,
-      distance: traitReach(data, recipes, persona.name).get(target.name),
-    }))
-    .sort((a, b) => {
-      const reachA = a.distance === undefined ? Infinity : a.distance
-      const reachB = b.distance === undefined ? Infinity : b.distance
-      if (reachA !== reachB) return reachA - reachB
-      return a.index - b.index
-    })
-}
-
-function distanceSuffix(distance: number | undefined): string {
-  if (distance === undefined) return ' · no route'
-  return distance === 1 ? ' · 1 fusion' : ` · ${distance} fusions`
 }
 
 /**
@@ -89,28 +32,39 @@ export default function TraitPicker({
   onChange,
   errors,
 }: TraitPickerProps) {
-  const traitSelectId = useId()
   const sourceSelectId = useId()
+  const [text, setText] = useState(value === null ? '' : value.name)
+  const [libraryOpen, setLibraryOpen] = useState(false)
 
-  const traitNames = useMemo(
-    () => nonOwnTraitNames(data, persona),
+  // Keep the box in sync with the committed value. A target change actually
+  // remounts BuildForm, so this effect only mirrors the committed trait.
+  // Typing only updates `text`; it does not commit until a row is picked.
+  useEffect(() => {
+    setText(value === null ? '' : value.name)
+  }, [value])
+
+  const items = useMemo(
+    () => [
+      { name: keepOwnLabel(persona) },
+      ...offeredTraits(data, persona).map((trait) => ({ name: trait.name })),
+    ],
     [data, persona],
   )
+
   const sources = useMemo(
     () =>
-      value === null
-        ? []
-        : traitSources(data, recipes, persona, value.name),
-    [data, recipes, persona, value],
+      value === null ? [] : traitSources(data, recipes, persona, value.name),
+    // Distances depend only on the trait name, so a source-only change must not
+    // recompute reach.
+    [data, recipes, persona, value?.name],
   )
 
   const selectedTraitName = value === null ? persona.trait : value.name
   const effect =
     data.traits.find((trait) => trait.name === selectedTraitName)?.effect ?? ''
 
-  function handleTraitChange(event: ChangeEvent<HTMLSelectElement>) {
-    const name = event.target.value
-    if (name === 'own') {
+  function commit(name: string) {
+    if (name === keepOwnLabel(persona)) {
       onChange(null)
       return
     }
@@ -126,20 +80,24 @@ export default function TraitPicker({
   return (
     <section className="trait-picker">
       <div className="trait-picker-row">
-        <label htmlFor={traitSelectId}>Trait</label>
-        <select
-          id={traitSelectId}
-          className="trait-select"
-          value={value === null ? 'own' : value.name}
-          onChange={handleTraitChange}
+        <Picker
+          label="Trait"
+          items={items}
+          value={text}
+          onChange={setText}
+          onPick={commit}
+          placeholder={
+            value === null ? keepOwnLabel(persona) : 'Trait name'
+          }
+          emptyText="No such trait"
+        />
+        <button
+          type="button"
+          className="picker-browse"
+          onClick={() => setLibraryOpen(true)}
         >
-          <option value="own">Keep own ({persona.trait})</option>
-          {traitNames.map((name) => (
-            <option key={name} value={name}>
-              {name}
-            </option>
-          ))}
-        </select>
+          Browse traits
+        </button>
       </div>
 
       {value !== null ? (
@@ -176,6 +134,16 @@ export default function TraitPicker({
             </p>
           ))}
         </div>
+      ) : null}
+
+      {libraryOpen ? (
+        <TraitLibrary
+          data={data}
+          persona={persona}
+          recipes={recipes}
+          onPick={onChange}
+          onClose={() => setLibraryOpen(false)}
+        />
       ) : null}
     </section>
   )

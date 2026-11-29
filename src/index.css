@@ -407,7 +407,11 @@ body {
   font-weight: 600;
 }
 
-.trait-select,
+.trait-picker-row .picker {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
 .trait-source {
   padding: 0.3rem 0.5rem;
   font: inherit;
@@ -417,7 +421,6 @@ body {
   border-radius: 0.4rem;
 }
 
-.trait-select:focus-visible,
 .trait-source:focus-visible {
   outline: 2px solid #8a1c1c;
   outline-offset: 2px;
@@ -441,7 +444,6 @@ body {
   }
 
   .target-picker input:focus-visible,
-  .trait-select:focus-visible,
   .trait-source:focus-visible {
     outline-color: #ff9a9a;
   }
@@ -1223,6 +1225,16 @@ body {
 
 .library-availability-secondary {
   opacity: 0.85;
+}
+
+.trait-owner-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.trait-owner {
+  white-space: nowrap;
 }
 
 .library-dialog .picker-list {

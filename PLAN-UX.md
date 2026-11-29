@@ -248,7 +248,7 @@ Rules for every task:
 - `availability` returns `innate` for `Yoshitsune` + `Hassou Tobi`; `blocked` with the unique-skill reason for `Agathion` + `Hassou Tobi`; `card` for a skill the target cannot inherit but that has a card (same example as Task 7's test); `inherit` for the `DIRECT` fixture.
 - UI: typing `mast` suggests `Arms Master`; the library's Electric group lists `Zio` with its effect text exactly as in `game-data.json`; a blocked skill's row is disabled and shows its reason; choosing `Arms Master` for a `Yoshitsune` row yields the same `Build` in `onChange` as typing it did before this task; a skill already in another row cannot be chosen; "Add skill" opens the library and choosing fills the new row.
 
-### - [ ] Task 24: Browse traits
+### - [x] Task 24: Browse traits
 
 **Visible result:** the trait field becomes a search box with a library: every trait with its effect, the personas that own it, and how many fusions the nearest owner is from the target.
 

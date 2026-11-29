@@ -107,23 +107,25 @@ export default function Library({
         </div>
 
         <div className="library-body">
-          <div className="library-groups" role="group" aria-label="Groups">
-            {groups.map((group) => (
-              <button
-                key={group.id}
-                type="button"
-                className="library-group-button"
-                data-testid="group-button"
-                data-group-id={group.id}
-                data-count={group.count}
-                aria-pressed={group.id === activeGroup}
-                onClick={() => onGroupChange(group.id)}
-              >
-                <span className="library-group-label">{group.label}</span>{' '}
-                <span className="library-group-count">({group.count})</span>
-              </button>
-            ))}
-          </div>
+          {groups.length > 1 ? (
+            <div className="library-groups" role="group" aria-label="Groups">
+              {groups.map((group) => (
+                <button
+                  key={group.id}
+                  type="button"
+                  className="library-group-button"
+                  data-testid="group-button"
+                  data-group-id={group.id}
+                  data-count={group.count}
+                  aria-pressed={group.id === activeGroup}
+                  onClick={() => onGroupChange(group.id)}
+                >
+                  <span className="library-group-label">{group.label}</span>{' '}
+                  <span className="library-group-count">({group.count})</span>
+                </button>
+              ))}
+            </div>
+          ) : null}
 
           <div className="library-rows">{children}</div>
         </div>
