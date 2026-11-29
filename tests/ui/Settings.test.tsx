@@ -2,14 +2,39 @@ import { act, fireEvent, render, renderHook, screen } from '@testing-library/rea
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../../src/ui/App'
 import {
+  SETTINGS_OPEN_STORAGE_KEY,
+} from '../../src/ui/Settings'
+import {
   SETTINGS_STORAGE_KEY,
   useSettings,
 } from '../../src/ui/useSettings'
 import { DEFAULT_SETTINGS } from '../../src/settings'
+import { loadGameData } from '../../src/data/load'
+
+// The full DLC catalogue, independent of what is currently owned.
+const DLC_GROUPS = loadGameData({ ownedDlc: [] }).dlcGroups
+const ALL_DLC_NAMES = [...new Set(DLC_GROUPS.flat())]
 
 function stored(): Record<string, unknown> | null {
   const raw = localStorage.getItem(SETTINGS_STORAGE_KEY)
   return raw === null ? null : (JSON.parse(raw) as Record<string, unknown>)
+}
+
+function settingsDetails(): HTMLDetailsElement {
+  return screen.getByTestId('settings') as HTMLDetailsElement
+}
+
+function settingsSummary(): HTMLElement {
+  return screen.getByTestId('settings-summary')
+}
+
+/** Expands the collapsed settings panel, as a visitor must before using it. */
+function expandSettings() {
+  if (!settingsDetails().open) {
+    fireEvent.click(settingsSummary())
+  }
+  // Prove the click path actually opened the native element, not just state.
+  expect(settingsDetails().open).toBe(true)
 }
 
 /** The names offered by the TargetPicker's datalist. */
@@ -136,6 +161,7 @@ describe('useSettings', () => {
 describe('Settings panel', () => {
   it('shows the four labelled controls and clears the player level', () => {
     render(<App />)
+    expandSettings()
 
     expect(
       screen.getByRole('group', { name: 'Owned DLC personas' }),
@@ -162,6 +188,7 @@ describe('Settings panel', () => {
 
   it('normalizes the player level to an integer between 1 and 99', () => {
     render(<App />)
+    expandSettings()
     const playerLevel = screen.getByLabelText('Player level') as HTMLInputElement
 
     fireEvent.change(playerLevel, { target: { value: '100' } })
@@ -183,6 +210,7 @@ describe('Settings panel', () => {
       JSON.stringify({ ...DEFAULT_SETTINGS, ownedDlc: ['Izanagi'] }),
     )
     render(<App />)
+    expandSettings()
 
     const toggle = screen.getByLabelText(
       'Izanagi / Izanagi Picaro',
@@ -197,6 +225,7 @@ describe('Settings panel', () => {
 
   it('hides the treasure-demon recipe note when rare fusions are allowed', () => {
     render(<App />)
+    expandSettings()
     choosePersona('Agathion')
 
     const note =
@@ -209,6 +238,7 @@ describe('Settings panel', () => {
 
   it('changes solving when the maximum fusion depth changes', () => {
     render(<App />)
+    expandSettings()
     choosePersona('Abaddon')
 
     fireEvent.change(screen.getByLabelText('Skill 1'), {
@@ -232,6 +262,7 @@ describe('Settings panel', () => {
 
   it('toggling a DLC group adds its personas and unchecking clears the target', () => {
     render(<App />)
+    expandSettings()
 
     expect(targetOptions()).not.toContain('Orpheus')
     const toggle = screen.getByLabelText('Orpheus / Orpheus Picaro')
@@ -256,6 +287,7 @@ describe('Settings panel', () => {
 
   it('rebuilds the data when DLC changes and re-validates the build', () => {
     render(<App />)
+    expandSettings()
     choosePersona('Abaddon')
 
     fireEvent.change(screen.getByLabelText('Skill 1'), {
@@ -281,5 +313,212 @@ describe('Settings panel', () => {
       screen.getByText('Unknown source persona: Izanagi Picaro'),
     ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Solve' })).toBeDisabled()
+  })
+})
+
+describe('Collapsed settings panel', () => {
+  const DEPTH_HELP =
+    'The most fusions in a row a plan may use. Higher finds more builds and takes longer.'
+  const RARE_HELP =
+    "Off by default: their results depend on the other persona's current level, which the planner cannot see."
+  const LEVEL_HELP =
+    'Leave empty to ignore. When set, no plan fuses a persona above this level.'
+
+  function descriptionFor(element: HTMLElement): string {
+    const id = element.getAttribute('aria-describedby')
+    expect(id).toBeTruthy()
+    const help = id ? document.getElementById(id) : null
+    expect(help).not.toBeNull()
+    return help?.textContent ?? ''
+  }
+
+  it('is closed on first render and leaves the persona field usable', () => {
+    render(<App />)
+
+    expect(settingsDetails().open).toBe(false)
+    expect(settingsDetails()).not.toHaveAttribute('open')
+
+    choosePersona('Agathion')
+    expect(screen.getByRole('heading', { name: 'Agathion' })).toBeInTheDocument()
+  })
+
+  it('summarizes the default settings on one line', () => {
+    render(<App />)
+
+    expect(settingsSummary().textContent).toBe(
+      'Settings — No DLC · depth 4 · any level',
+    )
+  })
+
+  it('summarizes owned DLC, depth, player level and treasure demons', () => {
+    const ownedDlc = DLC_GROUPS.slice(0, 3).flat()
+    localStorage.setItem(
+      SETTINGS_STORAGE_KEY,
+      JSON.stringify({
+        ...DEFAULT_SETTINGS,
+        ownedDlc,
+        allowRare: true,
+        maxDepth: 5,
+        playerLevel: 40,
+      }),
+    )
+    render(<App />)
+
+    expect(settingsSummary().textContent).toBe(
+      'Settings — 3 of 13 DLC · depth 5 · Lv 40 · treasure demons',
+    )
+  })
+
+  it('summarizes All DLC when every group is owned', () => {
+    localStorage.setItem(
+      SETTINGS_STORAGE_KEY,
+      JSON.stringify({ ...DEFAULT_SETTINGS, ownedDlc: ALL_DLC_NAMES }),
+    )
+    render(<App />)
+
+    expect(settingsSummary().textContent).toBe(
+      'Settings — All DLC · depth 4 · any level',
+    )
+  })
+
+  it('ticks and unticks every DLC group', () => {
+    render(<App />)
+    expandSettings()
+
+    expect(ALL_DLC_NAMES).toHaveLength(25)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Tick all' }))
+
+    for (const group of DLC_GROUPS) {
+      const checkbox = screen.getByLabelText(
+        group.join(' / '),
+      ) as HTMLInputElement
+      expect(checkbox.checked).toBe(true)
+      expect(checkbox.indeterminate).toBe(false)
+    }
+    const dlcOptions = targetOptions().filter((name) =>
+      ALL_DLC_NAMES.includes(name),
+    )
+    expect(new Set(dlcOptions)).toEqual(new Set(ALL_DLC_NAMES))
+    expect(stored()?.ownedDlc).toEqual(ALL_DLC_NAMES)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Untick all' }))
+
+    for (const group of DLC_GROUPS) {
+      const checkbox = screen.getByLabelText(
+        group.join(' / '),
+      ) as HTMLInputElement
+      expect(checkbox.checked).toBe(false)
+      expect(checkbox.indeterminate).toBe(false)
+    }
+    for (const name of ALL_DLC_NAMES) {
+      expect(targetOptions()).not.toContain(name)
+    }
+    expect(stored()?.ownedDlc).toEqual([])
+  })
+
+  it('disables each bulk action when it would change nothing', () => {
+    render(<App />)
+    expandSettings()
+
+    const tickAll = () =>
+      screen.getByRole('button', { name: 'Tick all' }) as HTMLButtonElement
+    const untickAll = () =>
+      screen.getByRole('button', { name: 'Untick all' }) as HTMLButtonElement
+
+    expect(untickAll()).toBeDisabled()
+    expect(tickAll()).toBeEnabled()
+
+    fireEvent.click(tickAll())
+    expect(tickAll()).toBeDisabled()
+    expect(untickAll()).toBeEnabled()
+
+    fireEvent.click(untickAll())
+    expect(untickAll()).toBeDisabled()
+    expect(tickAll()).toBeEnabled()
+  })
+
+  it('keeps Tick all enabled when stale extra names are owned', () => {
+    localStorage.setItem(
+      SETTINGS_STORAGE_KEY,
+      JSON.stringify({
+        ...DEFAULT_SETTINGS,
+        ownedDlc: [...ALL_DLC_NAMES, 'Stale Persona'],
+      }),
+    )
+    render(<App />)
+    expandSettings()
+
+    expect(screen.getByRole('button', { name: 'Tick all' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Untick all' })).toBeEnabled()
+  })
+
+  it('synchronizes programmatic open and close changes', () => {
+    render(<App />)
+    const details = settingsDetails()
+
+    details.open = true
+    fireEvent(details, new Event('toggle'))
+    expect(details.open).toBe(true)
+    expect(localStorage.getItem(SETTINGS_OPEN_STORAGE_KEY)).toBe('true')
+
+    details.open = false
+    fireEvent(details, new Event('toggle'))
+    expect(details.open).toBe(false)
+    expect(localStorage.getItem(SETTINGS_OPEN_STORAGE_KEY)).toBe('false')
+  })
+
+  it('links each help line to its control', () => {
+    render(<App />)
+    expandSettings()
+
+    const depth = screen.getByLabelText('Maximum fusion depth')
+    expect(descriptionFor(depth)).toBe(DEPTH_HELP)
+
+    const treasure = screen.getByLabelText('Allow treasure demon fusions')
+    expect(descriptionFor(treasure)).toBe(RARE_HELP)
+
+    const playerLevel = screen.getByLabelText('Player level')
+    expect(descriptionFor(playerLevel)).toBe(LEVEL_HELP)
+  })
+
+  it('toggles from the keyboard and remembers its open state', () => {
+    const first = render(<App />)
+    const summary = settingsSummary()
+    summary.focus()
+    expect(summary).toHaveFocus()
+
+    fireEvent.keyDown(summary, { key: 'Enter' })
+    expect(settingsDetails().open).toBe(true)
+    expect(localStorage.getItem(SETTINGS_OPEN_STORAGE_KEY)).toBe('true')
+
+    fireEvent.keyDown(summary, { key: 'Enter' })
+    expect(settingsDetails().open).toBe(false)
+    expect(localStorage.getItem(SETTINGS_OPEN_STORAGE_KEY)).toBe('false')
+
+    fireEvent.keyDown(summary, { key: ' ' })
+    expect(settingsDetails().open).toBe(true)
+    expect(localStorage.getItem(SETTINGS_OPEN_STORAGE_KEY)).toBe('true')
+
+    fireEvent.keyDown(summary, { key: ' ' })
+    expect(settingsDetails().open).toBe(false)
+    expect(localStorage.getItem(SETTINGS_OPEN_STORAGE_KEY)).toBe('false')
+
+    fireEvent.keyDown(summary, { key: 'Enter' })
+    expect(settingsDetails().open).toBe(true)
+    first.unmount()
+
+    render(<App />)
+    expect(settingsDetails().open).toBe(true)
+  })
+
+  it('stays closed when storage remembers a closed panel', () => {
+    localStorage.setItem(SETTINGS_OPEN_STORAGE_KEY, 'false')
+    const first = render(<App />)
+    expect(settingsDetails().open).toBe(false)
+    first.unmount()
+
+    render(<App />)
+    expect(settingsDetails().open).toBe(false)
   })
 })

@@ -170,7 +170,7 @@ Rules for every task:
 
 ## Phase 6 — Settings and finding a persona
 
-### - [ ] Task 20: Settings out of the way, with tick-all and help
+### - [x] Task 20: Settings out of the way, with tick-all and help
 
 **Visible result:** the page opens with the Persona field in view. Settings is a single collapsed line ("Settings — No DLC · depth 4 · any level") that expands to the panel, which now has "Tick all" / "Untick all" for DLC and a line of help under each option.
 
