@@ -1,9 +1,11 @@
-import { useId } from 'react'
+import { useMemo } from 'react'
 import type { GameData, Persona } from '../data/types'
 import { formatCost } from '../data/load'
 import { sourceOptions, sourceUnavailableReason } from '../engine/build'
 import type { BuildError, SkillSource } from '../engine/build'
 import CardSourceList from './CardSourceList'
+import Picker from './Picker'
+import type { PickerItem } from './Picker'
 
 const HELD_OPTION_LABEL =
   'A persona I own already has it (e.g. Network Fusion)…'
@@ -61,7 +63,14 @@ export default function SkillRow({
   onSourceChange,
   onRemove,
 }: SkillRowProps) {
-  const heldDatalistId = useId()
+  const personaItems = useMemo<PickerItem[]>(
+    () =>
+      data.personas.map((entry) => ({
+        name: entry.name,
+        detail: `${entry.arcana} · Lv ${entry.level}`,
+      })),
+    [data.personas],
+  )
   const skill =
     row.skill === ''
       ? undefined
@@ -218,26 +227,19 @@ export default function SkillRow({
 
       {skill && row.source.kind === 'held' ? (
         <div className="held-persona-row">
-          <input
-            className="held-persona-input"
-            aria-label={`Owned persona for ${row.skill}`}
-            list={heldDatalistId}
+          <Picker
+            label={`Owned persona for ${row.skill}`}
+            items={personaItems}
             value={row.source.persona}
-            placeholder="Persona name"
-            autoComplete="off"
-            spellCheck={false}
-            onChange={(event) =>
-              onSourceChange(row.id, {
-                kind: 'held',
-                persona: event.target.value,
-              })
+            onChange={(text) =>
+              onSourceChange(row.id, { kind: 'held', persona: text })
             }
+            onPick={(name) =>
+              onSourceChange(row.id, { kind: 'held', persona: name })
+            }
+            placeholder="Persona name"
+            emptyText="No such persona"
           />
-          <datalist id={heldDatalistId}>
-            {data.personas.map((entry) => (
-              <option key={entry.name} value={entry.name} />
-            ))}
-          </datalist>
           {heldReach !== null ? (
             <span className="held-reach" data-testid="held-reach">
               {heldReach}

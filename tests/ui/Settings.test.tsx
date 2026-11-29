@@ -1,4 +1,11 @@
-import { act, fireEvent, render, renderHook, screen } from '@testing-library/react'
+import {
+  act,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  within,
+} from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../../src/ui/App'
 import {
@@ -37,15 +44,27 @@ function expandSettings() {
   expect(settingsDetails().open).toBe(true)
 }
 
-/** The names offered by the TargetPicker's datalist. */
-function targetOptions(): string[] {
-  const input = screen.getByLabelText('Persona')
-  const listId = input.getAttribute('list')
-  const list = listId ? document.getElementById(listId) : null
+/**
+ * The persona suggestions the TargetPicker offers for a query. The query is
+ * typed into the real combobox so the assertion covers the mechanism the
+ * visitor uses, not an internal datalist.
+ */
+function targetOptions(query: string): string[] {
+  const input = screen.getByLabelText('Persona') as HTMLInputElement
+  fireEvent.focus(input)
+  fireEvent.change(input, { target: { value: query } })
+  const list = screen.queryByRole('listbox')
   if (!list) return []
-  return Array.from(list.querySelectorAll('option')).map(
-    (option) => option.value,
-  )
+  return within(list)
+    .queryAllByRole('option')
+    .map((option) => option.getAttribute('data-name') ?? '')
+}
+
+/** A query that matches the name without being the exact name (no auto-pick). */
+function partialQuery(name: string): string {
+  // Dropping the first character keeps a substring of the name (so it matches)
+  // while never trimming down to a complete name and triggering a pick.
+  return name.slice(1)
 }
 
 function choosePersona(name: string) {
@@ -264,25 +283,25 @@ describe('Settings panel', () => {
     render(<App />)
     expandSettings()
 
-    expect(targetOptions()).not.toContain('Orpheus')
+    expect(targetOptions('Orpheu')).not.toContain('Orpheus')
     const toggle = screen.getByLabelText('Orpheus / Orpheus Picaro')
     expect(toggle).not.toBeChecked()
 
     fireEvent.click(toggle)
 
     expect(toggle).toBeChecked()
-    expect(targetOptions()).toContain('Orpheus')
-    expect(targetOptions()).toContain('Orpheus Picaro')
+    expect(targetOptions('Orpheu')).toContain('Orpheus')
+    expect(targetOptions('Orpheu')).toContain('Orpheus Picaro')
 
     choosePersona('Orpheus')
     expect(screen.getByRole('heading', { name: 'Orpheus' })).toBeInTheDocument()
 
     fireEvent.click(toggle)
 
-    expect(targetOptions()).not.toContain('Orpheus')
     expect(
       screen.queryByRole('heading', { name: 'Orpheus' }),
     ).not.toBeInTheDocument()
+    expect(targetOptions('Orpheu')).not.toContain('Orpheus')
   })
 
   it('rebuilds the data when DLC changes and re-validates the build', () => {
@@ -396,10 +415,9 @@ describe('Collapsed settings panel', () => {
       expect(checkbox.checked).toBe(true)
       expect(checkbox.indeterminate).toBe(false)
     }
-    const dlcOptions = targetOptions().filter((name) =>
-      ALL_DLC_NAMES.includes(name),
-    )
-    expect(new Set(dlcOptions)).toEqual(new Set(ALL_DLC_NAMES))
+    for (const name of ALL_DLC_NAMES) {
+      expect(targetOptions(partialQuery(name))).toContain(name)
+    }
     expect(stored()?.ownedDlc).toEqual(ALL_DLC_NAMES)
 
     fireEvent.click(screen.getByRole('button', { name: 'Untick all' }))
@@ -412,7 +430,7 @@ describe('Collapsed settings panel', () => {
       expect(checkbox.indeterminate).toBe(false)
     }
     for (const name of ALL_DLC_NAMES) {
-      expect(targetOptions()).not.toContain(name)
+      expect(targetOptions(partialQuery(name))).not.toContain(name)
     }
     expect(stored()?.ownedDlc).toEqual([])
   })

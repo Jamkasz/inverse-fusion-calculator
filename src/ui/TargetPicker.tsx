@@ -1,6 +1,7 @@
-import { useId, useState } from 'react'
-import type { ChangeEvent } from 'react'
+import { useMemo, useState } from 'react'
 import type { Persona } from '../data/types'
+import Picker from './Picker'
+import type { PickerItem } from './Picker'
 
 type TargetPickerProps = {
   personas: Persona[]
@@ -15,44 +16,37 @@ export default function TargetPicker({
   initialValue,
 }: TargetPickerProps) {
   const [value, setValue] = useState(initialValue ?? '')
-  const inputId = useId()
-  const listId = useId()
 
-  const query = value.trim()
-  const exactMatch = personas.find((persona) => persona.name === query) ?? null
-  const isPrefix =
-    query !== '' && personas.some((persona) => persona.name.startsWith(query))
-  const showUnknown = query !== '' && exactMatch === null && !isPrefix
+  const items = useMemo<PickerItem[]>(
+    () =>
+      personas.map((persona) => ({
+        name: persona.name,
+        detail: `${persona.arcana} · Lv ${persona.level}`,
+      })),
+    [personas],
+  )
 
-  function handleChange(event: ChangeEvent<HTMLInputElement>) {
-    const nextValue = event.target.value
-    setValue(nextValue)
-    const nextQuery = nextValue.trim()
-    onSelect(personas.find((persona) => persona.name === nextQuery) ?? null)
+  function handleChange(text: string) {
+    setValue(text)
+    onSelect(null)
+  }
+
+  function handlePick(name: string) {
+    setValue(name)
+    onSelect(personas.find((persona) => persona.name === name) ?? null)
   }
 
   return (
     <div className="target-picker">
-      <label htmlFor={inputId}>Persona</label>
-      <input
-        id={inputId}
-        list={listId}
+      <Picker
+        label="Persona"
+        items={items}
         value={value}
         onChange={handleChange}
+        onPick={handlePick}
         placeholder="e.g. Agathion"
-        autoComplete="off"
-        spellCheck={false}
+        emptyText="No such persona"
       />
-      <datalist id={listId}>
-        {personas.map((persona) => (
-          <option key={persona.name} value={persona.name} />
-        ))}
-      </datalist>
-      {showUnknown ? (
-        <p className="field-error" role="alert">
-          No such persona
-        </p>
-      ) : null}
     </div>
   )
 }

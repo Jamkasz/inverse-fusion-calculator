@@ -32,6 +32,14 @@ describe('PersonaSummary', () => {
     expect(screen.getByRole('heading', { name: 'Agathion' })).toBeInTheDocument()
   })
 
+  it('matches a persona typed in lower case', () => {
+    render(<App />)
+    typePersona('agathion')
+
+    expect(screen.queryByText('No such persona')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Agathion' })).toBeInTheDocument()
+  })
+
   it('only lists real skills as moves for a treasure demon', () => {
     render(<App />)
     typePersona('Crystal Skull')

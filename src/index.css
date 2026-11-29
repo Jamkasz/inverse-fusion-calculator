@@ -203,6 +203,105 @@ body {
   }
 }
 
+.picker {
+  position: relative;
+}
+
+.picker label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.picker-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.picker-input {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.55);
+  border-radius: 0.4rem;
+}
+
+.picker-input:focus-visible {
+  outline: 2px solid #8a1c1c;
+  outline-offset: 2px;
+}
+
+.picker-list {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  max-width: 24rem;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background-color: Canvas;
+  color: CanvasText;
+  border: 1px solid rgba(128, 128, 128, 0.55);
+  border-radius: 0.4rem;
+}
+
+.picker-option {
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+
+.picker-option[aria-selected='true'] {
+  background-color: rgba(128, 128, 128, 0.22);
+}
+
+.picker-option[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.picker-option-name {
+  font-weight: 600;
+}
+
+.picker-detail {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.picker-empty {
+  margin: 0.5rem 0 0;
+  color: #b3261e;
+  font-weight: 600;
+}
+
+.picker-browse {
+  padding: 0.35rem 0.7rem;
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.55);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.picker-browse:focus-visible {
+  outline: 2px solid #8a1c1c;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .picker-input:focus-visible,
+  .picker-browse:focus-visible {
+    outline-color: #ff9a9a;
+  }
+}
+
 .target-picker {
   margin-bottom: 2.5rem;
 }
@@ -645,21 +744,10 @@ body {
   margin-top: 0.55rem;
 }
 
-.held-persona-input {
-  width: 100%;
+.held-persona-row .picker-input {
   max-width: 18rem;
   padding: 0.35rem 0.5rem;
-  font: inherit;
   font-size: 0.9rem;
-  color: inherit;
-  background-color: transparent;
-  border: 1px solid rgba(128, 128, 128, 0.55);
-  border-radius: 0.4rem;
-}
-
-.held-persona-input:focus-visible {
-  outline: 2px solid #8a1c1c;
-  outline-offset: 2px;
 }
 
 .held-reach {
@@ -718,8 +806,7 @@ body {
   .skill-source:focus-visible,
   .skill-remove:focus-visible,
   .add-skill:focus-visible,
-  .also-learns-chip:focus-visible,
-  .held-persona-input:focus-visible {
+  .also-learns-chip:focus-visible {
     outline-color: #ff9a9a;
   }
 

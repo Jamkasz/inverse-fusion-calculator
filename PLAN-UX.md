@@ -184,7 +184,7 @@ Rules for every task:
 
 **Tests:** the panel is closed on first render and the Persona field is usable without expanding it; "Tick all" yields all 25 DLC names and makes every group checkbox checked; "Untick all" yields `[]`; each button is disabled in its no-op state; the summary reads `No DLC · depth 4 · any level` for `DEFAULT_SETTINGS` and `3 of 13 DLC · depth 5 · Lv 40 · treasure demons` for a matching fixture; each help line is associated with its control through `aria-describedby`.
 
-### - [ ] Task 21: Find a persona without knowing its exact name
+### - [x] Task 21: Find a persona without knowing its exact name
 
 **Visible result:** typing `sat` or `ARSENE` in any persona field lists matching personas with arcana and level; arrow keys and Enter choose one. "No such persona" appears only when nothing matches.
 

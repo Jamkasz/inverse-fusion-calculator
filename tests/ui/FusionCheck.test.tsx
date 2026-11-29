@@ -17,6 +17,13 @@ function choosePersonas(first: string, second: string) {
   })
 }
 
+function pickFromSuggestions(label: string, query: string, name: string) {
+  const input = screen.getByLabelText(label)
+  fireEvent.change(input, { target: { value: query } })
+  fireEvent.click(screen.getByRole('option', { name: new RegExp(name) }))
+  expect(input).toHaveValue(name)
+}
+
 describe('FusionCheck', () => {
   it('starts collapsed and expands into a labelled region', () => {
     render(<App />)
@@ -41,6 +48,16 @@ describe('FusionCheck', () => {
     openFusionCheck()
 
     choosePersonas('Barong', 'Rangda')
+
+    expect(screen.getByTestId('fusion-result')).toHaveTextContent('Shiva')
+  })
+
+  it('shows Shiva when both personas are picked from suggestions', () => {
+    render(<App />)
+    openFusionCheck()
+
+    pickFromSuggestions('First persona', 'bar', 'Barong')
+    pickFromSuggestions('Second persona', 'rang', 'Rangda')
 
     expect(screen.getByTestId('fusion-result')).toHaveTextContent('Shiva')
   })

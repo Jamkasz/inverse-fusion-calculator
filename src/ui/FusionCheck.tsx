@@ -1,7 +1,8 @@
 import { useId, useMemo, useState } from 'react'
-import type { ChangeEvent } from 'react'
 import type { GameData, Persona } from '../data/types'
 import { createFusion } from '../engine/fusion'
+import Picker from './Picker'
+import type { PickerItem } from './Picker'
 
 type FusionCheckProps = {
   data: GameData
@@ -13,21 +14,20 @@ function resolvePersona(personas: Persona[], value: string): Persona | null {
   return personas.find((persona) => persona.name === query) ?? null
 }
 
-function isPrefixOfPersona(personas: Persona[], value: string): boolean {
-  const query = value.trim()
-  return query !== '' && personas.some((persona) => persona.name.startsWith(query))
-}
-
 export default function FusionCheck({ data }: FusionCheckProps) {
   const [open, setOpen] = useState(false)
   const [firstValue, setFirstValue] = useState('')
   const [secondValue, setSecondValue] = useState('')
 
   const panelId = useId()
-  const firstInputId = useId()
-  const firstListId = useId()
-  const secondInputId = useId()
-  const secondListId = useId()
+  const items = useMemo<PickerItem[]>(
+    () =>
+      data.personas.map((persona) => ({
+        name: persona.name,
+        detail: `${persona.arcana} · Lv ${persona.level}`,
+      })),
+    [data.personas],
+  )
 
   // A fusion check is a plain forward check: rare (treasure-demon) fusion is
   // always allowed here, regardless of the app-wide `allowRare` setting.
@@ -58,23 +58,6 @@ export default function FusionCheck({ data }: FusionCheckProps) {
     !samePersona &&
     isTreasureDemon(first) !== isTreasureDemon(second)
 
-  const showUnknownFirst =
-    first === null &&
-    firstValue.trim() !== '' &&
-    !isPrefixOfPersona(data.personas, firstValue)
-  const showUnknownSecond =
-    second === null &&
-    secondValue.trim() !== '' &&
-    !isPrefixOfPersona(data.personas, secondValue)
-
-  function handleFirstChange(event: ChangeEvent<HTMLInputElement>) {
-    setFirstValue(event.target.value)
-  }
-
-  function handleSecondChange(event: ChangeEvent<HTMLInputElement>) {
-    setSecondValue(event.target.value)
-  }
-
   return (
     <section className="fusion-check">
       <h2 className="fusion-check-heading">
@@ -98,49 +81,27 @@ export default function FusionCheck({ data }: FusionCheckProps) {
       >
         <div className="fusion-pickers">
           <div className="fusion-picker">
-            <label htmlFor={firstInputId}>First persona</label>
-            <input
-              id={firstInputId}
-              list={firstListId}
+            <Picker
+              label="First persona"
+              items={items}
               value={firstValue}
-              onChange={handleFirstChange}
+              onChange={setFirstValue}
+              onPick={setFirstValue}
               placeholder="e.g. Barong"
-              autoComplete="off"
-              spellCheck={false}
+              emptyText="No such persona"
             />
-            <datalist id={firstListId}>
-              {data.personas.map((persona) => (
-                <option key={persona.name} value={persona.name} />
-              ))}
-            </datalist>
-            {showUnknownFirst ? (
-              <p className="field-error" role="alert">
-                No such persona
-              </p>
-            ) : null}
           </div>
 
           <div className="fusion-picker">
-            <label htmlFor={secondInputId}>Second persona</label>
-            <input
-              id={secondInputId}
-              list={secondListId}
+            <Picker
+              label="Second persona"
+              items={items}
               value={secondValue}
-              onChange={handleSecondChange}
+              onChange={setSecondValue}
+              onPick={setSecondValue}
               placeholder="e.g. Rangda"
-              autoComplete="off"
-              spellCheck={false}
+              emptyText="No such persona"
             />
-            <datalist id={secondListId}>
-              {data.personas.map((persona) => (
-                <option key={persona.name} value={persona.name} />
-              ))}
-            </datalist>
-            {showUnknownSecond ? (
-              <p className="field-error" role="alert">
-                No such persona
-              </p>
-            ) : null}
           </div>
         </div>
 
