@@ -1,9 +1,10 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import type { GameData, Persona } from '../data/types'
 import { formatCost } from '../data/load'
 import { sourceOptions, sourceUnavailableReason } from '../engine/build'
 import type { BuildError, SkillSource } from '../engine/build'
 import CardSourceList from './CardSourceList'
+import PersonaLibrary from './PersonaLibrary'
 import Picker from './Picker'
 import type { PickerItem } from './Picker'
 
@@ -63,6 +64,7 @@ export default function SkillRow({
   onSourceChange,
   onRemove,
 }: SkillRowProps) {
+  const [libraryOpen, setLibraryOpen] = useState(false)
   const personaItems = useMemo<PickerItem[]>(
     () =>
       data.personas.map((entry) => ({
@@ -237,6 +239,7 @@ export default function SkillRow({
             onPick={(name) =>
               onSourceChange(row.id, { kind: 'held', persona: name })
             }
+            onBrowse={() => setLibraryOpen(true)}
             placeholder="Persona name"
             emptyText="No such persona"
           />
@@ -244,6 +247,19 @@ export default function SkillRow({
             <span className="held-reach" data-testid="held-reach">
               {heldReach}
             </span>
+          ) : null}
+          {libraryOpen ? (
+            <PersonaLibrary
+              data={data}
+              showSkillFilter={false}
+              onPick={(picked) =>
+                onSourceChange(row.id, {
+                  kind: 'held',
+                  persona: picked.name,
+                })
+              }
+              onClose={() => setLibraryOpen(false)}
+            />
           ) : null}
         </div>
       ) : null}

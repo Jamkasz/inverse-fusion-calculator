@@ -205,7 +205,7 @@ Rules for every task:
 - the combobox exposes `aria-expanded`, `aria-controls` and `aria-activedescendant` correctly through one open–move–pick sequence.
 - Fusion check still resolves Barong + Rangda to Shiva when both are picked from suggestions.
 
-### - [ ] Task 22: Browse personas by arcana
+### - [x] Task 22: Browse personas by arcana
 
 **Visible result:** a "Browse" button beside every persona field opens a library of all personas grouped by arcana, each with level and inheritance type, searchable, and filterable to "learns skill …". Choosing one fills the field.
 

@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from 'react'
 import type { GameData, Persona } from '../data/types'
 import { createFusion } from '../engine/fusion'
+import PersonaLibrary from './PersonaLibrary'
 import Picker from './Picker'
 import type { PickerItem } from './Picker'
 
@@ -18,6 +19,9 @@ export default function FusionCheck({ data }: FusionCheckProps) {
   const [open, setOpen] = useState(false)
   const [firstValue, setFirstValue] = useState('')
   const [secondValue, setSecondValue] = useState('')
+  const [libraryField, setLibraryField] = useState<'first' | 'second' | null>(
+    null,
+  )
 
   const panelId = useId()
   const items = useMemo<PickerItem[]>(
@@ -58,6 +62,11 @@ export default function FusionCheck({ data }: FusionCheckProps) {
     !samePersona &&
     isTreasureDemon(first) !== isTreasureDemon(second)
 
+  function handleLibraryPick(persona: Persona) {
+    if (libraryField === 'first') setFirstValue(persona.name)
+    if (libraryField === 'second') setSecondValue(persona.name)
+  }
+
   return (
     <section className="fusion-check">
       <h2 className="fusion-check-heading">
@@ -87,6 +96,7 @@ export default function FusionCheck({ data }: FusionCheckProps) {
               value={firstValue}
               onChange={setFirstValue}
               onPick={setFirstValue}
+              onBrowse={() => setLibraryField('first')}
               placeholder="e.g. Barong"
               emptyText="No such persona"
             />
@@ -99,6 +109,7 @@ export default function FusionCheck({ data }: FusionCheckProps) {
               value={secondValue}
               onChange={setSecondValue}
               onPick={setSecondValue}
+              onBrowse={() => setLibraryField('second')}
               placeholder="e.g. Rangda"
               emptyText="No such persona"
             />
@@ -131,6 +142,14 @@ export default function FusionCheck({ data }: FusionCheckProps) {
           ) : null}
         </div>
       </div>
+
+      {libraryField !== null ? (
+        <PersonaLibrary
+          data={data}
+          onPick={handleLibraryPick}
+          onClose={() => setLibraryField(null)}
+        />
+      ) : null}
     </section>
   )
 }

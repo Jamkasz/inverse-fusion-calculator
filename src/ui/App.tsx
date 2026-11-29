@@ -172,7 +172,7 @@ export default function App() {
       />
 
       <TargetPicker
-        personas={gameData.personas}
+        data={gameData}
         onSelect={handlePersonaSelect}
         initialValue={restoredTarget}
       />

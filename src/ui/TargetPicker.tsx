@@ -1,29 +1,31 @@
 import { useMemo, useState } from 'react'
-import type { Persona } from '../data/types'
+import type { GameData, Persona } from '../data/types'
+import PersonaLibrary from './PersonaLibrary'
 import Picker from './Picker'
 import type { PickerItem } from './Picker'
 
 type TargetPickerProps = {
-  personas: Persona[]
+  data: GameData
   onSelect: (persona: Persona | null) => void
   /** Initial input text, for restoring a shared link. Used only on mount. */
   initialValue?: string
 }
 
 export default function TargetPicker({
-  personas,
+  data,
   onSelect,
   initialValue,
 }: TargetPickerProps) {
   const [value, setValue] = useState(initialValue ?? '')
+  const [libraryOpen, setLibraryOpen] = useState(false)
 
   const items = useMemo<PickerItem[]>(
     () =>
-      personas.map((persona) => ({
+      data.personas.map((persona) => ({
         name: persona.name,
         detail: `${persona.arcana} · Lv ${persona.level}`,
       })),
-    [personas],
+    [data.personas],
   )
 
   function handleChange(text: string) {
@@ -33,7 +35,12 @@ export default function TargetPicker({
 
   function handlePick(name: string) {
     setValue(name)
-    onSelect(personas.find((persona) => persona.name === name) ?? null)
+    onSelect(data.personas.find((persona) => persona.name === name) ?? null)
+  }
+
+  function handleLibraryPick(persona: Persona) {
+    setValue(persona.name)
+    onSelect(persona)
   }
 
   return (
@@ -44,9 +51,17 @@ export default function TargetPicker({
         value={value}
         onChange={handleChange}
         onPick={handlePick}
+        onBrowse={() => setLibraryOpen(true)}
         placeholder="e.g. Agathion"
         emptyText="No such persona"
       />
+      {libraryOpen ? (
+        <PersonaLibrary
+          data={data}
+          onPick={handleLibraryPick}
+          onClose={() => setLibraryOpen(false)}
+        />
+      ) : null}
     </div>
   )
 }

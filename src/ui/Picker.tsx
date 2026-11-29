@@ -171,6 +171,8 @@ export default function Picker({
     if (event.key === 'Escape') {
       if (!listOpen) return
       event.preventDefault()
+      // Close only the suggestion list, not an enclosing library dialog.
+      event.stopPropagation()
       setOpen(false)
       setActiveIndex(null)
     }
