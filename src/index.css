@@ -378,6 +378,13 @@ body {
   font-weight: 600;
 }
 
+.resist-chart-changed {
+  font-size: 0.7em;
+  font-weight: 600;
+  vertical-align: super;
+  margin-left: 0.1rem;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

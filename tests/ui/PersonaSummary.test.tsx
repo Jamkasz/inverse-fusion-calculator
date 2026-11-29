@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import App from '../../src/ui/App'
 import { loadGameData } from '../../src/data/load'
@@ -10,6 +16,17 @@ const data = loadGameData({ ownedDlc: [] })
 
 function typePersona(value: string) {
   fireEvent.change(screen.getByLabelText('Persona'), { target: { value } })
+}
+
+function changeSkill(position: number, value: string) {
+  fireEvent.change(screen.getByLabelText(`Skill ${position}`), {
+    target: { value },
+  })
+}
+
+function resistanceCells(): HTMLElement[] {
+  const table = screen.getByRole('table', { name: 'Resistances' })
+  return within(table).getAllByRole('cell')
 }
 
 function personaByName(name: string): Persona {
@@ -173,5 +190,66 @@ describe('PersonaSummary', () => {
 
     expect(neutralCell).toHaveTextContent('—')
     expect(neutralCell).toHaveAccessibleName('Neutral')
+  })
+
+  it('shows an added Repel Elec as a changed cell and restores it on removal', async () => {
+    const electricIndex = ELEMENTS.findIndex(
+      (element) => element.key === 'electric',
+    )
+    expect(electricIndex).toBeGreaterThanOrEqual(0)
+
+    render(<App />)
+    typePersona('Bicorn')
+    changeSkill(1, 'Repel Elec')
+
+    await waitFor(() => {
+      const cell = resistanceCells()[electricIndex]
+      expect(cell).toHaveAttribute('data-affinity', 'rp')
+      expect(cell).toHaveAttribute('data-from', 'Repel Elec')
+      expect(cell).toHaveAttribute('data-changed', 'true')
+      expect(cell).toHaveAccessibleName('Repel')
+      expect(cell).toHaveAttribute('title', 'was Weak — Repel Elec')
+      expect(cell).toHaveAccessibleDescription('was Weak — Repel Elec')
+
+      const mark = cell.querySelector('.resist-chart-changed')
+      expect(mark).not.toBeNull()
+      expect(mark).toHaveTextContent('*')
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Repel Elec' }))
+
+    await waitFor(() => {
+      const cell = resistanceCells()[electricIndex]
+      expect(cell).toHaveAttribute('data-affinity', 'wk')
+      expect(cell).toHaveAttribute('data-from', '')
+      expect(cell).not.toHaveAttribute('data-changed')
+      expect(cell).toHaveAccessibleName('Weak')
+      expect(cell).not.toHaveAttribute('title')
+      expect(cell).not.toHaveAccessibleDescription()
+      expect(cell.querySelector('.resist-chart-changed')).toBeNull()
+    })
+  })
+
+  it('does not lower a natural Absorb when a weaker Resist skill is added', async () => {
+    const fireIndex = ELEMENTS.findIndex((element) => element.key === 'fire')
+    expect(fireIndex).toBeGreaterThanOrEqual(0)
+
+    render(<App />)
+    typePersona('Ame-no-Uzume')
+    changeSkill(1, 'Resist Fire')
+
+    await waitFor(() => {
+      expect(
+        (screen.getByLabelText('Skill 1') as HTMLInputElement).value,
+      ).toBe('Resist Fire')
+
+      const cell = resistanceCells()[fireIndex]
+      expect(cell).toHaveAttribute('data-affinity', 'ab')
+      expect(cell).toHaveAttribute('data-from', '')
+      expect(cell).not.toHaveAttribute('data-changed')
+      expect(cell).not.toHaveAttribute('title')
+      expect(cell).not.toHaveAccessibleDescription()
+      expect(cell.querySelector('.resist-chart-changed')).toBeNull()
+    })
   })
 })

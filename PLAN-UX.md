@@ -282,7 +282,7 @@ Rules for every task:
 - UI: `Yoshitsune`'s card shows its inheritance type and a chart whose cells match its data; a persona with a weakness shows the word "Weak" in that column; a rare persona (no `inherits`) shows `Almighty` (`RARE_INHERIT_TYPE`).
 - `tests/golden.test.ts` passes unchanged after regenerating the data.
 
-### - [ ] Task 26: See what the finished build resists
+### - [x] Task 26: See what the finished build resists
 
 **Visible result:** putting `Repel Elec` in the moveset turns the Electric cell to "Repel" and marks it as changed, with the skill named; removing the skill restores the natural value.
 

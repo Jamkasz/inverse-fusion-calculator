@@ -148,6 +148,15 @@ export default function App() {
     )
   }, [build, settings, selectedPersona])
 
+  // Only the current target's moveset feeds the summary; a stale build for a
+  // different persona must not change the chart. `build` is null on first paint.
+  const skillNames =
+    selectedPersona !== null &&
+    build !== null &&
+    build.target === selectedPersona.name
+      ? build.skills.map((row) => row.name)
+      : []
+
   // Show the restored target name only when it exists in the filtered data.
   const restoredTarget =
     initialUrlState !== null &&
@@ -178,7 +187,10 @@ export default function App() {
       />
       {selectedPersona ? (
         <>
-          <PersonaSummary persona={selectedPersona} />
+          <PersonaSummary
+            persona={selectedPersona}
+            skillNames={skillNames}
+          />
           <BuildForm
             key={selectedPersona.name}
             persona={selectedPersona}

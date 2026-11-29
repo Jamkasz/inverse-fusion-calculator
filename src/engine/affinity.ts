@@ -1,4 +1,4 @@
-import type { Affinity } from '../data/types'
+import type { Affinity, Persona } from '../data/types'
 
 export type ElementInfo = { key: string; label: string; skillWord: string | null }
 
@@ -36,4 +36,33 @@ export type ResistCell = {
   value: Affinity
   /** The moveset skill that set this value, or `null` for the persona's own. */
   from: string | null
+}
+
+/** The four affinity-granting skill prefixes and the code each one sets. */
+const PREFIX_VALUE: Record<string, Affinity> = { Resist: 'rs', Null: 'nu', Repel: 'rp', Absorb: 'ab' }
+
+/**
+ * Combines a persona's natural resistances with the affinity skills in its
+ * moveset. For each element the strongest of the persona's own value and every
+ * matching `<Resist|Null|Repel|Absorb> <skillWord>` skill wins; `from` names the
+ * winning skill, or stays `null` when the persona's own value wins or ties.
+ * Every skill name counts regardless of where it came from; Gun has no skill
+ * word, so it can never change.
+ */
+export function effectiveResists(persona: Persona, skillNames: string[]): ResistCell[] {
+  const moveset = new Set(skillNames)
+  return ELEMENTS.map((element, index) => {
+    const own = persona.resists[index] ?? '-'
+    if (element.skillWord === null) return { element: element.key, value: own, from: null }
+    let value = own
+    let from: string | null = null
+    for (const [prefix, affinity] of Object.entries(PREFIX_VALUE)) {
+      const name = `${prefix} ${element.skillWord}`
+      if (moveset.has(name) && AFFINITY_RANK[affinity] > AFFINITY_RANK[value]) {
+        value = affinity
+        from = name
+      }
+    }
+    return { element: element.key, value, from }
+  })
 }

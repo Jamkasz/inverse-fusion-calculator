@@ -1,19 +1,18 @@
 import type { Persona } from '../data/types'
-import { ELEMENTS } from '../engine/affinity'
-import type { ResistCell } from '../engine/affinity'
+import { effectiveResists } from '../engine/affinity'
 import { RARE_INHERIT_TYPE } from '../engine/rules'
 import ResistChart from './ResistChart'
 
 type PersonaSummaryProps = {
   persona: Persona
+  skillNames: string[]
 }
 
-export default function PersonaSummary({ persona }: PersonaSummaryProps) {
-  const cells: ResistCell[] = ELEMENTS.map((element, index) => ({
-    element: element.key,
-    value: persona.resists[index] ?? '-',
-    from: null,
-  }))
+export default function PersonaSummary({
+  persona,
+  skillNames,
+}: PersonaSummaryProps) {
+  const cells = effectiveResists(persona, skillNames)
   const inherits = persona.inherits ?? RARE_INHERIT_TYPE
 
   return (
@@ -30,7 +29,7 @@ export default function PersonaSummary({ persona }: PersonaSummaryProps) {
         </span>
         <span className="persona-inherits">Inherits: {inherits}</span>
       </p>
-      <ResistChart cells={cells} />
+      <ResistChart cells={cells} natural={persona.resists} />
     </section>
   )
 }

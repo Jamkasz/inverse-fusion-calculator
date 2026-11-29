@@ -1,17 +1,20 @@
+import { useId } from 'react'
 import type { Affinity } from '../data/types'
 import { ELEMENTS } from '../engine/affinity'
 import type { ResistCell } from '../engine/affinity'
 
 type ResistChartProps = {
   cells: ResistCell[]
+  natural?: Affinity[]
 }
 
-const AFFINITY_WORDS: Record<Exclude<Affinity, '-'>, string> = {
-  wk: 'Weak',
-  rs: 'Resist',
-  nu: 'Null',
-  rp: 'Repel',
-  ab: 'Absorb',
+const WORD_BY_AFFINITY: Record<Affinity, string> = {
+  'wk': 'Weak',
+  '-': 'Neutral',
+  'rs': 'Resist',
+  'nu': 'Null',
+  'rp': 'Repel',
+  'ab': 'Absorb',
 }
 
 const LABEL_BY_KEY: Record<string, string> = Object.fromEntries(
@@ -27,41 +30,76 @@ function headingFor(key: string): string {
  * A presentational ten-cell resistance table. Every cell carries a word, never
  * colour alone; a neutral cell shows an em dash (hidden from assistive tech) and
  * a visually-hidden "Neutral" so its accessible name is the word.
+ *
+ * A cell whose value came from a moveset skill also gets a non-colour marker and
+ * a hidden "was … — <skill>" description. The descriptions live outside the
+ * table so they never become part of the cell's accessible name.
  */
-export default function ResistChart({ cells }: ResistChartProps) {
+export default function ResistChart({ cells, natural }: ResistChartProps) {
+  const baseId = useId()
+  const descriptionId = (index: number) => `${baseId}-desc-${index}`
+
   return (
-    <table className="resist-chart">
-      <caption className="resist-chart-caption">Resistances</caption>
-      <thead>
-        <tr>
-          {cells.map((cell) => (
-            <th scope="col" key={cell.element}>
-              {headingFor(cell.element)}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          {cells.map((cell) => (
-            <td
-              key={cell.element}
-              data-element={cell.element}
-              data-affinity={cell.value}
-              data-from={cell.from ?? ''}
-            >
-              {cell.value === '-' ? (
-                <>
-                  <span aria-hidden="true">—</span>
-                  <span className="visually-hidden">Neutral</span>
-                </>
-              ) : (
-                AFFINITY_WORDS[cell.value]
-              )}
-            </td>
-          ))}
-        </tr>
-      </tbody>
-    </table>
+    <>
+      <table className="resist-chart">
+        <caption className="resist-chart-caption">Resistances</caption>
+        <thead>
+          <tr>
+            {cells.map((cell) => (
+              <th scope="col" key={cell.element}>
+                {headingFor(cell.element)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            {cells.map((cell, index) => {
+              const naturalValue = natural?.[index] ?? '-'
+              const changed = cell.from !== null
+              const description = changed
+                ? `was ${WORD_BY_AFFINITY[naturalValue]} — ${cell.from}`
+                : null
+              return (
+                <td
+                  key={cell.element}
+                  data-element={cell.element}
+                  data-affinity={cell.value}
+                  data-from={cell.from ?? ''}
+                  data-changed={changed ? 'true' : undefined}
+                  title={description ?? undefined}
+                  aria-describedby={changed ? descriptionId(index) : undefined}
+                >
+                  {cell.value === '-' ? (
+                    <>
+                      <span aria-hidden="true">—</span>
+                      <span className="visually-hidden">Neutral</span>
+                    </>
+                  ) : (
+                    WORD_BY_AFFINITY[cell.value]
+                  )}
+                  {changed ? (
+                    <span className="resist-chart-changed" aria-hidden="true">
+                      *
+                    </span>
+                  ) : null}
+                </td>
+              )
+            })}
+          </tr>
+        </tbody>
+      </table>
+      <div className="visually-hidden">
+        {cells.map((cell, index) => {
+          if (cell.from === null) return null
+          const naturalValue = natural?.[index] ?? '-'
+          return (
+            <p key={cell.element} id={descriptionId(index)}>
+              {`was ${WORD_BY_AFFINITY[naturalValue]} — ${cell.from}`}
+            </p>
+          )
+        })}
+      </div>
+    </>
   )
 }
