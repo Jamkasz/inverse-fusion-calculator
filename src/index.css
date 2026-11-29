@@ -1207,6 +1207,24 @@ body {
   font-weight: 600;
 }
 
+.library-row:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.library-row-effect {
+  display: block;
+  margin: 0;
+}
+
+.skill-library-row {
+  align-items: center;
+}
+
+.library-availability-secondary {
+  opacity: 0.85;
+}
+
 .library-dialog .picker-list {
   position: static;
   max-width: none;

@@ -7,6 +7,8 @@ import CardSourceList from './CardSourceList'
 import PersonaLibrary from './PersonaLibrary'
 import Picker from './Picker'
 import type { PickerItem } from './Picker'
+import SkillLibrary from './SkillLibrary'
+import { offeredSkills } from './skillCategories'
 
 const HELD_OPTION_LABEL =
   'A persona I own already has it (e.g. Network Fusion)…'
@@ -22,12 +24,18 @@ type SkillRowProps = {
   row: MovesetRow
   persona: Persona
   data: GameData
-  datalistId: string
+  otherSkills: string[]
   errors: BuildError[]
   reachFor: (skill: string, source: string) => Map<string, number>
   onSkillChange: (id: number, skill: string) => void
   onSourceChange: (id: number, source: SkillSource) => void
   onRemove: (id: number) => void
+}
+
+/** Capitalises the first letter, so `electric` shows as `Electric`. */
+function capitalise(value: string): string {
+  if (value === '') return value
+  return value.charAt(0).toUpperCase() + value.slice(1)
 }
 
 function encodeSource(source: SkillSource): string {
@@ -57,7 +65,7 @@ export default function SkillRow({
   row,
   persona,
   data,
-  datalistId,
+  otherSkills,
   errors,
   reachFor,
   onSkillChange,
@@ -65,6 +73,7 @@ export default function SkillRow({
   onRemove,
 }: SkillRowProps) {
   const [libraryOpen, setLibraryOpen] = useState(false)
+  const [skillLibraryOpen, setSkillLibraryOpen] = useState(false)
   const personaItems = useMemo<PickerItem[]>(
     () =>
       data.personas.map((entry) => ({
@@ -72,6 +81,16 @@ export default function SkillRow({
         detail: `${entry.arcana} · Lv ${entry.level}`,
       })),
     [data.personas],
+  )
+  const skillItems = useMemo<PickerItem[]>(
+    () =>
+      offeredSkills(data, persona.name).map((entry) => ({
+        name: entry.name,
+        detail: `${capitalise(entry.element)}${
+          entry.element === 'passive' ? '' : ` · ${formatCost(entry)}`
+        }`,
+      })),
+    [data, persona.name],
   )
   const skill =
     row.skill === ''
@@ -163,15 +182,22 @@ export default function SkillRow({
   return (
     <li className="skill-row" data-testid="skill-row">
       <div className="skill-heading">
-        <input
-          className="skill-input"
-          aria-label={`Skill ${position}`}
-          list={datalistId}
+        <Picker
+          label={`Skill ${position}`}
+          items={skillItems}
           value={row.skill}
-          onChange={(event) => onSkillChange(row.id, event.target.value)}
-          autoComplete="off"
-          spellCheck={false}
+          onChange={(text) => onSkillChange(row.id, text)}
+          onPick={(name) => onSkillChange(row.id, name)}
+          placeholder="Skill name"
+          emptyText="No such skill"
         />
+        <button
+          type="button"
+          className="picker-browse"
+          onClick={() => setSkillLibraryOpen(true)}
+        >
+          Browse skills
+        </button>
         {learnLevel !== null ? (
           <span className="skill-level" data-testid="skill-level">
             {learnLevel === 0 ? 'base' : `Lv ${learnLevel}`}
@@ -262,6 +288,17 @@ export default function SkillRow({
             />
           ) : null}
         </div>
+      ) : null}
+
+      {skillLibraryOpen ? (
+        <SkillLibrary
+          data={data}
+          target={persona.name}
+          otherSkills={otherSkills}
+          reachFor={reachFor}
+          onPick={(picked) => onSkillChange(row.id, picked.name)}
+          onClose={() => setSkillLibraryOpen(false)}
+        />
       ) : null}
 
       {errors.map((error, index) => (

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { GameData, Persona } from '../data/types'
 import {
   inheritedCapacity,
@@ -9,6 +9,7 @@ import type { Build, BuildError, SkillSource } from '../engine/build'
 import { skillReach } from '../engine/reach'
 import type { Recipe } from '../engine/recipes'
 import { MAX_SKILLS } from '../engine/rules'
+import SkillLibrary from './SkillLibrary'
 import SkillRow from './SkillRow'
 import type { MovesetRow } from './SkillRow'
 import TraitPicker from './TraitPicker'
@@ -64,7 +65,6 @@ export default function BuildForm({
   onChange,
   initialBuild,
 }: BuildFormProps) {
-  const datalistId = useId()
   const idCounter = useRef(0)
   const makeId = () => {
     const id = idCounter.current
@@ -96,6 +96,7 @@ export default function BuildForm({
   const [trait, setTrait] = useState<Build['trait']>(() =>
     restored !== null ? restored.trait : null,
   )
+  const [libraryRow, setLibraryRow] = useState<number | null>(null)
 
   const allNative = useMemo(
     () => nativeSkills(persona, data),
@@ -124,24 +125,6 @@ export default function BuildForm({
     (name) => !rows.some((row) => row.skill === name),
   )
   const hasFreeRow = rows.length < MAX_SKILLS || rows.some((row) => row.skill === '')
-
-  const datalistOptions = useMemo(() => {
-    const skillNames = new Set(data.skills.map((skill) => skill.name))
-    const seen = new Set<string>()
-    const names: string[] = []
-
-    for (const skill of data.skills) {
-      if (skill.unique || seen.has(skill.name)) continue
-      seen.add(skill.name)
-      names.push(skill.name)
-    }
-    for (const name of Object.keys(persona.skills)) {
-      if (!skillNames.has(name) || seen.has(name)) continue
-      seen.add(name)
-      names.push(name)
-    }
-    return names
-  }, [data, persona])
 
   useEffect(() => {
     onChange({
@@ -174,10 +157,14 @@ export default function BuildForm({
   }
 
   function handleAddRow() {
+    if (rows.length >= MAX_SKILLS) return
+    const id = makeId()
     setRows((current) => {
       if (current.length >= MAX_SKILLS) return current
-      return [...current, { id: makeId(), skill: '', source: { kind: 'innate' } }]
+      return [...current, { id, skill: '', source: { kind: 'innate' } }]
     })
+    // Open the skill library straight away for the row just added.
+    setLibraryRow(id)
   }
 
   function handleAddExtra(skill: string) {
@@ -241,12 +228,6 @@ export default function BuildForm({
         errors={traitErrors}
       />
 
-      <datalist id={datalistId}>
-        {datalistOptions.map((name) => (
-          <option key={name} value={name} />
-        ))}
-      </datalist>
-
       {formErrors.length > 0 ? (
         <div className="build-errors" data-testid="build-form-errors">
           {formErrors.map((error, index) => (
@@ -269,7 +250,10 @@ export default function BuildForm({
             row={row}
             persona={persona}
             data={data}
-            datalistId={datalistId}
+            otherSkills={rows
+              .filter((entry) => entry.id !== row.id)
+              .map((entry) => entry.skill)
+              .filter(Boolean)}
             errors={rowErrors.get(row.id) ?? []}
             reachFor={reachFor}
             onSkillChange={handleSkillChange}
@@ -313,6 +297,20 @@ export default function BuildForm({
             ))}
           </div>
         </div>
+      ) : null}
+
+      {libraryRow !== null ? (
+        <SkillLibrary
+          data={data}
+          target={persona.name}
+          otherSkills={rows
+            .filter((row) => row.id !== libraryRow)
+            .map((row) => row.skill)
+            .filter(Boolean)}
+          reachFor={reachFor}
+          onPick={(skill) => handleSkillChange(libraryRow, skill.name)}
+          onClose={() => setLibraryRow(null)}
+        />
       ) : null}
     </section>
   )

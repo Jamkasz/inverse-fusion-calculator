@@ -56,14 +56,6 @@ function skillInputValues(): string[] {
   )
 }
 
-function datalistValues(): string[] {
-  const datalist = document.querySelector('datalist')
-  if (!datalist) throw new Error('Missing datalist')
-  return Array.from(datalist.querySelectorAll('option')).map(
-    (option) => option.value,
-  )
-}
-
 function lastOptionLabel(select: HTMLSelectElement): string | null {
   const options = Array.from(select.options)
   return options.length > 0 ? options[options.length - 1].textContent : null
@@ -124,7 +116,7 @@ describe('BuildForm', () => {
     }
   })
 
-  it('offers a unique target-owned skill in the shared datalist', () => {
+  it('offers a unique target-owned skill in the skill suggestions', () => {
     const yoshitsune = data.personas.find(
       (persona) => persona.name === 'Yoshitsune',
     )
@@ -139,7 +131,12 @@ describe('BuildForm', () => {
       />,
     )
 
-    expect(datalistValues()).toContain('Hassou Tobi')
+    fireEvent.change(screen.getByLabelText('Skill 1'), {
+      target: { value: 'Hassou' },
+    })
+    expect(
+      screen.getByRole('option', { name: /Hassou Tobi/ }),
+    ).toBeInTheDocument()
 
     const sourceLabels = screen
       .getAllByTestId('skill-source')
@@ -324,11 +321,13 @@ describe('BuildForm', () => {
     choosePersona('Agathion')
     expect(rows()).toHaveLength(6)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Add skill' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Add skill' }))
+    // Each "Add skill" opens the skill library, so keep one reference to the
+    // button instead of re-querying the enlarged document.
+    const add = screen.getByRole('button', { name: 'Add skill' })
+    fireEvent.click(add)
+    fireEvent.click(add)
     expect(rows()).toHaveLength(8)
 
-    const add = screen.getByRole('button', { name: 'Add skill' })
     expect(add).toBeDisabled()
     fireEvent.click(add)
     expect(rows()).toHaveLength(8)
@@ -721,7 +720,7 @@ describe('BuildForm', () => {
         }}
         persona={targetPersona}
         data={syntheticData}
-        datalistId="test-skills"
+        otherSkills={[]}
         errors={[]}
         reachFor={(skill, source) =>
           skillReach(syntheticData, syntheticRecipes, skill, source)

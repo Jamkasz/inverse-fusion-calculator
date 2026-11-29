@@ -226,7 +226,7 @@ Rules for every task:
 
 ## Phase 7 — Skill and trait library
 
-### - [ ] Task 23: Browse and search skills
+### - [x] Task 23: Browse and search skills
 
 **Visible result:** each skill field searches by any part of the name and shows element, cost and effect in its suggestions. Its Browse button opens the skill library: element groups, effect text, and for the current target a tag saying how it can have the skill — or why it cannot.
 
