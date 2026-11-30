@@ -414,8 +414,31 @@ body {
 .skill-heading {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.6rem;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+}
+
+@media (min-width: 46rem) {
+  .skill-heading {
+    flex-wrap: nowrap;
+  }
+}
+
+.skill-heading .picker {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.skill-heading .skill-source,
+.skill-heading .skill-remove {
+  flex: 0 0 auto;
+}
+
+.skill-origin {
+  padding: 0.02rem 0.4rem;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  background-color: rgba(128, 128, 128, 0.18);
 }
 
 .skill-name {
@@ -434,7 +457,7 @@ body {
 
 .skill-effect {
   margin: 0.4rem 0 0;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   opacity: 0.9;
 }
 
@@ -671,6 +694,10 @@ body {
 }
 
 .build-form-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
   margin: 0 0 0.75rem;
   font-size: 1.05rem;
 }
@@ -691,14 +718,6 @@ body {
   outline-offset: 2px;
 }
 
-.skill-source-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: 0.55rem;
-}
-
 .skill-source {
   padding: 0.3rem 0.5rem;
   font: inherit;
@@ -714,9 +733,10 @@ body {
 }
 
 .skill-remove {
-  padding: 0.25rem 0.6rem;
+  padding: 0.1rem 0.45rem;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 1.15rem;
+  line-height: 1.1;
   color: inherit;
   background-color: transparent;
   border: 1px solid rgba(128, 128, 128, 0.55);
@@ -738,6 +758,33 @@ body {
   border: 1px solid rgba(128, 128, 128, 0.55);
   border-radius: 0.4rem;
   cursor: pointer;
+}
+
+.moveset-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.moveset-actions .add-skill {
+  margin-top: 0;
+}
+
+.reset-moveset {
+  padding: 0.35rem 0.7rem;
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.55);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.reset-moveset:focus-visible {
+  outline: 2px solid #8a1c1c;
+  outline-offset: 2px;
 }
 
 .add-skill:focus-visible {
@@ -819,8 +866,8 @@ body {
 }
 
 .inheritance-counter {
-  margin: 0.75rem 0 0;
   font-size: 0.875rem;
+  font-weight: 400;
   opacity: 0.85;
 }
 
@@ -855,6 +902,7 @@ body {
   .skill-source:focus-visible,
   .skill-remove:focus-visible,
   .add-skill:focus-visible,
+  .reset-moveset:focus-visible,
   .also-learns-chip:focus-visible {
     outline-color: #ff9a9a;
   }

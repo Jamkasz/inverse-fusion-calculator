@@ -178,6 +178,44 @@ export default function BuildForm({
     libraryPicked.current = false
   }
 
+  /** Compare a row source by kind (and persona), ignoring the row id. */
+  function sourceKey(source: SkillSource): string {
+    return source.kind === 'persona' || source.kind === 'held'
+      ? `${source.kind}:${source.persona}`
+      : source.kind
+  }
+
+  function resetMoveset() {
+    const baseline = nativeSkills(persona, data)
+      .slice(0, MAX_SKILLS)
+      .map((name) => ({ skill: name, source: { kind: 'innate' as const } }))
+    const current = rows.filter((row) => row.skill !== '')
+    const unchanged =
+      trait === null &&
+      current.length === baseline.length &&
+      current.every(
+        (row, index) =>
+          row.skill === baseline[index].skill &&
+          sourceKey(row.source) === sourceKey(baseline[index].source),
+      )
+    if (unchanged) return
+
+    if (!window.confirm(`Reset the moveset to ${persona.name}'s own skills?`)) {
+      return
+    }
+
+    setRows(
+      baseline.map((row) => ({
+        id: makeId(),
+        skill: row.skill,
+        source: row.source,
+      })),
+    )
+    setTrait(null)
+    setLibraryRow(null)
+    libraryPicked.current = false
+  }
+
   function handleAddExtra(skill: string) {
     setRows((current) => {
       const emptyIndex = current.findIndex((row) => row.skill === '')
@@ -228,7 +266,21 @@ export default function BuildForm({
 
   return (
     <section className="build-form">
-      <h3 className="build-form-heading">Moveset</h3>
+      <h3 className="build-form-heading">
+        Moveset —{' '}
+        <span
+          className={`inheritance-counter${overLimit ? ' over-limit' : ''}`}
+          data-testid="inherited-counter"
+          aria-live="polite"
+        >
+          <span aria-hidden="true">
+            Inherited {inheritedCount} of {capacity}
+          </span>
+          <span className="visually-hidden">
+            Inherited: {inheritedCount} of {capacity}
+          </span>
+        </span>
+      </h3>
 
       <TraitPicker
         persona={persona}
@@ -274,22 +326,23 @@ export default function BuildForm({
         ))}
       </ul>
 
-      <p
-        className={`inheritance-counter${overLimit ? ' over-limit' : ''}`}
-        data-testid="inherited-counter"
-        aria-live="polite"
-      >
-        Inherited: {inheritedCount} of {capacity}
-      </p>
-
-      <button
-        type="button"
-        className="add-skill"
-        onClick={handleAddRow}
-        disabled={rows.length >= MAX_SKILLS}
-      >
-        Add skill
-      </button>
+      <div className="moveset-actions">
+        <button
+          type="button"
+          className="add-skill"
+          onClick={handleAddRow}
+          disabled={rows.length >= MAX_SKILLS}
+        >
+          Add skill
+        </button>
+        <button
+          type="button"
+          className="reset-moveset"
+          onClick={resetMoveset}
+        >
+          Reset moveset
+        </button>
+      </div>
 
       {availableExtras.length > 0 ? (
         <div className="also-learns">

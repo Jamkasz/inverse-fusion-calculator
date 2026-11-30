@@ -305,7 +305,7 @@ Rules for every task:
 
 ## Phase 9 — Building and reading the plan
 
-### - [ ] Task 27: A moveset that fits on one screen
+### - [x] Task 27: A moveset that fits on one screen
 
 **Visible result:** each skill is one compact block — name, element, cost and source on one line, effect beneath in small text — with a badge for where it comes from. The source select is grouped, unreachable sources cannot be chosen, and a "Reset moveset" button restores the persona's own skills.
 

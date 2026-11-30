@@ -25,8 +25,7 @@ const recipes = buildRecipeIndex(
   null,
 )
 
-const HELD_OPTION_LABEL =
-  'A persona I own already has it (e.g. Network Fusion)…'
+const HELD_OPTION_LABEL = 'A persona I own has it…'
 
 function skillOf(name: string) {
   const found = data.skills.find((skill) => skill.name === name)
@@ -94,9 +93,13 @@ describe('BuildForm', () => {
       expect(within(row).getByTestId('skill-element')).toHaveTextContent(
         skill.element,
       )
-      expect(within(row).getByTestId('skill-cost')).toHaveTextContent(
-        formatCost(skill),
-      )
+      if (skill.element === 'passive') {
+        expect(within(row).queryByTestId('skill-cost')).not.toBeInTheDocument()
+      } else {
+        expect(within(row).getByTestId('skill-cost')).toHaveTextContent(
+          formatCost(skill),
+        )
+      }
     })
 
     expect(within(list[0]).getByTestId('skill-level')).toHaveTextContent('base')
@@ -582,6 +585,7 @@ describe('BuildForm', () => {
     expect(personas.length).toBeGreaterThan(0)
     for (const option of personas) {
       expect(option.textContent).toMatch(/ · no route$/)
+      expect(option).toBeDisabled()
     }
     expect(lastOptionLabel(select)).toBe(HELD_OPTION_LABEL)
   })
@@ -618,6 +622,18 @@ describe('BuildForm', () => {
         option.textContent?.endsWith(' · 2 fusions'),
       ),
     ).toBe(true)
+
+    for (const option of personaOptions(select)) {
+      const source = option.value.slice('persona:'.length)
+      const distance = skillReach(data, recipes, 'Mabufudyne', source).get(
+        'Abaddon',
+      )
+      if (distance === undefined) {
+        expect(option).toBeDisabled()
+      } else {
+        expect(option).not.toBeDisabled()
+      }
+    }
   })
 
   it('annotates a held persona with the same fusion distance', async () => {
@@ -738,5 +754,182 @@ describe('BuildForm', () => {
       'Reach One (base) · 1 fusion',
       'Reach Two (base) · no route',
     ])
+  })
+
+  it('groups source options with optgroups and the held label', () => {
+    render(<App />)
+    choosePersona('Agathion')
+
+    // Zio offers an innate source, a skill card and persona sources.
+    const select = within(rows()[4]).getByTestId(
+      'skill-source',
+    ) as HTMLSelectElement
+    const groupLabels = Array.from(select.querySelectorAll('optgroup')).map(
+      (group) => group.getAttribute('label'),
+    )
+    expect(groupLabels).toEqual([
+      'This persona',
+      'Inherit from',
+      'Already owned',
+    ])
+    expect(lastOptionLabel(select)).toBe(HELD_OPTION_LABEL)
+    expect(HELD_OPTION_LABEL).toBe('A persona I own has it…')
+  })
+
+  it('shows an origin badge that follows the selected source kind', () => {
+    render(<App />)
+    choosePersona('Agathion')
+
+    expect(within(rows()[0]).getByTestId('origin-badge')).toHaveTextContent(
+      'Innate',
+    )
+
+    const row = rows()[4]
+    const select = within(row).getByLabelText(
+      'Source for Zio',
+    ) as HTMLSelectElement
+
+    fireEvent.change(select, { target: { value: 'card' } })
+    let badge = within(row).getByTestId('origin-badge')
+    expect(badge).toHaveTextContent('Card')
+    expect(badge.className).toContain('skill-origin-card')
+
+    fireEvent.change(select, { target: { value: 'persona:Pixie' } })
+    badge = within(row).getByTestId('origin-badge')
+    expect(badge).toHaveTextContent('Inherited')
+    expect(badge.className).toContain('skill-origin-persona')
+
+    fireEvent.change(select, { target: { value: 'held' } })
+    badge = within(row).getByTestId('origin-badge')
+    expect(badge).toHaveTextContent('Owned')
+    expect(badge.className).toContain('skill-origin-held')
+  })
+
+  it('omits the cost chip for passive skills but keeps it for active ones', () => {
+    render(<App />)
+    choosePersona('Agathion')
+
+    const dodge = rows()[5]
+    expect(within(dodge).getByTestId('skill-element')).toHaveTextContent(
+      'passive',
+    )
+    expect(within(dodge).queryByTestId('skill-cost')).not.toBeInTheDocument()
+    expect(within(rows()[0]).getByTestId('skill-cost')).toBeInTheDocument()
+  })
+
+  it('renders the remove button as an icon with a stable accessible name', () => {
+    render(<App />)
+    choosePersona('Agathion')
+
+    const remove = within(rows()[0]).getByRole('button', {
+      name: 'Remove Dia',
+    })
+    expect(remove).toHaveTextContent('×')
+  })
+
+  it('moves the inherited counter into the moveset heading with assistive text', () => {
+    render(<App />)
+    choosePersona('Agathion')
+
+    fireEvent.change(screen.getByLabelText('Source for Zio'), {
+      target: { value: 'persona:Pixie' },
+    })
+
+    const counter = screen.getByTestId('inherited-counter')
+    expect(counter).toHaveTextContent('Inherited: 1 of 4')
+    expect(counter).toHaveAttribute('aria-live', 'polite')
+
+    const heading = screen.getByRole('heading', { name: /Moveset/ })
+    expect(heading.textContent).toContain('Moveset — Inherited 1 of 4')
+  })
+
+  it('resets the moveset to the persona’s own skills after a confirm', () => {
+    const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true)
+    try {
+      render(<App />)
+      choosePersona('Agathion')
+
+      changeSkill(1, 'Agi')
+
+      fireEvent.click(screen.getByRole('button', { name: 'Browse traits' }))
+      const inheritedTrait = screen
+        .getAllByTestId('trait-row')
+        .find((row) => row.getAttribute('data-name') !== 'own')
+      if (!inheritedTrait) throw new Error('No inheritable trait offered')
+      fireEvent.click(inheritedTrait)
+      expect(screen.getByTestId('trait-effect')).not.toHaveTextContent(
+        'Reduces susceptibility to ailments',
+      )
+
+      fireEvent.click(screen.getByRole('button', { name: 'Reset moveset' }))
+
+      expect(confirmSpy).toHaveBeenCalledTimes(1)
+      expect(skillInputValues()).toEqual([
+        'Dia',
+        'Baisudi',
+        'Lunge',
+        'Rakukaja',
+        'Zio',
+        'Dodge Elec',
+      ])
+      // The own trait is restored: its effect and the keep-own placeholder.
+      expect(screen.getByTestId('trait-effect')).toHaveTextContent(
+        'Reduces susceptibility to ailments',
+      )
+      expect(screen.getByLabelText('Trait')).toHaveValue('')
+    } finally {
+      confirmSpy.mockRestore()
+    }
+  })
+
+  it('does not prompt when Reset moveset would change nothing', () => {
+    const confirmSpy = vi.spyOn(window, 'confirm')
+    try {
+      render(<App />)
+      choosePersona('Agathion')
+
+      const before = skillInputValues()
+      fireEvent.click(screen.getByRole('button', { name: 'Reset moveset' }))
+
+      expect(confirmSpy).not.toHaveBeenCalled()
+      expect(skillInputValues()).toEqual(before)
+    } finally {
+      confirmSpy.mockRestore()
+    }
+  })
+
+  it('keeps the edited moveset when the Reset confirm is cancelled', () => {
+    const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    try {
+      render(<App />)
+      choosePersona('Agathion')
+
+      changeSkill(1, 'Agi')
+      fireEvent.click(screen.getByRole('button', { name: 'Reset moveset' }))
+
+      expect(confirmSpy).toHaveBeenCalledTimes(1)
+      expect(screen.getByLabelText('Skill 1')).toHaveValue('Agi')
+    } finally {
+      confirmSpy.mockRestore()
+    }
+  })
+
+  it('exposes Reset moveset as a keyboard-reachable native button', () => {
+    const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    try {
+      render(<App />)
+      choosePersona('Agathion')
+
+      const reset = screen.getByRole('button', { name: 'Reset moveset' })
+      expect(reset.tagName).toBe('BUTTON')
+      expect(reset).toHaveAttribute('type', 'button')
+
+      reset.focus()
+      expect(reset).toHaveFocus()
+      fireEvent.click(reset)
+      expect(confirmSpy).not.toHaveBeenCalled()
+    } finally {
+      confirmSpy.mockRestore()
+    }
   })
 })

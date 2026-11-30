@@ -10,8 +10,15 @@ import type { PickerItem } from './Picker'
 import SkillLibrary from './SkillLibrary'
 import { offeredSkills } from './skillCategories'
 
-const HELD_OPTION_LABEL =
-  'A persona I own already has it (e.g. Network Fusion)…'
+const HELD_OPTION_LABEL = 'A persona I own has it…'
+
+/** Badge text for each skill source kind, shown beside the skill picker. */
+const ORIGIN_LABELS: Record<SkillSource['kind'], string> = {
+  innate: 'Innate',
+  card: 'Card',
+  persona: 'Inherited',
+  held: 'Owned',
+}
 
 export type MovesetRow = {
   id: number
@@ -139,7 +146,6 @@ export default function SkillRow({
       return a.index - b.index
     })
     .map((entry) => entry.source)
-  const orderedOptions = [...nonPersonaOptions, ...orderedPersonaOptions]
 
   function sourceLabel(source: SkillSource): string {
     if (source.kind === 'innate') return 'Innate'
@@ -180,8 +186,19 @@ export default function SkillRow({
       : null
 
   return (
-    <li className="skill-row" data-testid="skill-row">
+    <li
+      className={`skill-row skill-row-origin-${row.source.kind}`}
+      data-testid="skill-row"
+    >
       <div className="skill-heading">
+        {row.skill !== '' ? (
+          <span
+            className={`skill-origin skill-origin-${row.source.kind}`}
+            data-testid="origin-badge"
+          >
+            {ORIGIN_LABELS[row.source.kind]}
+          </span>
+        ) : null}
         <Picker
           label={`Skill ${position}`}
           items={skillItems}
@@ -208,22 +225,13 @@ export default function SkillRow({
             <span className="skill-element" data-testid="skill-element">
               {skill.element}
             </span>
-            <span className="skill-cost" data-testid="skill-cost">
-              {formatCost(skill)}
-            </span>
+            {skill.element !== 'passive' ? (
+              <span className="skill-cost" data-testid="skill-cost">
+                {formatCost(skill)}
+              </span>
+            ) : null}
           </>
         ) : null}
-      </div>
-
-      {skill ? <p className="skill-effect">{skill.effect}</p> : null}
-
-      <div className="skill-source-row">
-        {reason !== null ? (
-          <p className="source-reason" data-testid="source-reason">
-            {reason}
-          </p>
-        ) : null}
-
         {row.skill !== '' ? (
           <select
             className="skill-source"
@@ -234,24 +242,53 @@ export default function SkillRow({
               onSourceChange(row.id, decodeSource(event.target.value))
             }
           >
-            {orderedOptions.map((source) => (
-              <option key={encodeSource(source)} value={encodeSource(source)}>
-                {optionLabel(source)}
-              </option>
-            ))}
-            <option value="held">{HELD_OPTION_LABEL}</option>
+            {nonPersonaOptions.length > 0 ? (
+              <optgroup label="This persona">
+                {nonPersonaOptions.map((source) => (
+                  <option
+                    key={encodeSource(source)}
+                    value={encodeSource(source)}
+                  >
+                    {optionLabel(source)}
+                  </option>
+                ))}
+              </optgroup>
+            ) : null}
+            {orderedPersonaOptions.length > 0 ? (
+              <optgroup label="Inherit from">
+                {orderedPersonaOptions.map((source) => (
+                  <option
+                    key={encodeSource(source)}
+                    value={encodeSource(source)}
+                    disabled={reachDistance(source.persona) === undefined}
+                  >
+                    {optionLabel(source)}
+                  </option>
+                ))}
+              </optgroup>
+            ) : null}
+            <optgroup label="Already owned">
+              <option value="held">{HELD_OPTION_LABEL}</option>
+            </optgroup>
           </select>
         ) : null}
-
         <button
           type="button"
           className="skill-remove"
           aria-label={`Remove ${row.skill}`}
           onClick={() => onRemove(row.id)}
         >
-          Remove
+          ×
         </button>
       </div>
+
+      {skill ? <p className="skill-effect">{skill.effect}</p> : null}
+
+      {reason !== null ? (
+        <p className="source-reason" data-testid="source-reason">
+          {reason}
+        </p>
+      ) : null}
 
       {skill && row.source.kind === 'held' ? (
         <div className="held-persona-row">
