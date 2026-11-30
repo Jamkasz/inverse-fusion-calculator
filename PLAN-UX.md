@@ -10,14 +10,14 @@
 
 **Spec:** this document. It comes from a UX review of the deployed app (2026-11-29) merged with the product owner's own list.
 
-**Task map (13 vertical slices):**
+**Task map (13 numbered slices plus Task 28b):**
 
 | Phase | Tasks (each one ends with a working, deployed app) |
 |---|---|
 | 6 — Settings and finding a persona | 20 Settings out of the way · 21 Forgiving persona search · 22 Persona browser |
 | 7 — Skill and trait library | 23 Skill library · 24 Trait library |
 | 8 — The persona card | 25 Resistances of the target · 26 Resistances of the build |
-| 9 — Building and reading the plan | 27 Compact moveset · 28 Solve without scrolling · 29 A plan you can follow |
+| 9 — Building and reading the plan | 27 Compact moveset · 28 Solve without scrolling · 28b Form breathing room · 29 A plan you can follow |
 | 10 — Identity and reach | 30 Visual identity · 31 Phone layout · 32 Copy link and link previews |
 
 ---
@@ -334,6 +334,24 @@ Rules for every task:
 - A timeout or error is shown in the bar and in the plan area, as today.
 
 **Tests (hook, mocked worker and fake timers):** a build change keeps the previous plans and sets `stale`; a target change clears them; a valid edit triggers exactly one solve after 400 ms and two quick edits trigger one; an invalid build triggers none; cancel returns to idle without clearing plans; a restored shared link solves once. **Tests (UI):** the bar shows the count and the right status in each state; the button's name is Solve when idle and Cancel when running; the stale plan area has `aria-busy="true"`.
+
+### - [x] Task 28b: Give the form room to breathe
+
+**Visible result:** each skill reads as two tidy lines — origin, name, Browse and remove on the first; level, element, cost and source on the second — with no clipped names or two-line buttons. The trait field and its Browse button sit together, the solve bar reads as a raised toolbar instead of cutting through the form, and the form has consistent breathing room at 1024px and wider.
+
+**Why:** Task 27's one-line row cannot fit the origin badge, picker, Browse, level, element, cost, source select and remove at 46rem. The `flex-wrap: nowrap` breakpoint collapsed the picker — a jsdom-invisible defect found in real 1280/1024 screenshots. Tasks 29–31 change the plan area, the colours and the phone layout; none of them fixes this row.
+
+**Files:** modify `src/ui/SkillRow.tsx`, `src/index.css`, `tests/ui/BuildForm.test.tsx` (and `tests/ui/TraitPicker.test.tsx` only if a visible-text assertion changes).
+
+**Behaviour:**
+- **Skill row** is a two-line block. `.skill-heading-main` holds the origin badge, the skill `Picker`, the Browse button and the remove button; `.skill-heading-meta` holds the learn-level, element and cost chips and the source select. The picker container is capped at the input's 24rem max and never shrinks below a usable width; its label never splits. Browse's visible text is `Browse` with the accessible name `Browse skills`; remove is pushed to the far right; an empty row renders only the main line.
+- Remove the `@media (min-width: 46rem) { .skill-heading { flex-wrap: nowrap } }` rule (and its base flex rule) — the row must never force every control onto one line.
+- **Trait row:** the picker container is capped at its input's 24rem max so `Browse traits` sits beside the field instead of at the far edge. No wording change.
+- **Solve bar:** an opaque surface distinct from the page in both colour schemes (top border plus shadow); content can scroll clear of it. No identity colours.
+- **Rhythm:** slightly larger skill-list gap and row padding; no section-hierarchy changes.
+- Keep every existing test id (`skill-row`, `origin-badge`, `skill-level`, `skill-element`, `skill-cost`, `skill-source`) and every accessible name except the shortened visible Browse text. No behaviour, validation, engine or data change.
+
+**Tests:** every existing `BuildForm` and `TraitPicker` test passes (rewrite only a query that asserts the Browse button's visible *text*, never its behaviour); the Browse button exposes the name `Browse skills` and still opens the library and fills the row; element, cost and source controls stay inside the row after the restructure. jsdom cannot prove layout, so the task report includes a manual check: local preview at 1280×900 and 1024×768 with the Kohryu build — no clipped skill name, no two-line Browse, trait field and Browse adjacent, bar reads as a separate surface. Phone layout stays Task 31.
 
 ### - [ ] Task 29: A plan you can follow next to the console
 

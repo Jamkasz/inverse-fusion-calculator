@@ -191,95 +191,102 @@ export default function SkillRow({
       data-testid="skill-row"
     >
       <div className="skill-heading">
-        {row.skill !== '' ? (
-          <span
-            className={`skill-origin skill-origin-${row.source.kind}`}
-            data-testid="origin-badge"
-          >
-            {ORIGIN_LABELS[row.source.kind]}
-          </span>
-        ) : null}
-        <Picker
-          label={`Skill ${position}`}
-          items={skillItems}
-          value={row.skill}
-          onChange={(text) => onSkillChange(row.id, text)}
-          onPick={(name) => onSkillChange(row.id, name)}
-          placeholder="Skill name"
-          emptyText="No such skill"
-        />
-        <button
-          type="button"
-          className="picker-browse"
-          onClick={() => setSkillLibraryOpen(true)}
-        >
-          Browse skills
-        </button>
-        {learnLevel !== null ? (
-          <span className="skill-level" data-testid="skill-level">
-            {learnLevel === 0 ? 'base' : `Lv ${learnLevel}`}
-          </span>
-        ) : null}
-        {skill ? (
-          <>
-            <span className="skill-element" data-testid="skill-element">
-              {skill.element}
+        <div className="skill-heading-main">
+          {row.skill !== '' ? (
+            <span
+              className={`skill-origin skill-origin-${row.source.kind}`}
+              data-testid="origin-badge"
+            >
+              {ORIGIN_LABELS[row.source.kind]}
             </span>
-            {skill.element !== 'passive' ? (
-              <span className="skill-cost" data-testid="skill-cost">
-                {formatCost(skill)}
+          ) : null}
+          <Picker
+            label={`Skill ${position}`}
+            items={skillItems}
+            value={row.skill}
+            onChange={(text) => onSkillChange(row.id, text)}
+            onPick={(name) => onSkillChange(row.id, name)}
+            placeholder="Skill name"
+            emptyText="No such skill"
+          />
+          <button
+            type="button"
+            className="picker-browse"
+            aria-label="Browse skills"
+            onClick={() => setSkillLibraryOpen(true)}
+          >
+            Browse
+          </button>
+          <button
+            type="button"
+            className="skill-remove"
+            aria-label={
+              row.skill === '' ? 'Remove skill' : `Remove ${row.skill}`
+            }
+            onClick={() => onRemove(row.id)}
+          >
+            ×
+          </button>
+        </div>
+        {row.skill !== '' ? (
+          <div className="skill-heading-meta">
+            {learnLevel !== null ? (
+              <span className="skill-level" data-testid="skill-level">
+                {learnLevel === 0 ? 'base' : `Lv ${learnLevel}`}
               </span>
             ) : null}
-          </>
-        ) : null}
-        {row.skill !== '' ? (
-          <select
-            className="skill-source"
-            aria-label={`Source for ${row.skill}`}
-            data-testid="skill-source"
-            value={encodeSource(row.source)}
-            onChange={(event) =>
-              onSourceChange(row.id, decodeSource(event.target.value))
-            }
-          >
-            {nonPersonaOptions.length > 0 ? (
-              <optgroup label="This persona">
-                {nonPersonaOptions.map((source) => (
-                  <option
-                    key={encodeSource(source)}
-                    value={encodeSource(source)}
-                  >
-                    {optionLabel(source)}
-                  </option>
-                ))}
-              </optgroup>
+            {skill ? (
+              <>
+                <span className="skill-element" data-testid="skill-element">
+                  {skill.element}
+                </span>
+                {skill.element !== 'passive' ? (
+                  <span className="skill-cost" data-testid="skill-cost">
+                    {formatCost(skill)}
+                  </span>
+                ) : null}
+              </>
             ) : null}
-            {orderedPersonaOptions.length > 0 ? (
-              <optgroup label="Inherit from">
-                {orderedPersonaOptions.map((source) => (
-                  <option
-                    key={encodeSource(source)}
-                    value={encodeSource(source)}
-                    disabled={reachDistance(source.persona) === undefined}
-                  >
-                    {optionLabel(source)}
-                  </option>
-                ))}
+            <select
+              className="skill-source"
+              aria-label={`Source for ${row.skill}`}
+              data-testid="skill-source"
+              value={encodeSource(row.source)}
+              onChange={(event) =>
+                onSourceChange(row.id, decodeSource(event.target.value))
+              }
+            >
+              {nonPersonaOptions.length > 0 ? (
+                <optgroup label="This persona">
+                  {nonPersonaOptions.map((source) => (
+                    <option
+                      key={encodeSource(source)}
+                      value={encodeSource(source)}
+                    >
+                      {optionLabel(source)}
+                    </option>
+                  ))}
+                </optgroup>
+              ) : null}
+              {orderedPersonaOptions.length > 0 ? (
+                <optgroup label="Inherit from">
+                  {orderedPersonaOptions.map((source) => (
+                    <option
+                      key={encodeSource(source)}
+                      value={encodeSource(source)}
+                      disabled={reachDistance(source.persona) === undefined}
+                    >
+                      {optionLabel(source)}
+                    </option>
+                  ))}
+                </optgroup>
+              ) : null}
+              <optgroup label="Already owned">
+                <option value="held">{HELD_OPTION_LABEL}</option>
               </optgroup>
-            ) : null}
-            <optgroup label="Already owned">
-              <option value="held">{HELD_OPTION_LABEL}</option>
-            </optgroup>
-          </select>
+            </select>
+          </div>
         ) : null}
-        <button
-          type="button"
-          className="skill-remove"
-          aria-label={`Remove ${row.skill}`}
-          onClick={() => onRemove(row.id)}
-        >
-          ×
-        </button>
       </div>
 
       {skill ? <p className="skill-effect">{skill.effect}</p> : null}

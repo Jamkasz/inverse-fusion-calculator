@@ -827,6 +827,97 @@ describe('BuildForm', () => {
     expect(remove).toHaveTextContent('×')
   })
 
+  it('lays the skill row out as a main line and a meta line', () => {
+    render(<App />)
+    choosePersona('Agathion')
+
+    const row = rows()[0]
+    const main = row.querySelector('.skill-heading-main')
+    const meta = row.querySelector('.skill-heading-meta')
+    expect(main).not.toBeNull()
+    expect(meta).not.toBeNull()
+
+    // Origin badge, picker, Browse and remove share the main line.
+    expect(
+      within(main as HTMLElement).getByTestId('origin-badge'),
+    ).toHaveTextContent('Innate')
+    expect(
+      within(main as HTMLElement).getByLabelText('Skill 1'),
+    ).toBeInTheDocument()
+    expect(
+      within(main as HTMLElement).getByRole('button', {
+        name: 'Browse skills',
+      }),
+    ).toBeInTheDocument()
+    expect(
+      within(main as HTMLElement).getByRole('button', { name: 'Remove Dia' }),
+    ).toBeInTheDocument()
+
+    // Level, element, cost and source stay inside the same row, on the meta line.
+    expect(
+      within(meta as HTMLElement).getByTestId('skill-level'),
+    ).toHaveTextContent('base')
+    expect(
+      within(meta as HTMLElement).getByTestId('skill-element'),
+    ).toHaveTextContent(skillOf('Dia').element)
+    expect(
+      within(meta as HTMLElement).getByTestId('skill-cost'),
+    ).toBeInTheDocument()
+    expect(
+      within(meta as HTMLElement).getByTestId('skill-source'),
+    ).toHaveValue('innate')
+  })
+
+  it('renders only the main line for an empty skill row', () => {
+    const agathion = data.personas.find((persona) => persona.name === 'Agathion')
+    if (!agathion) throw new Error('Missing Agathion')
+
+    render(
+      <SkillRow
+        position={1}
+        row={{ id: 1, skill: '', source: { kind: 'innate' } }}
+        persona={agathion}
+        data={data}
+        otherSkills={[]}
+        errors={[]}
+        reachFor={() => new Map()}
+        onSkillChange={vi.fn()}
+        onSourceChange={vi.fn()}
+        onRemove={vi.fn()}
+      />,
+    )
+
+    const row = screen.getByTestId('skill-row')
+    expect(row.querySelector('.skill-heading-main')).not.toBeNull()
+    expect(row.querySelector('.skill-heading-meta')).toBeNull()
+    expect(within(row).queryByTestId('origin-badge')).not.toBeInTheDocument()
+    expect(within(row).queryByTestId('skill-source')).not.toBeInTheDocument()
+  })
+
+  it('exposes Browse as a native keyboard button that still fills the row', () => {
+    render(<App />)
+    choosePersona('Agathion')
+
+    const row = rows()[0]
+    const browse = within(row).getByRole('button', { name: 'Browse skills' })
+    expect(browse.textContent?.trim()).toBe('Browse')
+    expect(browse.tagName).toBe('BUTTON')
+    expect(browse).toHaveAttribute('type', 'button')
+
+    browse.focus()
+    expect(browse).toHaveFocus()
+    fireEvent.click(browse)
+
+    expect(screen.getByTestId('library')).toHaveAttribute('open')
+    const libraryRow = screen
+      .getAllByTestId('skill-library-row')
+      .find((entry) => entry.getAttribute('data-name') === 'Arms Master')
+    if (!libraryRow) throw new Error('Missing Arms Master in the skill library')
+    fireEvent.click(libraryRow)
+
+    expect(screen.getByLabelText('Skill 1')).toHaveValue('Arms Master')
+  })
+
   it('moves the inherited counter into the moveset heading with assistive text', () => {
     render(<App />)
     choosePersona('Agathion')

@@ -288,6 +288,7 @@ body {
   border: 1px solid rgba(128, 128, 128, 0.55);
   border-radius: 0.4rem;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .picker-browse:focus-visible {
@@ -399,39 +400,55 @@ body {
 
 .skill-list {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.8rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .skill-row {
-  padding: 0.7rem 0.85rem;
+  padding: 0.85rem 0.95rem;
   border: 1px solid rgba(128, 128, 128, 0.3);
   border-radius: 0.5rem;
 }
 
 .skill-heading {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.skill-heading-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.4rem 0.5rem;
+}
+
+.skill-heading-main .picker {
+  flex: 1 1 14rem;
+  max-width: 24rem;
+  min-width: min(14rem, 100%);
+}
+
+.skill-heading-main .picker label {
+  white-space: nowrap;
+}
+
+.skill-heading-main .skill-remove {
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.skill-heading-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem 0.5rem;
 }
 
-@media (min-width: 46rem) {
-  .skill-heading {
-    flex-wrap: nowrap;
-  }
-}
-
-.skill-heading .picker {
-  flex: 1 1 12rem;
-  min-width: 0;
-}
-
-.skill-heading .skill-source,
-.skill-heading .skill-remove {
-  flex: 0 0 auto;
+.skill-heading-meta .skill-source {
+  margin-left: auto;
+  max-width: 100%;
 }
 
 .skill-origin {
@@ -439,10 +456,6 @@ body {
   font-size: 0.75rem;
   border-radius: 999px;
   background-color: rgba(128, 128, 128, 0.18);
-}
-
-.skill-name {
-  font-weight: 600;
 }
 
 .skill-level,
@@ -478,8 +491,9 @@ body {
 }
 
 .trait-picker-row .picker {
-  flex: 1 1 20rem;
-  min-width: 0;
+  flex: 0 1 24rem;
+  max-width: 24rem;
+  min-width: min(14rem, 100%);
 }
 
 .trait-source {
@@ -931,7 +945,8 @@ body {
   margin: 1.25rem -1.25rem -2rem;
   padding: 0.75rem 1.25rem;
   border-top: 1px solid rgba(128, 128, 128, 0.35);
-  background-color: #f7f5f0;
+  background-color: #ffffff;
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.12);
 }
 
 .solve-bar-inherited {
@@ -947,7 +962,8 @@ body {
 
 @media (prefers-color-scheme: dark) {
   .solve-bar {
-    background-color: #16161a;
+    background-color: #1f1f26;
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.4);
   }
 }
 
