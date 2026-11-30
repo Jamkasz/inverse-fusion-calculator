@@ -182,6 +182,7 @@ describe('useSolver', () => {
     expect(result.current.status).toBe('idle')
     expect(result.current.plans).toEqual([])
     expect(result.current.failure).toBeUndefined()
+    expect(result.current.resultBuild).toBeNull()
 
     act(() => result.current.solve())
 
@@ -199,6 +200,7 @@ describe('useSolver', () => {
     expect(result.current.status).toBe('done')
     expect(result.current.plans).toEqual(plans)
     expect(result.current.failure).toBeUndefined()
+    expect(result.current.resultBuild).toBe(build)
     expect(worker.terminate).toHaveBeenCalled()
   })
 
@@ -227,31 +229,45 @@ describe('useSolver', () => {
     expect(worker.terminate).toHaveBeenCalled()
   })
 
-  it('cancel terminates the worker and clears plans', () => {
+  it('cancel terminates the worker, returns to idle and keeps plans and failure', () => {
     const build = hookBuild()
     const { result } = renderHook(() => useSolver(build, DEFAULT_SETTINGS))
 
     act(() => result.current.solve())
     const worker = latestWorker()
-    const request = worker.latestRequest()
-    act(() => worker.emitMessage({ id: request.id, plans }))
+    const failure = { code: 'X', message: 'Kept after cancel' }
+    act(() =>
+      worker.emitMessage({ id: worker.latestRequest().id, plans, failure }),
+    )
+    expect(result.current.status).toBe('done')
     expect(result.current.plans).toEqual(plans)
+    expect(result.current.failure).toEqual(failure)
 
-    // Starting again keeps the previous plans visible while running.
+    // Cancel after completion keeps both the plans and the failure.
+    act(() => result.current.cancel())
+
+    expect(result.current.status).toBe('idle')
+    expect(result.current.plans).toEqual(plans)
+    expect(result.current.failure).toEqual(failure)
+
+    // Starting again clears the failure but keeps the previous plans visible
+    // while running; cancelling that run terminates it and keeps the plans.
     act(() => result.current.solve())
     expect(result.current.status).toBe('running')
     expect(result.current.plans).toEqual(plans)
+    expect(result.current.failure).toBeUndefined()
     const running = latestWorker()
 
     act(() => result.current.cancel())
 
     expect(result.current.status).toBe('idle')
-    expect(result.current.plans).toEqual([])
+    expect(result.current.plans).toEqual(plans)
     expect(result.current.failure).toBeUndefined()
     expect(running.terminate).toHaveBeenCalled()
   })
 
-  it('a build change while running terminates the worker and resets to idle', () => {
+  it('a same-target build change keeps the plans, sets stale and terminates the worker', () => {
+    vi.useFakeTimers()
     const build = hookBuild()
     const { result, rerender } = renderHook(
       ({ value }: { value: Build }) => useSolver(value, DEFAULT_SETTINGS),
@@ -259,14 +275,282 @@ describe('useSolver', () => {
     )
 
     act(() => result.current.solve())
+    const first = latestWorker()
+    act(() =>
+      first.emitMessage({ id: first.latestRequest().id, plans }),
+    )
+    expect(result.current.plans).toEqual(plans)
+    expect(result.current.stale).toBe(false)
+
+    act(() => result.current.solve())
     expect(result.current.status).toBe('running')
-    const worker = latestWorker()
+    const running = latestWorker()
 
     rerender({ value: { ...build, skills: [] } })
 
     expect(result.current.status).toBe('idle')
+    expect(result.current.plans).toEqual(plans)
+    expect(result.current.stale).toBe(true)
+    expect(running.terminate).toHaveBeenCalled()
+  })
+
+  it('keeps plans and failure across a same-target build change and marks them stale', () => {
+    vi.useFakeTimers()
+    const build = hookBuild()
+    const { result, rerender } = renderHook(
+      ({ value }: { value: Build }) => useSolver(value, DEFAULT_SETTINGS),
+      { initialProps: { value: build } },
+    )
+
+    act(() => result.current.solve())
+    const worker = latestWorker()
+    const failure = { code: 'X', message: 'No plan reason' }
+    act(() =>
+      worker.emitMessage({ id: worker.latestRequest().id, plans, failure }),
+    )
+    expect(result.current.stale).toBe(false)
+
+    rerender({ value: { ...build, skills: [] } })
+
+    expect(result.current.status).toBe('idle')
+    expect(result.current.plans).toEqual(plans)
+    expect(result.current.failure).toEqual(failure)
+    expect(result.current.stale).toBe(true)
+  })
+
+  it('keeps resultBuild on a same-target edit and replaces it with the next result', () => {
+    vi.useFakeTimers()
+    const build = hookBuild()
+    const edited: Build = { ...build, skills: [] }
+    const { result, rerender } = renderHook(
+      ({ value }: { value: Build }) => useSolver(value, DEFAULT_SETTINGS),
+      { initialProps: { value: build } },
+    )
+
+    expect(result.current.resultBuild).toBeNull()
+
+    act(() => result.current.solve())
+    const first = latestWorker()
+    act(() =>
+      first.emitMessage({ id: first.latestRequest().id, plans }),
+    )
+    expect(result.current.resultBuild).toBe(build)
+
+    rerender({ value: edited })
+
+    // The old plan is still on screen, so its producing build must stay too.
+    expect(result.current.resultBuild).toBe(build)
+    expect(result.current.stale).toBe(true)
+
+    act(() => vi.advanceTimersByTime(400))
+    expect(MockWorker.instances).toHaveLength(2)
+    const second = latestWorker()
+    act(() =>
+      second.emitMessage({ id: second.latestRequest().id, plans }),
+    )
+
+    expect(result.current.resultBuild).toBe(edited)
+    expect(result.current.stale).toBe(false)
+  })
+
+  it('a target change clears plans and failure and resets stale', () => {
+    vi.useFakeTimers()
+    const build = hookBuild()
+    const { result, rerender } = renderHook(
+      ({ value }: { value: Build }) => useSolver(value, DEFAULT_SETTINGS),
+      { initialProps: { value: build } },
+    )
+
+    act(() => result.current.solve())
+    const worker = latestWorker()
+    const failure = { code: 'X', message: 'No plan reason' }
+    act(() =>
+      worker.emitMessage({ id: worker.latestRequest().id, plans, failure }),
+    )
+    expect(result.current.stale).toBe(false)
+
+    rerender({ value: { ...build, target: 'Pixie' } })
+
+    expect(result.current.status).toBe('idle')
     expect(result.current.plans).toEqual([])
-    expect(worker.terminate).toHaveBeenCalled()
+    expect(result.current.failure).toBeUndefined()
+    expect(result.current.resultBuild).toBeNull()
+    expect(result.current.stale).toBe(false)
+  })
+
+  it('a transition to a null build remembers the target for the next clear', () => {
+    vi.useFakeTimers()
+    const build = hookBuild()
+    const { result, rerender } = renderHook(
+      ({ value }: { value: Build | null }) =>
+        useSolver(value, DEFAULT_SETTINGS),
+      { initialProps: { value: build as Build | null } },
+    )
+
+    act(() => result.current.solve())
+    const worker = latestWorker()
+    act(() =>
+      worker.emitMessage({ id: worker.latestRequest().id, plans }),
+    )
+
+    // Going null must not forget which target the visible plan belongs to.
+    rerender({ value: null })
+    expect(result.current.plans).toEqual(plans)
+
+    // The same target is still the remembered one, so nothing is cleared.
+    rerender({ value: { ...build } })
+    expect(result.current.plans).toEqual(plans)
+
+    // A different target now discards the remembered plan.
+    rerender({ value: { ...build, target: 'Pixie' } })
+    expect(result.current.plans).toEqual([])
+    expect(result.current.stale).toBe(false)
+  })
+
+  it('runs exactly one solve 400 ms after a valid edit', () => {
+    vi.useFakeTimers()
+    const build = hookBuild()
+    const { rerender } = renderHook(
+      ({ value, canSolve }: { value: Build; canSolve: boolean }) =>
+        useSolver(value, DEFAULT_SETTINGS, canSolve),
+      { initialProps: { value: build, canSolve: false } },
+    )
+
+    expect(MockWorker.instances).toHaveLength(0)
+
+    // The build becomes valid: only now may the auto-solve be scheduled.
+    rerender({ value: build, canSolve: true })
+
+    act(() => vi.advanceTimersByTime(399))
+    expect(MockWorker.instances).toHaveLength(0)
+
+    act(() => vi.advanceTimersByTime(1))
+    expect(MockWorker.instances).toHaveLength(1)
+  })
+
+  it('auto-solves a valid build on mount exactly once', () => {
+    vi.useFakeTimers()
+    const build = hookBuild()
+    renderHook(() => useSolver(build, DEFAULT_SETTINGS))
+
+    expect(MockWorker.instances).toHaveLength(0)
+
+    act(() => vi.advanceTimersByTime(400))
+    expect(MockWorker.instances).toHaveLength(1)
+
+    // Nothing schedules a second run while the first is still in flight.
+    act(() => vi.advanceTimersByTime(400))
+    expect(MockWorker.instances).toHaveLength(1)
+  })
+
+  it('coalesces two quick edits into one solve', () => {
+    vi.useFakeTimers()
+    const build = hookBuild()
+    const { rerender } = renderHook(
+      ({ value, canSolve }: { value: Build; canSolve: boolean }) =>
+        useSolver(value, DEFAULT_SETTINGS, canSolve),
+      { initialProps: { value: build, canSolve: false } },
+    )
+
+    rerender({ value: { ...build, skills: [] }, canSolve: true })
+    act(() => vi.advanceTimersByTime(200))
+    expect(MockWorker.instances).toHaveLength(0)
+
+    rerender({
+      value: { ...build, skills: build.skills },
+      canSolve: true,
+    })
+
+    act(() => vi.advanceTimersByTime(399))
+    expect(MockWorker.instances).toHaveLength(0)
+
+    act(() => vi.advanceTimersByTime(1))
+    expect(MockWorker.instances).toHaveLength(1)
+  })
+
+  it('never auto-solves while canSolve is false', () => {
+    vi.useFakeTimers()
+    const build = hookBuild()
+    renderHook(
+      ({ value, canSolve }: { value: Build; canSolve: boolean }) =>
+        useSolver(value, DEFAULT_SETTINGS, canSolve),
+      { initialProps: { value: build, canSolve: false } },
+    )
+
+    act(() => vi.advanceTimersByTime(5_000))
+
+    expect(MockWorker.instances).toHaveLength(0)
+  })
+
+  it('keeps plans across a settings change and marks them stale', () => {
+    vi.useFakeTimers()
+    const build = hookBuild()
+    const { result, rerender } = renderHook(
+      ({ value, settings: next }: { value: Build; settings: Settings }) =>
+        useSolver(value, next),
+      { initialProps: { value: build, settings: DEFAULT_SETTINGS } },
+    )
+
+    act(() => result.current.solve())
+    const worker = latestWorker()
+    act(() =>
+      worker.emitMessage({ id: worker.latestRequest().id, plans }),
+    )
+    expect(result.current.stale).toBe(false)
+
+    rerender({ value: build, settings: { ...DEFAULT_SETTINGS } })
+
+    expect(result.current.status).toBe('idle')
+    expect(result.current.plans).toEqual(plans)
+    expect(result.current.stale).toBe(true)
+  })
+
+  it('cancel after a completed solve returns to idle and keeps the plans', () => {
+    const build = hookBuild()
+    const { result } = renderHook(() => useSolver(build, DEFAULT_SETTINGS))
+
+    act(() => result.current.solve())
+    const worker = latestWorker()
+    act(() =>
+      worker.emitMessage({ id: worker.latestRequest().id, plans }),
+    )
+    expect(result.current.status).toBe('done')
+
+    act(() => result.current.cancel())
+
+    expect(result.current.status).toBe('idle')
+    expect(result.current.plans).toEqual(plans)
+    expect(result.current.stale).toBe(false)
+  })
+
+  it('a completed auto-solve clears stale again', () => {
+    vi.useFakeTimers()
+    const build = hookBuild()
+    const { result, rerender } = renderHook(
+      ({ value }: { value: Build }) => useSolver(value, DEFAULT_SETTINGS),
+      { initialProps: { value: build } },
+    )
+
+    // The valid build on mount schedules one automatic run.
+    act(() => vi.advanceTimersByTime(400))
+    const first = latestWorker()
+    act(() =>
+      first.emitMessage({ id: first.latestRequest().id, plans }),
+    )
+    expect(result.current.stale).toBe(false)
+
+    rerender({ value: { ...build, skills: [] } })
+    expect(result.current.stale).toBe(true)
+
+    act(() => vi.advanceTimersByTime(400))
+    expect(MockWorker.instances).toHaveLength(2)
+    const second = latestWorker()
+    act(() =>
+      second.emitMessage({ id: second.latestRequest().id, plans }),
+    )
+
+    expect(result.current.status).toBe('done')
+    expect(result.current.stale).toBe(false)
   })
 
   it('produces a TIMEOUT failure after 20 seconds', () => {
@@ -288,6 +572,7 @@ describe('useSolver', () => {
       'Solving timed out after 20 seconds.',
     )
     expect(result.current.plans).toEqual([])
+    expect(result.current.resultBuild).toBe(build)
     expect(worker.terminate).toHaveBeenCalled()
   })
 
@@ -312,6 +597,7 @@ describe('useSolver', () => {
       message: 'Worker exploded',
     })
     expect(result.current.plans).toEqual([])
+    expect(result.current.resultBuild).toBe(build)
     expect(worker.terminate).toHaveBeenCalled()
   })
 

@@ -54,9 +54,11 @@ export default function PlanList({
 
   if (shown.length === 0) {
     return (
-      <p className="plan-failure" data-testid="plan-failure">
-        {failure?.message ?? `No plan found within ${maxDepth} fusions`}
-      </p>
+      <div className="plan-list" aria-busy={busy} data-testid="plan-list">
+        <p className="plan-failure" data-testid="plan-failure">
+          {failure?.message ?? `No plan found within ${maxDepth} fusions`}
+        </p>
+      </div>
     )
   }
 
@@ -93,7 +95,7 @@ export default function PlanList({
   }
 
   return (
-    <div className="plan-list" aria-busy={busy}>
+    <div className="plan-list" aria-busy={busy} data-testid="plan-list">
       <div className="plan-tabs" role="tablist" aria-label="Fusion plans">
         {shown.map((plan, index) => (
           <button

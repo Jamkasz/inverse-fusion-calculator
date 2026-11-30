@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { loadGameData } from '../data/load'
 import type { Persona } from '../data/types'
 import type { Build } from '../engine/build'
-import { validateBuild } from '../engine/build'
+import { inheritedCapacity, validateBuild } from '../engine/build'
 import { createFusion } from '../engine/fusion'
 import { buildRecipeIndex } from '../engine/recipes'
 import type { Settings } from '../settings'
@@ -13,6 +13,7 @@ import PlanList from './PlanList'
 import RecipeList from './RecipeList'
 import FusionCheck from './FusionCheck'
 import SettingsPanel from './Settings'
+import SolveBar from './SolveBar'
 import { useSettings } from './useSettings'
 import { useSolver } from './useSolver'
 import { decodeState, encodeState } from './urlState'
@@ -66,14 +67,33 @@ export default function App() {
       : null
   })
 
-  const { status, plans, failure, solve, cancel } = useSolver(build, settings)
-
   const recipeIndex = useMemo(() => {
     const fusion = createFusion(gameData, {
       allowRare: settings.allowRare,
     })
     return buildRecipeIndex(gameData, fusion, settings.playerLevel)
   }, [gameData, settings.allowRare, settings.playerLevel])
+
+  const validationErrors =
+    build === null ? [] : validateBuild(gameData, recipeIndex, build)
+
+  const invalid = build !== null && validationErrors.length > 0
+
+  // Auto-solve only once the current build is valid; the hook debounces it.
+  const { status, plans, failure, stale, resultBuild, solve, cancel } =
+    useSolver(build, settings, build !== null && !invalid)
+
+  // The bar repeats BuildForm's visible inherited count and the capacity for
+  // this target, so the visitor can see both without scrolling back up.
+  const inheritedCount =
+    build === null
+      ? 0
+      : build.skills.filter(
+          (row) =>
+            row.source.kind === 'persona' || row.source.kind === 'held',
+        ).length
+  const capacity =
+    build === null ? 0 : inheritedCapacity(gameData, recipeIndex, build.target)
 
   // Keep the selected target coherent when DLC data changes: drop it (and the
   // build) when it no longer exists, otherwise refresh the Persona object.
@@ -104,33 +124,12 @@ export default function App() {
     setBuild(null)
   }, [])
 
-  const validationErrors =
-    build === null ? [] : validateBuild(gameData, recipeIndex, build)
-
   // Pass the shared build to the form only while the current build is still the
   // restored URL object, so later edits and target changes never re-restore it.
   const initialBuildForForm =
     initialUrlState !== null && build === initialUrlState.build
       ? initialUrlState.build
       : null
-
-  // BuildForm reports its restored build on mount, replacing the URL object
-  // with an equal one. Auto-solve exactly once on that build when it validates;
-  // if the restored build is invalid, later user edits do not auto-solve.
-  const autoSolvedRef = useRef(false)
-  const pendingRestore =
-    initialUrlState !== null &&
-    build !== null &&
-    build !== initialUrlState.build &&
-    build.target === initialUrlState.build.target
-
-  useEffect(() => {
-    if (autoSolvedRef.current) return
-    if (!pendingRestore) return
-    autoSolvedRef.current = true
-    if (validationErrors.length > 0) return
-    solve()
-  }, [pendingRestore, validationErrors, solve])
 
   // The address bar always reflects the current build and settings. With no
   // build/selection the hash is cleared.
@@ -200,48 +199,22 @@ export default function App() {
             initialBuild={initialBuildForForm}
           />
           <section className="solve-panel">
-            <button
-              type="button"
-              className="solve-button"
-              onClick={solve}
-              disabled={
-                build === null ||
-                validationErrors.length > 0 ||
-                status === 'running'
-              }
-            >
-              Solve
-            </button>
-            {status === 'running' ? (
-              <p className="solve-status" data-testid="solve-status">
-                Solving…
-              </p>
-            ) : null}
-            {status === 'running' ? (
-              <button
-                type="button"
-                className="solve-cancel"
-                onClick={cancel}
-              >
-                Cancel
-              </button>
-            ) : null}
             {status === 'error' && failure ? (
-              <p
-                className="solve-error"
-                role="alert"
-                data-testid="solve-failure"
-              >
+              <p className="solve-error" data-testid="solve-failure">
                 {failure.message}
               </p>
             ) : null}
             {build !== null &&
-            (plans.length > 0 || status === 'done') ? (
+            (plans.length > 0 ||
+              (failure !== undefined && status !== 'error') ||
+              status === 'done') ? (
               <PlanList
                 plans={plans}
                 data={gameData}
-                build={build}
-                busy={status === 'running'}
+                // Stale plans must keep the build that produced them so their
+                // steps do not change until the new result replaces them.
+                build={resultBuild ?? build}
+                busy={status === 'running' || stale}
                 failure={failure}
                 maxDepth={settings.maxDepth}
               />
@@ -280,6 +253,21 @@ export default function App() {
           .
         </p>
       </footer>
+
+      {selectedPersona ? (
+        <SolveBar
+          inheritedCount={inheritedCount}
+          capacity={capacity}
+          status={status}
+          stale={stale}
+          planCount={plans.length}
+          failure={failure}
+          invalid={invalid}
+          disabled={build === null || invalid}
+          onSolve={solve}
+          onCancel={cancel}
+        />
+      ) : null}
     </main>
   )
 }

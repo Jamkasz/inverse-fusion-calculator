@@ -266,7 +266,7 @@ describe('urlState', () => {
     })
   })
 
-  it('auto-solves only once for a restored URL build', async () => {
+  it('auto-solves a restored URL build and re-solves after an edit', async () => {
     const build: Build = {
       target: 'Agathion',
       skills: [{ name: 'Patra', source: { kind: 'persona', persona: 'Pixie' } }],
@@ -276,17 +276,74 @@ describe('urlState', () => {
 
     render(createElement(App))
     expect(await screen.findByTestId('plan-tree')).toBeInTheDocument()
+    expect(screen.getByTestId('plan-inherit')).toHaveTextContent(
+      'Inherit: Patra from Pixie',
+    )
 
-    // A later edit clears the restored plan; auto-solve must not fire again.
+    // Edit the skill and its source to an equally valid build. The old plan
+    // stays on screen, dimmed, until the debounced solve replaces it.
     fireEvent.change(screen.getAllByLabelText(/^Skill \d+$/)[0], {
       target: { value: 'Zio' },
     })
+    fireEvent.change(screen.getByLabelText('Source for Zio'), {
+      target: { value: 'persona:Pixie' },
+    })
+
+    // Immediately after the edit, before the 400 ms debounce fires.
+    expect(screen.getByTestId('plan-list')).toHaveAttribute(
+      'aria-busy',
+      'true',
+    )
 
     await waitFor(() => {
-      expect(screen.queryByTestId('plan-tree')).not.toBeInTheDocument()
+      expect(screen.getByTestId('plan-list')).toHaveAttribute(
+        'aria-busy',
+        'false',
+      )
     })
-    // Give any stray effect a chance to run before the final assertion.
-    await new Promise((resolve) => setTimeout(resolve, 0))
-    expect(screen.queryByTestId('plan-tree')).not.toBeInTheDocument()
+    expect(screen.getByTestId('plan-inherit')).toHaveTextContent(
+      'Inherit: Zio from Pixie',
+    )
+  })
+
+  it('keeps the stale steps of the build that produced the plan during an edit', async () => {
+    const build: Build = {
+      target: 'Agathion',
+      skills: [{ name: 'Zio', source: { kind: 'innate' } }],
+      trait: null,
+    }
+    setHashValue(encodeState(build, DEFAULT_SETTINGS))
+
+    render(createElement(App))
+    expect(await screen.findByTestId('plan-tree')).toBeInTheDocument()
+
+    const levelStep = () =>
+      screen
+        .queryAllByTestId('plan-step')
+        .find((step) => step.getAttribute('data-kind') === 'level')
+    expect(levelStep()).toBeDefined()
+    expect(levelStep()).toHaveTextContent(
+      'Level Agathion to Lv 7 to learn Zio.',
+    )
+
+    // Removing the only skill would drop this step from the new build. The
+    // old plan must keep the steps of the build that produced it until the
+    // debounced solve replaces it.
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Zio' }))
+
+    expect(screen.getByTestId('plan-list')).toHaveAttribute(
+      'aria-busy',
+      'true',
+    )
+    expect(levelStep()).toBeDefined()
+    expect(levelStep()).toHaveTextContent('Zio')
+
+    await waitFor(() => {
+      expect(screen.getByTestId('plan-list')).toHaveAttribute(
+        'aria-busy',
+        'false',
+      )
+    })
+    expect(levelStep()).toBeUndefined()
   })
 })

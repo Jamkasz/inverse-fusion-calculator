@@ -320,7 +320,7 @@ Rules for every task:
 
 **Tests:** every existing `BuildForm` behaviour test passes; a row whose source is a persona has the `Inherited` badge and one set to card has `Card`; a passive row renders no cost chip; a `no route` option is disabled and reachable ones are not; the option groups have the three labels; Reset restores the Agathion prefill after an edit and is a no-op without a prompt when nothing changed; the counter still reads `Inherited: 1 of C` to assistive technology.
 
-### - [ ] Task 28: Solve without scrolling or re-pressing
+### - [x] Task 28: Solve without scrolling or re-pressing
 
 **Visible result:** a bar that stays at the bottom of the window shows the inherited count, the solve status and the Solve/Cancel button. After an edit the plan refreshes by itself; the old plan stays visible, dimmed and labelled "Updating…", until the new one replaces it.
 
