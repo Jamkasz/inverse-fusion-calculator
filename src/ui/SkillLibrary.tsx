@@ -217,7 +217,9 @@ export default function SkillLibrary({
                       onKeyDown={(event) => handleRowKeyDown(event, skill)}
                     >
                       <span className="library-row-name">{skill.name}</span>
-                      <span className="skill-element">
+                      <span
+                        className={`skill-element skill-element-${skill.element}`}
+                      >
                         {capitalise(skill.element)}
                       </span>
                       {skill.element !== 'passive' ? (

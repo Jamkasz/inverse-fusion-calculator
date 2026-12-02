@@ -237,7 +237,10 @@ export default function SkillRow({
             ) : null}
             {skill ? (
               <>
-                <span className="skill-element" data-testid="skill-element">
+                <span
+                  className={`skill-element skill-element-${skill.element}`}
+                  data-testid="skill-element"
+                >
                   {skill.element}
                 </span>
                 {skill.element !== 'passive' ? (

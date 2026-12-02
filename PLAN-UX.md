@@ -376,7 +376,7 @@ Rules for every task:
 
 ## Phase 10 — Identity and reach
 
-### - [ ] Task 30: Visual identity — Phantom-Thief-inspired accents
+### - [x] Task 30: Visual identity — Phantom-Thief-inspired accents
 
 **Visible result:** the app has a look of its own: black, white and one strong red; a heavy slanted title; angled corners on panels and buttons; chips and resistance cells coloured by element; origin badges coloured by kind. Light and dark both work.
 
