@@ -323,7 +323,7 @@ describe('urlState', () => {
         .find((step) => step.getAttribute('data-kind') === 'level')
     expect(levelStep()).toBeDefined()
     expect(levelStep()).toHaveTextContent(
-      'Level Agathion to Lv 7 to learn Zio.',
+      /Level Agathion[\s\S]*to Lv 7 to learn Zio\./,
     )
 
     // Removing the only skill would drop this step from the new build. The

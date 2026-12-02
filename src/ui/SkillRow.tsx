@@ -13,7 +13,7 @@ import { offeredSkills } from './skillCategories'
 const HELD_OPTION_LABEL = 'A persona I own has it…'
 
 /** Badge text for each skill source kind, shown beside the skill picker. */
-const ORIGIN_LABELS: Record<SkillSource['kind'], string> = {
+export const ORIGIN_LABELS: Record<SkillSource['kind'], string> = {
   innate: 'Innate',
   card: 'Card',
   persona: 'Inherited',

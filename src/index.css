@@ -1156,6 +1156,115 @@ body {
   }
 }
 
+.plan-summary {
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 0.5rem;
+}
+
+.plan-summary-name {
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
+}
+
+.plan-summary-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan-summary-skill {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.plan-summary-trait {
+  margin: 0.6rem 0 0;
+}
+
+.plan-summary-total {
+  margin: 0.6rem 0 0;
+  font-weight: 600;
+}
+
+.plan-summary .resist-chart {
+  margin-top: 0.75rem;
+}
+
+.plan-you-need {
+  margin-top: 1.25rem;
+}
+
+.plan-you-need-heading {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+.plan-you-need-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.plan-step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.plan-step-check {
+  flex: none;
+  margin-top: 0.25rem;
+}
+
+.plan-step-check:focus-visible {
+  outline: 2px solid #8a1c1c;
+  outline-offset: 2px;
+}
+
+.plan-step-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.plan-step-done .plan-step-content {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+.plan-tree-details {
+  margin-top: 1.25rem;
+}
+
+.plan-tree-details > summary {
+  padding: 0.35rem 0;
+  font-weight: 600;
+  border-radius: 0.2rem;
+  cursor: pointer;
+}
+
+.plan-tree-details > summary:focus-visible {
+  outline: 2px solid #8a1c1c;
+  outline-offset: 2px;
+}
+
+.plan-tree-details > .plan-tree {
+  margin-top: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .plan-tree-details > summary:focus-visible,
+  .plan-step-check:focus-visible {
+    outline-color: #ff9a9a;
+  }
+}
+
 .library-dialog {
   width: min(42rem, calc(100vw - 2rem));
   max-height: calc(100vh - 2rem);

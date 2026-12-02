@@ -179,8 +179,8 @@ describe('TraitPicker', () => {
     fireEvent.click(solve)
 
     const steps = screen.getByTestId('plan-steps')
-    expect(steps.textContent).toContain(
-      "Trait: take Pixie's Static Electricity",
+    expect(steps.textContent).toMatch(
+      /Trait: Static Electricity from Pixie/,
     )
   })
 

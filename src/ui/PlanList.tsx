@@ -1,24 +1,31 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import type { GameData } from '../data/types'
+import { formatYen } from '../data/format'
 import type { Build } from '../engine/build'
 import type { Failure } from '../engine/diagnostics'
-import type { Plan } from '../engine/solver'
 import { toSteps } from '../engine/plan'
-import PlanSteps from './PlanSteps'
+import type { Step } from '../engine/plan'
+import type { Plan } from '../engine/solver'
+import PlanSteps, { YouNeed } from './PlanSteps'
+import PlanSummary from './PlanSummary'
 import PlanTree from './PlanTree'
 
 const MAX_TABS = 5
 
+type ObtainStep = Extract<Step, { kind: 'obtain' }>
+type NumberedStep = Exclude<Step, { kind: 'obtain' }>
+
 function tabLabel(plan: Plan): string {
   const noun = plan.fusions === 1 ? 'fusion' : 'fusions'
-  return `${plan.fusions} ${noun} · ~¥${plan.cost}`
+  return `${plan.fusions} ${noun} · about ${formatYen(plan.cost)}`
 }
 
 /**
- * Up to five ranked plans as tabs. The visible tab shows that plan's
- * step-by-step instructions followed by its fusion tree. Changing the plans
- * resets the selection to the best (first) one.
+ * Up to five ranked plans as tabs. The visible tab shows that plan's summary,
+ * the starting personas it needs, its numbered steps and its fusion tree folded
+ * under a closed `<details>`. Changing the plans resets the selection to the
+ * best (first) one.
  *
  * The tabs use the standard tablist keyboard model: one panel, every tab
  * points at it with `aria-controls`, the panel is labelled by the active tab,
@@ -65,6 +72,22 @@ export default function PlanList({
   // Clamp in case a shorter plan list arrives before the reset effect runs.
   const activeIndex = Math.min(selectedIndex, shown.length - 1)
   const selectedPlan = shown[activeIndex]
+
+  // Compute the steps once; the panel partitions them into the obtain checklist
+  // and the numbered instructions.
+  const steps = toSteps(data, build, selectedPlan)
+  const obtains: ObtainStep[] = []
+  const numbered: NumberedStep[] = []
+  for (const step of steps) {
+    if (step.kind === 'obtain') obtains.push(step)
+    else numbered.push(step)
+  }
+  const orderedObtains: ObtainStep[] = [
+    ...obtains.filter((step) => step.learns.length > 0 || step.holds.length > 0),
+    ...obtains.filter(
+      (step) => step.learns.length === 0 && step.holds.length === 0,
+    ),
+  ]
 
   function selectAndFocus(index: number) {
     setSelectedIndex(index)
@@ -127,8 +150,15 @@ export default function PlanList({
         aria-labelledby={tabId(activeIndex)}
         className="plan-panel"
       >
-        <PlanSteps steps={toSteps(data, build, selectedPlan)} data={data} />
-        <PlanTree plan={selectedPlan} />
+        <PlanSummary plan={selectedPlan} build={build} data={data} />
+        {orderedObtains.length > 0 ? (
+          <YouNeed steps={orderedObtains} data={data} />
+        ) : null}
+        <PlanSteps steps={numbered} data={data} plan={selectedPlan} />
+        <details className="plan-tree-details">
+          <summary>Show as a tree</summary>
+          <PlanTree plan={selectedPlan} />
+        </details>
       </div>
     </div>
   )

@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import type { Persona } from '../data/types'
+import { formatYen } from '../data/format'
 import type { Recipe } from '../engine/recipes'
 
 type RecipeListProps = {
@@ -53,7 +54,7 @@ export default function RecipeList({
                   data-testid="recipe-cost"
                   data-cost={recipe.cost}
                 >
-                  Approx. cost {recipe.cost}
+                  about {formatYen(recipe.cost)}
                 </span>
               </li>
             ))}

@@ -84,7 +84,9 @@ describe('PlanTree', () => {
       .getAllByTestId('plan-step')
       .find((element) => element.getAttribute('data-kind') === 'fuse')
     expect(fuseStep).toBeDefined()
-    expect(fuseStep).toHaveTextContent('Fuse Kodama + Sudama + Anzu → Neko Shogun')
+    expect(fuseStep).toHaveTextContent(
+      /Fuse Kodama[\s\S]*Sudama[\s\S]*Anzu[\s\S]*Neko Shogun/,
+    )
   })
 
   it('explains that the build needs all DLC personas', () => {

@@ -29,7 +29,7 @@ describe('RecipeList', () => {
       'Kodama + Sudama + Anzu',
     )
     expect(within(rows[0]).getByTestId('recipe-cost')).toHaveTextContent(
-      'Approx. cost 41064',
+      'about ¥41,064',
     )
   })
 

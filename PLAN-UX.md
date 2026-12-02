@@ -353,7 +353,7 @@ Rules for every task:
 
 **Tests:** every existing `BuildForm` and `TraitPicker` test passes (rewrite only a query that asserts the Browse button's visible *text*, never its behaviour); the Browse button exposes the name `Browse skills` and still opens the library and fills the row; element, cost and source controls stay inside the row after the restructure. jsdom cannot prove layout, so the task report includes a manual check: local preview at 1280×900 and 1024×768 with the Kohryu build — no clipped skill name, no two-line Browse, trait field and Browse adjacent, bar reads as a separate surface. Phone layout stays Task 31.
 
-### - [ ] Task 29: A plan you can follow next to the console
+### - [x] Task 29: A plan you can follow next to the console
 
 **Visible result:** the plan opens with a card of the finished persona (its skills by origin, its trait, its resistances), then a "You need" list of starting personas, then numbered steps that can be ticked off. The fusion tree is folded under "Show as a tree". Costs read `¥682,901` everywhere, and persona links open in a new tab.
 

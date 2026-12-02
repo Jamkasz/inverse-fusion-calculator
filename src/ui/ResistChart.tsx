@@ -6,6 +6,7 @@ import type { ResistCell } from '../engine/affinity'
 type ResistChartProps = {
   cells: ResistCell[]
   natural?: Affinity[]
+  caption?: string
 }
 
 const WORD_BY_AFFINITY: Record<Affinity, string> = {
@@ -35,14 +36,18 @@ function headingFor(key: string): string {
  * a hidden "was … — <skill>" description. The descriptions live outside the
  * table so they never become part of the cell's accessible name.
  */
-export default function ResistChart({ cells, natural }: ResistChartProps) {
+export default function ResistChart({
+  cells,
+  natural,
+  caption = 'Resistances',
+}: ResistChartProps) {
   const baseId = useId()
   const descriptionId = (index: number) => `${baseId}-desc-${index}`
 
   return (
     <>
       <table className="resist-chart">
-        <caption className="resist-chart-caption">Resistances</caption>
+        <caption className="resist-chart-caption">{caption}</caption>
         <thead>
           <tr>
             {cells.map((cell) => (
