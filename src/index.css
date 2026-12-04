@@ -1761,6 +1761,79 @@ h3 {
   --origin-color: var(--color-origin-held);
 }
 
+/* ---- Comfortable touch targets at every width (Task 31) ---- */
+
+button,
+select,
+summary {
+  min-height: 2.75rem;
+}
+
+.skill-remove {
+  min-width: 2.75rem;
+}
+
+.picker-option {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.settings-dlc-group,
+.settings-option.settings-rare {
+  min-height: 2.75rem;
+}
+
+.settings-dlc-group input[type='checkbox'],
+.settings-option.settings-rare input[type='checkbox'] {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+/* The PlanSteps checkbox is not label-wrapped, so make the control itself the
+   full 44x44 touch target instead of relying on a surrounding label. */
+.plan-step-check {
+  appearance: none;
+  -webkit-appearance: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-raised);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+.plan-step-check:checked {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.plan-step-check:checked::after {
+  content: '✓';
+  color: var(--color-on-accent);
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+
+.plan-step-row {
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+/* The narrow library's group selector (shown below 40rem). */
+.library-group-select {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
 /* Hover/focus motion only; a system request for reduced motion disables it. */
 button,
 .app a,
@@ -1781,5 +1854,246 @@ button,
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* ---- Phone layout: the single width breakpoint (Task 31) ---- */
+
+@media (max-width: 40rem) {
+  /* No horizontal overflow, and a title that fits the column. */
+  .app h1 {
+    font-size: 1.6rem;
+    padding: 0.1em 0.35em;
+    max-width: 100%;
+  }
+
+  .persona-meta {
+    flex-wrap: wrap;
+  }
+
+  .persona-inherits {
+    white-space: normal;
+  }
+
+  .app footer code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .plan-fusion,
+  .plan-inherit,
+  .plan-step-content,
+  .plan-step-main,
+  .recipe-ingredients,
+  .plan-summary-skill,
+  .library-row-name {
+    overflow-wrap: anywhere;
+  }
+
+  .plan-summary-skill {
+    flex-wrap: wrap;
+  }
+
+  .plan-children {
+    padding-left: var(--space-3);
+  }
+
+  .picker-input,
+  .target-picker input,
+  .fusion-picker input,
+  .trait-picker-row .picker,
+  .held-persona-row .picker-input {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .settings-option select {
+    max-width: 100%;
+  }
+
+  /* Skill row: stack name / chips / source + remove without changing JSX. */
+  .skill-heading {
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .skill-heading-main,
+  .skill-heading-meta {
+    display: contents;
+  }
+
+  .skill-heading .picker {
+    grid-row: 1;
+    grid-column: 1 / 4;
+    min-width: 0;
+    max-width: none;
+    flex: none;
+  }
+
+  .skill-heading .picker-browse {
+    grid-row: 1;
+    grid-column: 4;
+    justify-self: end;
+  }
+
+  .skill-heading .skill-origin,
+  .skill-heading .skill-level,
+  .skill-heading .skill-element,
+  .skill-heading .skill-cost {
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .skill-heading .skill-source {
+    grid-row: 3;
+    grid-column: 1 / 4;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .skill-heading .skill-remove {
+    grid-row: 3;
+    grid-column: 4;
+    justify-self: end;
+    margin-left: 0;
+  }
+
+  .skill-heading:not(:has(.skill-heading-meta)) .skill-remove {
+    grid-row: 2;
+    grid-column: 4;
+  }
+
+  /* Resistance chart: two rows of five. */
+  .resist-chart {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+    gap: 1px;
+    background: var(--color-border);
+    border: 1px solid var(--color-border);
+    font-size: var(--text-xs);
+  }
+
+  .resist-chart thead,
+  .resist-chart tbody,
+  .resist-chart tr {
+    display: contents;
+  }
+
+  .resist-chart-caption {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    background: var(--color-surface-raised);
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .resist-chart thead th:nth-child(-n + 5) {
+    grid-row: 2;
+  }
+
+  .resist-chart tbody td:nth-child(-n + 5) {
+    grid-row: 3;
+  }
+
+  .resist-chart thead th:nth-child(n + 6) {
+    grid-row: 4;
+  }
+
+  .resist-chart tbody td:nth-child(n + 6) {
+    grid-row: 5;
+  }
+
+  .resist-chart th,
+  .resist-chart td {
+    border: 0;
+    background: var(--color-surface-raised);
+    padding: var(--space-1);
+  }
+
+  /* Plan tabs scroll sideways instead of wrapping. */
+  .plan-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    min-width: 0;
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-2);
+  }
+
+  .plan-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* Solve bar respects the home-indicator inset; the negative side margins
+     already span the app column edge to edge. */
+  .solve-bar {
+    padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Full-screen library. */
+  .library-dialog {
+    inset: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .library-shell {
+    height: 100%;
+    max-height: 100vh;
+    max-height: 100dvh;
+  }
+
+  .library-body {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .library-rows {
+    flex: 1 1 auto;
+    max-height: none;
+    min-height: 0;
+    max-width: 100%;
+  }
+
+  .library-group-select {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  /* Persona, settings and trait controls wrap instead of overflowing. */
+  .trait-picker-row .picker {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .settings {
+    padding: var(--space-3);
+  }
+
+  .persona-summary {
+    padding: var(--space-3);
+  }
+
+  .target-picker,
+  .picker-control {
+    min-width: 0;
+  }
+
+  .picker-control {
+    flex-wrap: wrap;
   }
 }

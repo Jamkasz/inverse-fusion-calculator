@@ -394,7 +394,7 @@ Rules for every task:
 
 **Manual check for the product owner (list in the task report):** look at the deployed page in light and dark and say whether the amount of red and slant is right; this is taste and no test settles it.
 
-### - [ ] Task 31: Usable on a phone
+### - [x] Task 31: Usable on a phone
 
 **Visible result:** at 375px wide nothing overflows, every control is comfortable to tap, the library fills the screen, and the solve bar stays reachable.
 

@@ -46,19 +46,19 @@ export default function ResistChart({
 
   return (
     <>
-      <table className="resist-chart">
+      <table className="resist-chart" role="table">
         <caption className="resist-chart-caption">{caption}</caption>
-        <thead>
-          <tr>
+        <thead role="rowgroup">
+          <tr role="row">
             {cells.map((cell) => (
-              <th scope="col" key={cell.element}>
+              <th scope="col" role="columnheader" key={cell.element}>
                 {headingFor(cell.element)}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>
-          <tr>
+        <tbody role="rowgroup">
+          <tr role="row">
             {cells.map((cell, index) => {
               const naturalValue = natural?.[index] ?? '-'
               const changed = cell.from !== null
@@ -68,6 +68,7 @@ export default function ResistChart({
               return (
                 <td
                   key={cell.element}
+                  role="cell"
                   data-element={cell.element}
                   data-affinity={cell.value}
                   data-from={cell.from ?? ''}

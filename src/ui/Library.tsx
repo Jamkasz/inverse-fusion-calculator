@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { ReactNode, RefObject } from 'react'
 
 export type LibraryGroup = {
@@ -16,7 +16,33 @@ export type LibraryProps = {
   onGroupChange: (id: string) => void
   onClose: () => void
   dialogRef?: RefObject<HTMLDialogElement | null>
+  narrow?: boolean
   children: ReactNode
+}
+
+/**
+ * Tracks the phone layout breakpoint without assuming `matchMedia` exists
+ * (jsdom has none, and the `narrow` prop can override this in tests).
+ */
+function useNarrow(): boolean {
+  const [narrow, setNarrow] = useState(() =>
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(max-width: 40rem)').matches,
+  )
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
+    const mq = window.matchMedia('(max-width: 40rem)')
+    const update = () => setNarrow(mq.matches)
+    update()
+    if (typeof mq.addEventListener === 'function') mq.addEventListener('change', update)
+    else mq.addListener?.(update)
+    return () => {
+      if (typeof mq.removeEventListener === 'function') mq.removeEventListener('change', update)
+      else mq.removeListener?.(update)
+    }
+  }, [])
+  return narrow
 }
 
 /**
@@ -35,12 +61,15 @@ export default function Library({
   onGroupChange,
   onClose,
   dialogRef,
+  narrow,
   children,
 }: LibraryProps) {
   const internalRef = useRef<HTMLDialogElement | null>(null)
   const ref = dialogRef ?? internalRef
   const titleId = useId()
   const searchId = useId()
+  const detectedNarrow = useNarrow()
+  const isNarrow = narrow ?? detectedNarrow
 
   // Keep the latest callback without re-running the mount effect (and without
   // showing the dialog a second time) when the parent re-renders.
@@ -108,23 +137,39 @@ export default function Library({
 
         <div className="library-body">
           {groups.length > 1 ? (
-            <div className="library-groups" role="group" aria-label="Groups">
-              {groups.map((group) => (
-                <button
-                  key={group.id}
-                  type="button"
-                  className="library-group-button"
-                  data-testid="group-button"
-                  data-group-id={group.id}
-                  data-count={group.count}
-                  aria-pressed={group.id === activeGroup}
-                  onClick={() => onGroupChange(group.id)}
-                >
-                  <span className="library-group-label">{group.label}</span>{' '}
-                  <span className="library-group-count">({group.count})</span>
-                </button>
-              ))}
-            </div>
+            isNarrow ? (
+              <select
+                className="library-group-select"
+                data-testid="group-select"
+                aria-label="Groups"
+                value={activeGroup}
+                onChange={(event) => onGroupChange(event.target.value)}
+              >
+                {groups.map((group) => (
+                  <option key={group.id} value={group.id}>
+                    {`${group.label} (${group.count})`}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <div className="library-groups" role="group" aria-label="Groups">
+                {groups.map((group) => (
+                  <button
+                    key={group.id}
+                    type="button"
+                    className="library-group-button"
+                    data-testid="group-button"
+                    data-group-id={group.id}
+                    data-count={group.count}
+                    aria-pressed={group.id === activeGroup}
+                    onClick={() => onGroupChange(group.id)}
+                  >
+                    <span className="library-group-label">{group.label}</span>{' '}
+                    <span className="library-group-count">({group.count})</span>
+                  </button>
+                ))}
+              </div>
+            )
           ) : null}
 
           <div className="library-rows">{children}</div>
