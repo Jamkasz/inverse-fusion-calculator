@@ -3,14 +3,18 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from '@testing-library/react'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import App from '../../src/ui/App'
 import Library from '../../src/ui/Library'
 import type { LibraryGroup, LibraryProps } from '../../src/ui/Library'
+import { DEFAULT_SETTINGS } from '../../src/settings'
+import { encodeState } from '../../src/ui/urlState'
 
 // Script-level checks (Task 31): jsdom cannot lay out, so these cover the
 // breakpoint, the viewport meta, and the opt-in narrow group control.
@@ -51,15 +55,16 @@ function renderLibrary(overrides: Partial<LibraryProps> = {}) {
 }
 
 describe('responsive CSS', () => {
-  it('has exactly one width breakpoint: a 40rem max-width query', () => {
+  it('has exactly two width breakpoints: 40rem max then 64rem min', () => {
     const matches = [
-      ...css.matchAll(/@media[^{]*\b(?:min|max)-width\s*:\s*([^)]+)\)/g),
+      ...css.matchAll(/@media[^{]*\b(min|max)-width\s*:\s*([^)]+)\)/g),
     ]
 
-    expect(matches).toHaveLength(1)
+    expect(matches).toHaveLength(2)
     expect(matches[0][0]).toContain('max-width')
-    expect(matches[0][1].trim()).toBe('40rem')
-    expect(css).not.toMatch(/@media[^{]*\(\s*min-width/)
+    expect(matches[0][2].trim()).toBe('40rem')
+    expect(matches[1][0]).toContain('min-width')
+    expect(matches[1][2].trim()).toBe('64rem')
   })
 
   it('keeps the viewport meta with safe-area support', () => {
@@ -68,6 +73,35 @@ describe('responsive CSS', () => {
     expect(meta).not.toBeNull()
     expect(meta?.[0]).toContain('width=device-width')
     expect(meta?.[0]).toContain('viewport-fit=cover')
+  })
+})
+
+describe('App split layout structure', () => {
+  it('puts BuildForm inside .app-build and PlanList inside .app-plan', async () => {
+    const build = { target: 'Agathion', skills: [], trait: null }
+    window.location.hash = `#${encodeState(build, DEFAULT_SETTINGS)}`
+    render(createElement(App))
+
+    await waitFor(() => {
+      expect(document.querySelector('.app-build .build-form')).not.toBeNull()
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Solve' }))
+
+    await waitFor(() => {
+      expect(
+        document.querySelector('.app-plan [data-testid="plan-list"]'),
+      ).not.toBeNull()
+    })
+
+    expect(document.querySelector('.app-header h1')).not.toBeNull()
+
+    const appBody = document.querySelector('.app-body')
+    expect(appBody).not.toBeNull()
+    expect(appBody?.querySelector('.app-build')).not.toBeNull()
+    expect(appBody?.querySelector('.app-plan')).not.toBeNull()
+    expect(document.querySelector('.app-body .solve-bar')).toBeNull()
+    expect(document.querySelector('.app > .solve-bar')).not.toBeNull()
   })
 })
 

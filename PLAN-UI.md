@@ -33,14 +33,14 @@ Continues `PLAN-UX.md` as **Phase 11**. Everything in `PLAN.md` and `PLAN-UX.md`
 
 ## Phase 11 — Alignment and colour
 
-### - [ ] Task 33: Build and plan side by side
+### - [x] Task 33: Build and plan side by side
 
 **Visible result:** on a laptop the moveset is on the left and the plan stays in view on the right while it is edited. The title, tagline and settings share one header. On a narrow window nothing changes.
 
 **Files:** modify `src/ui/App.tsx`, `src/index.css`, `tests/ui/responsive.test.ts`.
 
 **Behaviour:**
-- `App.tsx` wraps its existing children in three containers and adds no logic: `.app-header` (h1, description), `.app-build` (`SettingsPanel`, `TargetPicker`, `PersonaSummary`, `BuildForm`), `.app-plan` (the `solve-panel` section and `RecipeList`). `FusionCheck`, the footer and `SolveBar` stay where they are, full width.
+- `App.tsx` wraps its existing children in three semantic containers and one layout-only `.app-body` grid wrapper, adding no logic: `.app-header` (h1, description), `.app-build` (`SettingsPanel`, `TargetPicker`, `PersonaSummary`, `BuildForm`), `.app-plan` (the `solve-panel` section and `RecipeList`); `.app-body` holds `.app-build` and `.app-plan`, so `FusionCheck`, the footer and `SolveBar` stay in normal flow, full width, and the solve bar keeps its sticky-bottom behaviour. `PlanList` stays inside `.app-plan` and `BuildForm` inside `.app-build`.
 - At `min-width: 64rem`: `.app` max-width becomes `75rem`; `.app-build` and `.app-plan` sit in a grid `minmax(0, 1fr) 24rem` with one gap token; `.app-plan` is `position: sticky; top: var(--space-4)` with `max-height` of the viewport less the solve bar and `overflow-y: auto`, so a long plan scrolls inside its column.
 - With no persona selected `.app-plan` is empty and the grid collapses to one column (`:has()` or a class on `.app`; pick whichever needs no new state).
 - `SolveBar` is unchanged at every width. (It is redundant beside a visible plan; removing it at wide widths is a separate decision, see Open items.)

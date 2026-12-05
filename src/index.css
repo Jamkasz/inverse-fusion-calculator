@@ -189,6 +189,17 @@ body {
   padding: 3rem 1.25rem 2rem;
 }
 
+.app-header,
+.app-build,
+.app-plan,
+.app-body {
+  min-width: 0;
+}
+
+.app-plan:empty {
+  display: none;
+}
+
 .app h1 {
   position: relative;
   display: inline-block;
@@ -2141,5 +2152,59 @@ button,
 
   .picker-control {
     flex-wrap: wrap;
+  }
+}
+
+/* ---- Split view: the second width breakpoint (Task 33) ---- */
+@media (min-width: 64rem) {
+  .app {
+    max-width: 75rem;
+  }
+
+  .app-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .app-body:not(:has(.app-plan > *)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-build {
+    grid-column: 1;
+  }
+
+  .app-plan {
+    grid-column: 2;
+    position: sticky;
+    top: var(--space-4);
+    align-self: start;
+    max-height: calc(100vh - 8rem);
+    max-height: calc(100dvh - 8rem);
+    overflow-y: auto;
+  }
+
+  .app-plan > .solve-panel {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .app-plan :focus-visible {
+    outline-offset: -2px;
+  }
+
+  .app-plan .resist-chart {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 0.65rem;
+  }
+
+  .app-plan .resist-chart th,
+  .app-plan .resist-chart td {
+    padding: 0.1rem 0.05rem;
+    overflow-wrap: anywhere;
   }
 }

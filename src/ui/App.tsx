@@ -168,67 +168,81 @@ export default function App() {
 
   return (
     <main className="app">
-      <h1>Inverse Fusion Calculator</h1>
-      <p className="description">
-        Plan a Persona 5 Royal fusion backwards: choose a target persona and
-        the skills and trait it should have.
-      </p>
+      <header className="app-header">
+        <h1>Inverse Fusion Calculator</h1>
+        <p className="description">
+          Plan a Persona 5 Royal fusion backwards: choose a target persona and
+          the skills and trait it should have.
+        </p>
+      </header>
 
-      <SettingsPanel
-        settings={settings}
-        dlcGroups={gameData.dlcGroups}
-        onChange={updateSettings}
-      />
-
-      <TargetPicker
-        data={gameData}
-        onSelect={handlePersonaSelect}
-        initialValue={restoredTarget}
-      />
-      {selectedPersona ? (
-        <>
-          <PersonaSummary
-            persona={selectedPersona}
-            skillNames={skillNames}
+      <div className="app-body">
+        <div className="app-build">
+          <SettingsPanel
+            settings={settings}
+            dlcGroups={gameData.dlcGroups}
+            onChange={updateSettings}
           />
-          <BuildForm
-            key={selectedPersona.name}
-            persona={selectedPersona}
+
+          <TargetPicker
             data={gameData}
-            recipes={recipeIndex}
-            onChange={handleBuildChange}
-            initialBuild={initialBuildForForm}
+            onSelect={handlePersonaSelect}
+            initialValue={restoredTarget}
           />
-          <section className="solve-panel">
-            {status === 'error' && failure ? (
-              <p className="solve-error" data-testid="solve-failure">
-                {failure.message}
-              </p>
-            ) : null}
-            {build !== null &&
-            (plans.length > 0 ||
-              (failure !== undefined && status !== 'error') ||
-              status === 'done') ? (
-              <PlanList
-                plans={plans}
-                data={gameData}
-                // Stale plans must keep the build that produced them so their
-                // steps do not change until the new result replaces them.
-                build={resultBuild ?? build}
-                busy={status === 'running' || stale}
-                failure={failure}
-                maxDepth={settings.maxDepth}
+          {selectedPersona ? (
+            <>
+              <PersonaSummary
+                persona={selectedPersona}
+                skillNames={skillNames}
               />
-            ) : null}
-          </section>
-          <RecipeList
-            key={`recipes-${selectedPersona.name}`}
-            persona={selectedPersona}
-            recipes={recipeIndex.get(selectedPersona.name) ?? []}
-            allowRare={settings.allowRare}
-          />
-        </>
-      ) : null}
+              <BuildForm
+                key={selectedPersona.name}
+                persona={selectedPersona}
+                data={gameData}
+                recipes={recipeIndex}
+                onChange={handleBuildChange}
+                initialBuild={initialBuildForForm}
+              />
+            </>
+          ) : null}
+        </div>
+
+        <div className="app-plan">
+          {selectedPersona ? (
+            <>
+              <section className="solve-panel">
+                {status === 'error' && failure ? (
+                  <p className="solve-error" data-testid="solve-failure">
+                    {failure.message}
+                  </p>
+                ) : null}
+                {build !== null &&
+                (plans.length > 0 ||
+                  (failure !== undefined && status !== 'error') ||
+                  status === 'done') ? (
+                  <PlanList
+                    plans={plans}
+                    data={gameData}
+                    // Stale plans must keep the build that produced them so
+                    // their steps do not change until the new result replaces
+                    // them.
+                    build={resultBuild ?? build}
+                    busy={status === 'running' || stale}
+                    failure={failure}
+                    maxDepth={settings.maxDepth}
+                  />
+                ) : null}
+              </section>
+              <RecipeList
+                key={`recipes-${selectedPersona.name}`}
+                persona={selectedPersona}
+                recipes={recipeIndex.get(selectedPersona.name) ?? []}
+                allowRare={settings.allowRare}
+              />
+            </>
+          ) : null}
+        </div>
+      </div>
 
       <FusionCheck data={gameData} />
 
