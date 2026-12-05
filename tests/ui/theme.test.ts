@@ -92,15 +92,13 @@ const CONTRAST_PAIRS: Array<[string, string]> = [
   ['--color-danger', '--color-surface'],
   ['--color-danger', '--color-surface-raised'],
   ['--color-on-accent', '--color-accent'],
-  ['--color-bar-text', '--color-bar-surface'],
-  ['--color-danger-on-bar', '--color-bar-surface'],
   ['--color-focus-ring', '--color-surface'],
   ['--color-focus-ring', '--color-surface-raised'],
   ['--color-focus-ring', '--color-surface-muted'],
   ['--color-text', '--color-surface-hover'],
   ['--color-text', '--color-inherit-surface'],
   ['--color-text-muted', '--color-inherit-surface'],
-  ['--color-inherit-text', '--color-bar-surface'],
+  ['--color-inherit-text', '--color-surface'],
 ]
 
 function prefixedTokens(tokens: TokenMap, prefix: string): string[] {
@@ -183,12 +181,12 @@ describe('theme tokens', () => {
   })
 })
 
-describe('Anton font and licence', () => {
-  const fontPath = resolve(root, 'public/fonts/anton.woff2')
+describe('Bangers font and licence', () => {
+  const fontPath = resolve(root, 'public/fonts/bangers.woff2')
   const oflPath = resolve(root, 'public/fonts/OFL.txt')
 
   it('ships a non-empty woff2 font with the right magic bytes', () => {
-    expect(existsSync(fontPath), 'public/fonts/anton.woff2 is missing').toBe(
+    expect(existsSync(fontPath), 'public/fonts/bangers.woff2 is missing').toBe(
       true,
     )
     expect(statSync(fontPath).size).toBeGreaterThan(0)
@@ -203,17 +201,47 @@ describe('Anton font and licence', () => {
     expect(licence).toContain('SIL OPEN FONT LICENSE')
   })
 
-  it('credits Anton in both NOTICE copies', () => {
+  it('credits Bangers in both NOTICE copies', () => {
     for (const noticePath of [
       resolve(root, 'NOTICE'),
       resolve(root, 'public/NOTICE'),
     ]) {
       const notice = readFileSync(noticePath, 'utf8')
-      expect(notice, `${noticePath} must name Anton`).toContain('Anton')
+      expect(notice, `${noticePath} must name Bangers`).toContain('Bangers')
       expect(
         notice,
         `${noticePath} must name the SIL Open Font License`,
       ).toContain('SIL Open Font License')
+    }
+  })
+
+  it('wires Bangers through the stylesheet and the preload', () => {
+    expect(css).toContain("url('/fonts/bangers.woff2')")
+
+    const displayDeclarations =
+      css.match(/--font-display\s*:\s*[^;]*'Bangers'/g) ?? []
+    expect(displayDeclarations).toHaveLength(2)
+
+    const html = readFileSync(resolve(root, 'index.html'), 'utf8')
+    expect(html).toContain('%BASE_URL%fonts/bangers.woff2')
+  })
+
+  it('no longer ships or references Anton', () => {
+    expect(
+      existsSync(resolve(root, 'public/fonts/anton.woff2')),
+      'public/fonts/anton.woff2 must be gone',
+    ).toBe(false)
+
+    for (const relativePath of [
+      'src/index.css',
+      'index.html',
+      'NOTICE',
+      'public/NOTICE',
+    ]) {
+      const contents = readFileSync(resolve(root, relativePath), 'utf8')
+      expect(contents, `${relativePath} must not mention Anton`).not.toMatch(
+        /anton/i,
+      )
     }
   })
 })

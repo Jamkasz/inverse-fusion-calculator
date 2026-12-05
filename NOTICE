@@ -28,10 +28,10 @@ Persona 5 and related names and assets are trademarks of their respective
 owners. This project is unofficial and is not affiliated with or endorsed by
 ATLUS or SEGA.
 
-This project self-hosts the "Anton" display font at public/fonts/anton.woff2.
+This project self-hosts the "Bangers" display font at public/fonts/bangers.woff2.
 
-  Font:      Anton
-  Copyright: Copyright 2020 The Anton Project Authors
-             (https://github.com/googlefonts/AntonFont.git)
+  Font:      Bangers
+  Copyright: Copyright 2010 The Bangers Project Authors
+             (https://github.com/googlefonts/bangers)
   License:   SIL Open Font License, Version 1.1
   Licence:   A copy of the license is at public/fonts/OFL.txt.

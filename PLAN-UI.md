@@ -76,7 +76,7 @@ Continues `PLAN-UX.md` as **Phase 11**. Everything in `PLAN.md` and `PLAN-UX.md`
 
 **Tests:** `theme.test.ts` gains the pairs "each element token on raised surface", "each origin token on raised surface" and "each on the inherit surface", in both schemes; the no-literal and both-schemes assertions pass unedited. No component test changes.
 
-### - [ ] Task 36: A display face closer to the game, and one heading style
+### - [x] Task 36: A display face closer to the game, and one heading style
 
 **Visible result:** headings use a chunky slanted comic face that reads as the game's menus, and there is one heading treatment per level instead of three.
 
