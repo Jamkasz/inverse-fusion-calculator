@@ -406,7 +406,7 @@ Rules for every task:
 
 **Manual check for the product owner (list in the task report):** on a real phone or the browser's device mode at 375×812 — no horizontal scroll on the page; pick a persona through Browse; change a skill through the library; read the plan; tick a step.
 
-### - [ ] Task 32: Copy link, shorter links and link previews
+### - [x] Task 32: Copy link, shorter links and link previews
 
 **Visible result:** a "Copy link" button that confirms "Copied"; links are roughly half as long; a link pasted into a chat shows the app's name, a description and an image; the tab has an icon.
 

@@ -37,15 +37,21 @@ The current build **and** settings are encoded in the URL hash, for example:
 https://<github-username>.github.io/inverse-fusion-calculator/#<encoded-state>
 ```
 
-The encoded payload is JSON (`{ "g": "p5r", "build": …, "settings": … }`)
-percent-encoded, so names with accents and punctuation such as `Arsène`,
-`Queen's Necklace` and `Orpheus F` round-trip safely. The `g` game key keeps
-today's links valid if another game is added later.
+The hash is `2.` followed by the base64url encoding of UTF-8 JSON
+(`{ "g": "p5r", "build": …, "settings": … }`). Defaults are left out: settings
+equal to `DEFAULT_SETTINGS` are omitted, an innate skill is written as its bare
+name, and a `null` trait is dropped. That roughly halves the link length compared
+with the older format, and names with accents and punctuation such as `Arsène`,
+`Queen's Necklace` and `Orpheus F` still round-trip safely. The `g` game key
+keeps today's links valid if another game is added later.
+
+Older percent-encoded links still open; the app rewrites them to format 2 when
+it loads.
 
 Opening a copied link:
 
 - restores the target, moveset, sources, trait and settings, then
-- automatically solves once so the plan appears too.
+- solves automatically so the plan appears, and re-solves after edits.
 
 A link's settings win over anything saved in `localStorage` on load; afterwards
 normal persistence may overwrite the stored settings. Invalid, foreign or stale

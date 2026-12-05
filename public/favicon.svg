@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#16161a"/>
+  <path d="M6 46 L42 10 L60 10 L24 46 Z" fill="#8a1c1c"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="26" font-weight="900" fill="#ffffff">IF</text>
+</svg>

@@ -14,6 +14,7 @@ import RecipeList from './RecipeList'
 import FusionCheck from './FusionCheck'
 import SettingsPanel from './Settings'
 import SolveBar from './SolveBar'
+import CopyLink from './CopyLink'
 import { useSettings } from './useSettings'
 import { useSolver } from './useSolver'
 import { decodeState, encodeState } from './urlState'
@@ -266,7 +267,9 @@ export default function App() {
           disabled={build === null || invalid}
           onSolve={solve}
           onCancel={cancel}
-        />
+        >
+          <CopyLink disabled={build === null} />
+        </SolveBar>
       ) : null}
     </main>
   )

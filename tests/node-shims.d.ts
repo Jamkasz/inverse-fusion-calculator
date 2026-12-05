@@ -2,8 +2,11 @@
 // theme test. The project deliberately avoids a dependency on @types/node, so
 // only the handful of members that test needs are declared here.
 declare module 'node:fs' {
-  interface BufferLike {
-    subarray(start: number, end?: number): { toString(encoding: 'ascii' | 'utf8'): string }
+  // Node's Buffer is a Uint8Array; declaring it as one lets tests build a
+  // DataView over the bytes (the PNG IHDR check) without @types/node.
+  interface BufferLike extends Uint8Array {
+    subarray(start: number, end?: number): BufferLike
+    toString(encoding?: 'ascii' | 'utf8'): string
   }
 
   export function readFileSync(path: string): BufferLike

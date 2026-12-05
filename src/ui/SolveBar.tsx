@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Failure } from '../engine/diagnostics'
 
 export type SolveBarStatus = 'idle' | 'running' | 'done' | 'error'
@@ -14,6 +15,8 @@ type SolveBarProps = {
   disabled: boolean
   onSolve(): void
   onCancel(): void
+  /** Extra controls shown after the status and before Solve/Cancel. */
+  children?: ReactNode
 }
 
 /** The one polite live region for solve status text. */
@@ -52,6 +55,7 @@ export default function SolveBar({
   disabled,
   onSolve,
   onCancel,
+  children,
 }: SolveBarProps) {
   const running = status === 'running'
   const text = statusText({ status, stale, planCount, failure, invalid })
@@ -68,6 +72,7 @@ export default function SolveBar({
       >
         {text}
       </span>
+      {children}
       {running ? (
         <button type="button" className="solve-button" onClick={onCancel}>
           Cancel

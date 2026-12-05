@@ -39,6 +39,45 @@ const FULL_SETTINGS: Settings = {
   playerLevel: 42,
 }
 
+const YOSHITSUNE_BUILD: Build = {
+  target: 'Yoshitsune',
+  skills: [
+    'Brave Blade',
+    'Charge',
+    'Ziodyne',
+    'Last Stand',
+    'Fast Heal',
+    'Elec Amp',
+    'Hassou Tobi',
+  ].map((name) => ({ name, source: { kind: 'innate' as const } })),
+  trait: null,
+}
+
+// Produced by the old percent-encoding encoder before format 2 existed. Kept as
+// a literal so the legacy decoder is proven against a real, frozen link.
+const OLD_FULL_LITERAL =
+  "%7B%22g%22%3A%22p5r%22%2C%22build%22%3A%7B%22target%22%3A%22Ars%C3%A8ne%22%2C%22skills%22%3A%5B%7B%22name%22%3A%22Queen's%20Necklace%22%2C%22source%22%3A%7B%22kind%22%3A%22held%22%2C%22persona%22%3A%22Orpheus%20F%22%7D%7D%2C%7B%22name%22%3A%22Eiga%22%2C%22source%22%3A%7B%22kind%22%3A%22persona%22%2C%22persona%22%3A%22Orpheus%20F%22%7D%7D%2C%7B%22name%22%3A%22Dia%22%2C%22source%22%3A%7B%22kind%22%3A%22innate%22%7D%7D%5D%2C%22trait%22%3A%7B%22name%22%3A%22Rare%20Antibody%22%2C%22from%22%3A%22Orpheus%20F%22%7D%7D%2C%22settings%22%3A%7B%22ownedDlc%22%3A%5B%22Orpheus%20F%22%2C%22Izanagi%20Picaro%22%5D%2C%22allowRare%22%3Atrue%2C%22maxDepth%22%3A6%2C%22playerLevel%22%3A42%7D%7D"
+
+// The old encoder's link for YOSHITSUNE_BUILD with DEFAULT_SETTINGS.
+const OLD_YOSHITSUNE_LITERAL =
+  "%7B%22g%22%3A%22p5r%22%2C%22build%22%3A%7B%22target%22%3A%22Yoshitsune%22%2C%22skills%22%3A%5B%7B%22name%22%3A%22Brave%20Blade%22%2C%22source%22%3A%7B%22kind%22%3A%22innate%22%7D%7D%2C%7B%22name%22%3A%22Charge%22%2C%22source%22%3A%7B%22kind%22%3A%22innate%22%7D%7D%2C%7B%22name%22%3A%22Ziodyne%22%2C%22source%22%3A%7B%22kind%22%3A%22innate%22%7D%7D%2C%7B%22name%22%3A%22Last%20Stand%22%2C%22source%22%3A%7B%22kind%22%3A%22innate%22%7D%7D%2C%7B%22name%22%3A%22Fast%20Heal%22%2C%22source%22%3A%7B%22kind%22%3A%22innate%22%7D%7D%2C%7B%22name%22%3A%22Elec%20Amp%22%2C%22source%22%3A%7B%22kind%22%3A%22innate%22%7D%7D%2C%7B%22name%22%3A%22Hassou%20Tobi%22%2C%22source%22%3A%7B%22kind%22%3A%22innate%22%7D%7D%5D%2C%22trait%22%3Anull%7D%2C%22settings%22%3A%7B%22ownedDlc%22%3A%5B%5D%2C%22allowRare%22%3Afalse%2C%22maxDepth%22%3A4%2C%22playerLevel%22%3Anull%7D%7D"
+
+function decodeBase64Url(value: string): string {
+  const padded = value.replace(/-/g, '+').replace(/_/g, '/')
+  const remainder = padded.length % 4
+  const full = remainder === 0 ? padded : padded + '='.repeat(4 - remainder)
+  const binary = atob(full)
+  const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0))
+  return new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+}
+
+function encodeBase64Url(text: string): string {
+  const bytes = new TextEncoder().encode(text)
+  let binary = ''
+  for (const byte of bytes) binary += String.fromCharCode(byte)
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+
 function setHashValue(value: string) {
   // Assigning to location.hash prepends `#`; decodeState accepts either form.
   window.location.hash = value
@@ -57,12 +96,99 @@ describe('urlState', () => {
 
   it('encodes the game key and no leading hash', () => {
     const encoded = encodeState(FULL_BUILD, FULL_SETTINGS)
+    expect(encoded.startsWith('2.')).toBe(true)
     expect(encoded.startsWith('#')).toBe(false)
 
-    const parsed = JSON.parse(decodeURIComponent(encoded)) as {
+    const parsed = JSON.parse(decodeBase64Url(encoded.slice(2))) as {
       g?: unknown
+      build?: unknown
+      settings?: unknown
     }
-    expect(parsed.g).toBe('p5r')
+    expect(parsed).toEqual({
+      g: 'p5r',
+      build: {
+        target: 'Arsène',
+        skills: [
+          {
+            name: "Queen's Necklace",
+            source: { kind: 'held', persona: 'Orpheus F' },
+          },
+          {
+            name: 'Eiga',
+            source: { kind: 'persona', persona: 'Orpheus F' },
+          },
+          'Dia',
+        ],
+        trait: { name: 'Rare Antibody', from: 'Orpheus F' },
+      },
+      settings: FULL_SETTINGS,
+    })
+
+    expect(decodeState(encoded)).toEqual({
+      build: FULL_BUILD,
+      settings: FULL_SETTINGS,
+    })
+  })
+
+  it('decodes a link produced by the old percent-encoded encoder', () => {
+    expect(decodeState(OLD_FULL_LITERAL)).toEqual({
+      build: FULL_BUILD,
+      settings: FULL_SETTINGS,
+    })
+  })
+
+  it('writes the all-innate Yoshitsune build in under half the old length', () => {
+    const encoded = encodeState(YOSHITSUNE_BUILD, DEFAULT_SETTINGS)
+
+    expect(encoded.startsWith('2.')).toBe(true)
+    expect(encoded.length).toBeLessThan(OLD_YOSHITSUNE_LITERAL.length / 2)
+
+    const parsed = JSON.parse(decodeBase64Url(encoded.slice(2))) as {
+      build: Record<string, unknown>
+      settings: unknown
+    }
+    expect(parsed.settings).toEqual({})
+    expect(parsed.build.skills).toEqual([
+      'Brave Blade',
+      'Charge',
+      'Ziodyne',
+      'Last Stand',
+      'Fast Heal',
+      'Elec Amp',
+      'Hassou Tobi',
+    ])
+    expect(parsed.build).not.toHaveProperty('trait')
+  })
+
+  it('fills omitted format 2 fields with defaults', () => {
+    const hash = `2.${encodeBase64Url(
+      JSON.stringify({
+        g: 'p5r',
+        build: { target: 'Agathion', skills: ['Zio'] },
+      }),
+    )}`
+
+    expect(decodeState(hash)).toEqual({
+      build: {
+        target: 'Agathion',
+        skills: [{ name: 'Zio', source: { kind: 'innate' } }],
+        trait: null,
+      },
+      settings: DEFAULT_SETTINGS,
+    })
+  })
+
+  it('rejects unknown numbered formats and a foreign game in format 2', () => {
+    expect(decodeState('2.garbage')).toBeNull()
+    expect(decodeState('3.anything')).toBeNull()
+
+    const foreign = `2.${encodeBase64Url(
+      JSON.stringify({
+        g: 'p3r',
+        build: { target: 'Agathion', skills: ['Zio'] },
+      }),
+    )}`
+    expect(decodeState(foreign)).toBeNull()
   })
 
   it('returns null for garbage and malformed input', () => {
