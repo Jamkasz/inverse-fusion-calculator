@@ -29,7 +29,7 @@
   --color-element-electric: #7a460b;
   --color-element-wind: #15803d;
   --color-element-psy: #b3175a;
-  --color-element-nuclear: #4d7c0f;
+  --color-element-nuclear: #4c7b0e;
   --color-element-bless: #7a5c00;
   --color-element-curse: #6d28d9;
   --color-element-almighty: #111827;
@@ -586,27 +586,30 @@ body {
   max-width: 100%;
 }
 
-.skill-origin {
-  padding: 0.02rem 0.4rem;
-  font-size: 0.75rem;
-  border-radius: 999px;
-  background-color: var(--color-surface-muted);
-}
-
+/* One outlined tag shape for origin, element, level and cost. */
+.skill-origin,
 .skill-level,
 .skill-element,
 .skill-cost {
-  font-size: 0.8rem;
-  padding: 0.05rem 0.4rem;
-  border-radius: 999px;
-  background-color: var(--color-surface-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1rem 0.4rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-text-muted);
   text-transform: capitalize;
+  white-space: nowrap;
 }
 
 .skill-effect {
   margin: 0.4rem 0 0;
   font-size: 0.85rem;
-  opacity: 0.9;
+  color: var(--color-text-muted);
 }
 
 .skill-effect .skill-origin {
@@ -1615,62 +1618,51 @@ h3 {
   pointer-events: none;
 }
 
-/* Element-coloured skill chips. */
-.skill-element {
-  --element-color: var(--color-border-strong);
-  border: 1px solid var(--element-color);
-  background: color-mix(
-    in srgb,
-    var(--element-color) 16%,
-    var(--color-surface-raised)
-  );
-  color: var(--color-text);
-}
-
+/* Element tags set only their colour; the border follows currentColor. */
 .skill-element-phys {
-  --element-color: var(--color-element-phys);
+  color: var(--color-element-phys);
 }
 .skill-element-gun {
-  --element-color: var(--color-element-gun);
+  color: var(--color-element-gun);
 }
 .skill-element-fire {
-  --element-color: var(--color-element-fire);
+  color: var(--color-element-fire);
 }
 .skill-element-ice {
-  --element-color: var(--color-element-ice);
+  color: var(--color-element-ice);
 }
 .skill-element-electric {
-  --element-color: var(--color-element-electric);
+  color: var(--color-element-electric);
 }
 .skill-element-wind {
-  --element-color: var(--color-element-wind);
+  color: var(--color-element-wind);
 }
 .skill-element-psy {
-  --element-color: var(--color-element-psy);
+  color: var(--color-element-psy);
 }
 .skill-element-nuclear {
-  --element-color: var(--color-element-nuclear);
+  color: var(--color-element-nuclear);
 }
 .skill-element-bless {
-  --element-color: var(--color-element-bless);
+  color: var(--color-element-bless);
 }
 .skill-element-curse {
-  --element-color: var(--color-element-curse);
+  color: var(--color-element-curse);
 }
 .skill-element-almighty {
-  --element-color: var(--color-element-almighty);
+  color: var(--color-element-almighty);
 }
 .skill-element-ailment {
-  --element-color: var(--color-element-ailment);
+  color: var(--color-element-ailment);
 }
 .skill-element-healing {
-  --element-color: var(--color-element-healing);
+  color: var(--color-element-healing);
 }
 .skill-element-support {
-  --element-color: var(--color-element-support);
+  color: var(--color-element-support);
 }
 .skill-element-passive {
-  --element-color: var(--color-element-passive);
+  color: var(--color-element-passive);
 }
 
 /* Library group names/buttons use the matching element colour through their
@@ -1813,29 +1805,18 @@ h3 {
   box-shadow: inset 0 0 0 2px var(--color-accent);
 }
 
-/* Origin badges use the origin colours; the badge text is unchanged. */
-.skill-origin {
-  --origin-color: var(--color-border-strong);
-  border: 1px solid var(--origin-color);
-  background: color-mix(
-    in srgb,
-    var(--origin-color) 16%,
-    var(--color-surface-raised)
-  );
-  color: var(--color-text);
-}
-
+/* Origin badges set only their colour; the border follows currentColor. */
 .skill-origin-innate {
-  --origin-color: var(--color-origin-innate);
+  color: var(--color-origin-innate);
 }
 .skill-origin-card {
-  --origin-color: var(--color-origin-card);
+  color: var(--color-origin-card);
 }
 .skill-origin-persona {
-  --origin-color: var(--color-origin-persona);
+  color: var(--color-origin-persona);
 }
 .skill-origin-held {
-  --origin-color: var(--color-origin-held);
+  color: var(--color-origin-held);
 }
 
 /* ---- Comfortable touch targets at every width (Task 31) ---- */

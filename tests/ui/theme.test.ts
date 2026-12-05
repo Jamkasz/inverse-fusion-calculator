@@ -99,6 +99,7 @@ const CONTRAST_PAIRS: Array<[string, string]> = [
   ['--color-focus-ring', '--color-surface-muted'],
   ['--color-text', '--color-surface-hover'],
   ['--color-text', '--color-inherit-surface'],
+  ['--color-text-muted', '--color-inherit-surface'],
   ['--color-inherit-text', '--color-bar-surface'],
 ]
 
@@ -116,6 +117,10 @@ function pairsForScheme(tokens: TokenMap): Array<[string, string]> {
     for (const name of prefixedTokens(tokens, prefix)) {
       pairs.push([name, '--color-surface'])
       pairs.push([name, '--color-surface-raised'])
+      // Tags also sit on inherited/owned rows, which use the warm surface.
+      if (prefix !== '--color-affinity-') {
+        pairs.push([name, '--color-inherit-surface'])
+      }
     }
   }
   return pairs

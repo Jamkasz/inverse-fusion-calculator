@@ -63,7 +63,7 @@ Continues `PLAN-UX.md` as **Phase 11**. Everything in `PLAN.md` and `PLAN-UX.md`
 
 **Tests:** every existing `BuildForm` test passes; the origin badge is still inside its `skill-row` and still carries the right text per source kind; a persona-sourced row has the inherited class and an innate row does not; the header line is present and `aria-hidden`. Manual check: the left edge of all eight name fields and all eight source selects line up at 1280 and 1024; no clipped skill name.
 
-### - [ ] Task 35: One tag style
+### - [x] Task 35: One tag style
 
 **Visible result:** every tag on the page — skill type, origin, level, cost, the origin badges in the plan summary — is the same shape: squared corners, a thin coloured outline and coloured text. Type colour is readable at a glance in light and dark.
 
