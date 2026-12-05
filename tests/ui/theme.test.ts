@@ -116,9 +116,7 @@ function pairsForScheme(tokens: TokenMap): Array<[string, string]> {
       pairs.push([name, '--color-surface'])
       pairs.push([name, '--color-surface-raised'])
       // Tags also sit on inherited/owned rows, which use the warm surface.
-      if (prefix !== '--color-affinity-') {
-        pairs.push([name, '--color-inherit-surface'])
-      }
+      pairs.push([name, '--color-inherit-surface'])
     }
   }
   return pairs

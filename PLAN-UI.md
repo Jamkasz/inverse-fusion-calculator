@@ -89,7 +89,7 @@ Continues `PLAN-UX.md` as **Phase 11**. Everything in `PLAN.md` and `PLAN-UX.md`
 
 **Tests:** the theme test's font assertions name `bangers.woff2` and `NOTICE` names Bangers; `anton.woff2` is gone and nothing references it (`grep` in the test); every UI test passes unedited. Manual check for the product owner: say whether Bangers is right in the deployed page; Bowlby One and Dela Gothic One are the fallbacks tried in the mockup.
 
-### - [ ] Task 37: Target card and plan card
+### - [x] Task 37: Target card and plan card
 
 **Visible result:** the target persona is a card with its name large and its ten resistances as an even strip across the full width. The plan opens with a red header stating fusions and cost, and each step's checkbox sits on the same line as its text.
 

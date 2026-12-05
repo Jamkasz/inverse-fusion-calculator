@@ -234,14 +234,16 @@ export default function PlanSteps({
               data-kind={step.kind}
             >
               <div className="plan-step-row">
-                <input
-                  type="checkbox"
-                  className="plan-step-check"
-                  data-testid="plan-step-check"
-                  checked={done}
-                  onChange={() => toggle(index)}
-                  aria-labelledby={contentId}
-                />
+                <label className="plan-step-check-hit">
+                  <input
+                    type="checkbox"
+                    className="plan-step-check"
+                    data-testid="plan-step-check"
+                    checked={done}
+                    onChange={() => toggle(index)}
+                    aria-labelledby={contentId}
+                  />
+                </label>
                 <div className="plan-step-content" id={contentId}>
                   <StepBody step={step} data={data} />
                 </div>

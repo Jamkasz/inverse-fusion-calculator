@@ -438,6 +438,13 @@ body {
   font-weight: 600;
 }
 
+.target-picker .picker-browse {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
 .target-picker input {
   width: 100%;
   max-width: 24rem;
@@ -457,14 +464,16 @@ body {
 
 .persona-summary h2 {
   margin: 0 0 0.25rem;
-  font-size: 1.6rem;
+  font-size: var(--display-size);
+  overflow-wrap: anywhere;
 }
 
 .persona-meta {
   display: flex;
   gap: 0.75rem;
   margin: 0 0 1.5rem;
-  opacity: 0.85;
+  color: var(--color-text-muted);
+  opacity: 1;
 }
 
 .persona-separator {
@@ -504,6 +513,22 @@ body {
   font-weight: 600;
   vertical-align: super;
   margin-left: 0.1rem;
+}
+
+.resist-chart-notes {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.4rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.resist-chart-notes > p {
+  margin: 0;
+}
+
+.resist-chart-notes:empty {
+  display: none;
 }
 
 .visually-hidden {
@@ -1176,6 +1201,19 @@ body {
   opacity: 0.8;
 }
 
+.plan-header {
+  margin: 0.5rem 0 0.75rem;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-lg);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
 .plan-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -1245,6 +1283,11 @@ body {
   margin-top: 0.75rem;
 }
 
+.persona-summary .resist-chart {
+  width: 100%;
+  table-layout: fixed;
+}
+
 .plan-you-need {
   margin-top: 1.25rem;
 }
@@ -1258,7 +1301,8 @@ body {
   display: grid;
   gap: 0.45rem;
   margin: 0;
-  padding-left: 1.4rem;
+  padding-left: 0;
+  list-style: none;
 }
 
 .plan-step-row {
@@ -1269,7 +1313,7 @@ body {
 
 .plan-step-check {
   flex: none;
-  margin-top: 0.25rem;
+  margin-top: 0;
 }
 
 .plan-step-content {
@@ -1834,6 +1878,7 @@ h3 {
 }
 
 .resist-chart td[data-changed='true'] {
+  background-color: var(--color-inherit-surface);
   box-shadow: inset 0 0 0 2px var(--color-accent);
 }
 
@@ -1880,13 +1925,13 @@ summary {
   block-size: 1.25rem;
 }
 
-/* The PlanSteps checkbox is not label-wrapped, so make the control itself the
-   full 44x44 touch target instead of relying on a surrounding label. */
+/* The 44x44 touch target lives on the label hit area; the control itself is
+   the visible 1.25rem square. */
 .plan-step-check {
   appearance: none;
   -webkit-appearance: none;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
   border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   background-color: var(--color-surface-raised);
@@ -1904,13 +1949,25 @@ summary {
 .plan-step-check:checked::after {
   content: '✓';
   color: var(--color-on-accent);
-  font-size: var(--text-lg);
+  font-size: var(--text-sm);
   line-height: 1;
 }
 
 .plan-step-row {
   min-height: 2.75rem;
-  align-items: center;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.plan-step-check-hit {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding-top: 0.15rem;
+  cursor: pointer;
 }
 
 /* The narrow library's group selector (shown below 40rem). */
@@ -2237,6 +2294,16 @@ button,
   .app-plan .resist-chart th,
   .app-plan .resist-chart td {
     padding: 0.1rem 0.05rem;
+    overflow-wrap: anywhere;
+  }
+
+  .persona-summary .resist-chart {
+    font-size: var(--text-xs);
+  }
+
+  .persona-summary .resist-chart th,
+  .persona-summary .resist-chart td {
+    padding: 0.1rem 0.2rem;
     overflow-wrap: anywhere;
   }
 

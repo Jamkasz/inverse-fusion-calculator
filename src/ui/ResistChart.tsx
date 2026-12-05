@@ -95,7 +95,7 @@ export default function ResistChart({
           </tr>
         </tbody>
       </table>
-      <div className="visually-hidden">
+      <div className="resist-chart-notes">
         {cells.map((cell, index) => {
           if (cell.from === null) return null
           const naturalValue = natural?.[index] ?? '-'

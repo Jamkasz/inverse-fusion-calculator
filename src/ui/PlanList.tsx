@@ -150,6 +150,9 @@ export default function PlanList({
         aria-labelledby={tabId(activeIndex)}
         className="plan-panel"
       >
+        <div className="plan-header" data-testid="plan-header">
+          {tabLabel(selectedPlan)}
+        </div>
         <PlanSummary plan={selectedPlan} build={build} data={data} />
         {orderedObtains.length > 0 ? (
           <YouNeed steps={orderedObtains} data={data} />
