@@ -305,6 +305,16 @@ export default function BuildForm({
         </div>
       ) : null}
 
+      <div className="skill-grid-header" data-testid="skill-grid-header" aria-hidden="true">
+        <span>Skill</span>
+        <span />
+        <span>Type</span>
+        <span>Cost</span>
+        <span>Learns</span>
+        <span>Source</span>
+        <span />
+      </div>
+
       <ul className="skill-list">
         {rows.map((row, index) => (
           <SkillRow

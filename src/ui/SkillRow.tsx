@@ -192,14 +192,6 @@ export default function SkillRow({
     >
       <div className="skill-heading">
         <div className="skill-heading-main">
-          {row.skill !== '' ? (
-            <span
-              className={`skill-origin skill-origin-${row.source.kind}`}
-              data-testid="origin-badge"
-            >
-              {ORIGIN_LABELS[row.source.kind]}
-            </span>
-          ) : null}
           <Picker
             label={`Skill ${position}`}
             items={skillItems}
@@ -292,7 +284,17 @@ export default function SkillRow({
         ) : null}
       </div>
 
-      {skill ? <p className="skill-effect">{skill.effect}</p> : null}
+      {skill ? (
+        <p className="skill-effect">
+          <span
+            className={`skill-origin skill-origin-${row.source.kind}`}
+            data-testid="origin-badge"
+          >
+            {ORIGIN_LABELS[row.source.kind]}
+          </span>{' '}
+          {skill.effect}
+        </p>
+      ) : null}
 
       {reason !== null ? (
         <p className="source-reason" data-testid="source-reason">

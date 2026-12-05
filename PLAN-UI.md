@@ -47,7 +47,7 @@ Continues `PLAN-UX.md` as **Phase 11**. Everything in `PLAN.md` and `PLAN-UX.md`
 
 **Tests:** the CSS contains exactly two layout breakpoints, `40rem` and `64rem`; `App` renders `BuildForm` inside `.app-build` and `PlanList` inside `.app-plan`; every existing `App`-level and component test passes unedited.
 
-### - [ ] Task 34: Skill rows on one grid
+### - [x] Task 34: Skill rows on one grid
 
 **Visible result:** every skill row has its name, type, cost, level, source and remove button in the same columns, under one header line. Inherited and owned rows are tinted so the five inherit slots can be counted at a glance.
 

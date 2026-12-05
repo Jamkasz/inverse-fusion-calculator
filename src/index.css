@@ -49,6 +49,9 @@
   --color-origin-persona: #6d28d9;
   --color-origin-held: #15803d;
 
+  --color-inherit-surface: #fff3c4;
+  --color-inherit-text: #ffd54a;
+
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
@@ -126,6 +129,9 @@
     --color-origin-card: #93c5fd;
     --color-origin-persona: #c4b5fd;
     --color-origin-held: #86efac;
+
+    --color-inherit-surface: #3a3100;
+    --color-inherit-text: #ffd54a;
 
     --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -532,6 +538,15 @@ body {
   border-radius: 0.5rem;
 }
 
+.skill-row-origin-persona,
+.skill-row-origin-held {
+  background-color: var(--color-inherit-surface);
+}
+
+.skill-grid-header {
+  display: none;
+}
+
 .skill-heading {
   display: grid;
   gap: 0.5rem;
@@ -592,6 +607,10 @@ body {
   margin: 0.4rem 0 0;
   font-size: 0.85rem;
   opacity: 0.9;
+}
+
+.skill-effect .skill-origin {
+  margin-right: var(--space-2);
 }
 
 .trait-picker {
@@ -936,6 +955,7 @@ body {
   font-size: 0.875rem;
   font-weight: 400;
   opacity: 0.85;
+  color: var(--color-inherit-text);
 }
 
 .inheritance-counter.over-limit {
@@ -1994,7 +2014,6 @@ button,
     justify-self: end;
   }
 
-  .skill-heading .skill-origin,
   .skill-heading .skill-level,
   .skill-heading .skill-element,
   .skill-heading .skill-cost {
@@ -2206,5 +2225,95 @@ button,
   .app-plan .resist-chart td {
     padding: 0.1rem 0.05rem;
     overflow-wrap: anywhere;
+  }
+
+  .build-form {
+    --skill-columns:
+      minmax(7.5rem, 1fr)
+      minmax(4rem, 4.5rem)
+      minmax(3.75rem, 5.5rem)
+      minmax(3.25rem, 3.5rem)
+      minmax(3.25rem, 3.5rem)
+      minmax(7rem, 13rem)
+      2.75rem;
+  }
+
+  .skill-grid-header {
+    display: grid;
+    grid-template-columns: var(--skill-columns);
+    gap: var(--space-2);
+    padding: 0 0.95rem;
+    margin: 0 0 0.35rem;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .skill-grid-header span:nth-child(3),
+  .skill-grid-header span:nth-child(4),
+  .skill-grid-header span:nth-child(5) {
+    text-align: center;
+  }
+
+  .skill-heading {
+    grid-template-columns: var(--skill-columns);
+    align-items: end;
+  }
+
+  .skill-heading-main,
+  .skill-heading-meta {
+    display: contents;
+  }
+
+  .skill-heading .picker {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    max-width: none;
+    flex: none;
+  }
+
+  .skill-heading .picker-browse {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .skill-heading .skill-element {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .skill-heading .skill-cost {
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .skill-heading .skill-level {
+    grid-column: 5;
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .skill-heading .skill-source {
+    grid-column: 6;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .skill-heading .skill-remove {
+    grid-column: 7;
+    grid-row: 1;
+    justify-self: end;
+    margin-left: 0;
   }
 }

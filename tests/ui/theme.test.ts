@@ -98,6 +98,8 @@ const CONTRAST_PAIRS: Array<[string, string]> = [
   ['--color-focus-ring', '--color-surface-raised'],
   ['--color-focus-ring', '--color-surface-muted'],
   ['--color-text', '--color-surface-hover'],
+  ['--color-text', '--color-inherit-surface'],
+  ['--color-inherit-text', '--color-bar-surface'],
 ]
 
 function prefixedTokens(tokens: TokenMap, prefix: string): string[] {

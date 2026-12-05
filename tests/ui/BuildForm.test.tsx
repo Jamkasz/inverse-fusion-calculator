@@ -837,10 +837,18 @@ describe('BuildForm', () => {
     expect(main).not.toBeNull()
     expect(meta).not.toBeNull()
 
-    // Origin badge, picker, Browse and remove share the main line.
+    // The origin badge now sits beside the effect text, not on the name line.
+    const effect = row.querySelector('.skill-effect')
+    expect(effect).not.toBeNull()
+    const badge = within(row).getByTestId('origin-badge')
+    expect(badge).toHaveTextContent('Innate')
+    expect(badge.className).toContain('skill-origin-innate')
+    expect(effect as HTMLElement).toContainElement(badge)
     expect(
-      within(main as HTMLElement).getByTestId('origin-badge'),
-    ).toHaveTextContent('Innate')
+      within(main as HTMLElement).queryByTestId('origin-badge'),
+    ).not.toBeInTheDocument()
+
+    // Picker, Browse and remove share the main line.
     expect(
       within(main as HTMLElement).getByLabelText('Skill 1'),
     ).toBeInTheDocument()
@@ -866,6 +874,41 @@ describe('BuildForm', () => {
     expect(
       within(meta as HTMLElement).getByTestId('skill-source'),
     ).toHaveValue('innate')
+  })
+
+  it('renders an aria-hidden header line above the skill list', () => {
+    render(<App />)
+    choosePersona('Agathion')
+
+    const header = screen.getByTestId('skill-grid-header')
+    expect(header).toHaveAttribute('aria-hidden', 'true')
+    for (const label of ['Skill', 'Type', 'Cost', 'Learns', 'Source']) {
+      expect(
+        within(header).getByText(label, { exact: false }),
+      ).toBeInTheDocument()
+    }
+    expect(header.querySelectorAll(':scope > span')).toHaveLength(7)
+  })
+
+  it('tints persona and held rows but not innate ones', () => {
+    render(<App />)
+    choosePersona('Agathion')
+
+    const innateRow = rows()[4]
+    expect(innateRow.className).toContain('skill-row-origin-innate')
+    expect(innateRow.className).not.toContain('skill-row-origin-persona')
+
+    const select = within(innateRow).getByLabelText(
+      'Source for Zio',
+    ) as HTMLSelectElement
+
+    fireEvent.change(select, { target: { value: 'persona:Pixie' } })
+    let row = rows()[4]
+    expect(row.className).toContain('skill-row-origin-persona')
+
+    fireEvent.change(select, { target: { value: 'held' } })
+    row = rows()[4]
+    expect(row.className).toContain('skill-row-origin-held')
   })
 
   it('renders only the main line for an empty skill row', () => {
